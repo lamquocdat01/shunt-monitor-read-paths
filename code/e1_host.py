@@ -118,6 +118,49 @@ def predicted_var_from_starts(starts_ms, w_ms, P_ms, Tc_ms, cov_f):
     return float(np.mean(cov_f(d, w_ms, P_ms, Tc_ms)))
 
 
+def beats_v3(Tr_us, P_us, w_us, Tc_us, N):
+    """P1c (R-M1): beat count over the corrected resonance set (resonance_v3.k_min_v3). Replaces `beats` (b <= 8) in
+    run_point. Tc_us should be Tr_us / 2 (MODE 111, Tc = Tr/2 constrained, THEORY_22_v3 §5)."""
+    import resonance_v3 as rv
+    r = rv.k_min_v3(w_us, P_us, Tc_us, Tr_us, N)
+    return dict(rho=Tr_us / P_us, K=r['K'], a=r['a'], b=r['b'], b_stop=r['b_stop'], n_qual=r['n_qual'])
+
+
+def fitted_window_starts_us(t_us, t_sh_us, t_bus_us):
+    """Shunt-window starts from the CNVR detections, smoothed by the least-squares line of cnvr_period (the raw
+    detection latency jitters by up to 2.5 ms, which would distort a prediction made from raw times). A constant offset
+    does not matter: the Model-2 prediction averages over a uniform shift of the whole window set."""
+    t = np.asarray(t_us, dtype=float)
+    d = np.diff(t)
+    med = float(np.median(d))
+    k = np.concatenate([[0], np.cumsum(np.round(d / med))])
+    slope, icpt = np.polyfit(k, t, 1)
+    return icpt + slope * k - t_bus_us - t_sh_us
+
+
+def predicted_var_m2_from_starts(starts_ms, t0_ms, P_ms, w_ms, n, Tc_ms, Tr_ms, n_theta=4096):
+    """P1c (R-M2): Model-2 variance of alpha_I (every window counted) for the windows that actually occurred.
+    Windows [s_k, s_k + Tc) with the measured relative spacing (any drift); train = n pulses [t0 + jP, t0 + jP + w).
+    The unknown phase is a uniform shift theta in [0, Tr) of the whole window set; midpoint rule over theta.
+    r(theta) = (Tr/Tc) sum_k overlap_k(theta) / (n w) - 1;  returns Var_theta r. For a periodic comb this equals
+    t1_model.rvn (checked in code/test_e1_host_p1c.py)."""
+    s = np.asarray(starts_ms, dtype=float) - t0_ms
+    span = (n - 1) * P_ms + w_ms
+
+    def S(x):
+        xc = np.clip(x, 0.0, span)
+        q = np.floor(xc / P_ms)
+        return np.minimum(q, n - 1) * w_ms + np.minimum(xc - np.minimum(q, n - 1) * P_ms, w_ms)
+
+    th = (np.arange(n_theta) + 0.5) / n_theta * Tr_ms
+    tot = np.zeros(n_theta)
+    for i0 in range(0, len(s), 64):
+        u = s[i0:i0 + 64][None, :] + th[:, None]
+        tot += np.sum(S(u + Tc_ms) - S(u), axis=1)
+    r = (Tr_ms / Tc_ms) * tot / (n * w_ms) - 1.0
+    return float(np.var(r))
+
+
 def dcdc_bound(v_off_V, v_on_V, i_on_A, D):
     """--dcdc-check, first part (no second load needed): source resistance from plateau vs off, and a bound on the
     duty-dependent shift of V_on between plateau and train: |delta_dc| <= R_src * I_on * (1 - D) / V_on.

@@ -1,0 +1,178 @@
+S3b-R A: N=441, Tc=68.1 ms, Tr=136.2 ms, K_unlock=sqrt(N)/pi=6.6845; seeds 22..24
+
+[A.0] sanity of my own routes
+  x=0.5 D=0.25: sum_m W_m=4.166667e-02 vs sigma1^2=4.166667e-02 (rel diff 2.0e-15)
+    dP=+0.00000: Fourier(M=4e4) 4.166667e-02  Fourier(M=4e3) 4.166667e-02  time-domain 4.166667e-02  rel 2.3e-13
+    dP=+0.00227: Fourier(M=4e4) 5.994070e-08  Fourier(M=4e3) 5.994070e-08  time-domain 5.994070e-08  rel 1.1e-08
+    dP=+0.01300: Fourier(M=4e4) 1.005248e-04  Fourier(M=4e3) 1.005248e-04  time-domain 1.005248e-04  rel 1.5e-12
+  x=1.0 D=0.25: sum_m W_m=1.041667e-01 vs sigma1^2=1.041667e-01 (rel diff 5.6e-15)
+    dP=+0.00000: Fourier(M=4e4) 2.083376e-02  Fourier(M=4e3) 2.083376e-02  time-domain 2.083376e-02  rel 3.2e-13
+    dP=+0.00227: Fourier(M=4e4) 3.007518e-08  Fourier(M=4e3) 3.007518e-08  time-domain 3.007518e-08  rel 3.1e-10
+    dP=+0.01300: Fourier(M=4e4) 5.158190e-05  Fourier(M=4e3) 5.158190e-05  time-domain 5.158190e-05  rel 3.2e-13
+  x=3.0 D=0.1: sum_m W_m=7.888889e-02 vs sigma1^2=7.888889e-02 (rel diff 3.1e-13)
+    dP=+0.00000: Fourier(M=4e4) 3.729070e-04  Fourier(M=4e3) 3.729070e-04  time-domain 3.729070e-04  rel 3.8e-12
+    dP=+0.00227: Fourier(M=4e4) 2.324792e-06  Fourier(M=4e3) 2.324792e-06  time-domain 2.324792e-06  rel 2.1e-10
+    dP=+0.01300: Fourier(M=4e4) 1.111196e-06  Fourier(M=4e3) 1.111196e-06  time-domain 1.111196e-06  rel 8.3e-11
+  x=0.2 D=0.1: sum_m W_m=8.666667e-03 vs sigma1^2=8.666667e-03 (rel diff 1.2e-14)
+    dP=+0.00000: Fourier(M=4e4) 8.666667e-03  Fourier(M=4e3) 8.666667e-03  time-domain 8.666667e-03  rel 1.1e-12
+    dP=+0.00227: Fourier(M=4e4) 1.245815e-08  Fourier(M=4e3) 1.245815e-08  time-domain 1.245815e-08  rel 5.9e-09
+    dP=+0.01300: Fourier(M=4e4) 1.912384e-05  Fourier(M=4e3) 1.912384e-05  time-domain 1.912384e-05  rel 3.2e-13
+  x=4.405 D=0.25: sum_m W_m=1.685821e-01 vs sigma1^2=1.685821e-01 (rel diff 4.9e-14)
+    dP=+0.00000: Fourier(M=4e4) 8.373709e-07  Fourier(M=4e3) 8.373709e-07  time-domain 8.373709e-07  rel 2.5e-10
+    dP=+0.00227: Fourier(M=4e4) 9.563258e-07  Fourier(M=4e3) 9.563258e-07  time-domain 9.563258e-07  rel 7.9e-10
+    dP=+0.01300: Fourier(M=4e4) 5.863251e-06  Fourier(M=4e3) 5.863251e-06  time-domain 5.863251e-06  rel 1.5e-11
+
+[A.1-A.2] sweep +-5 % of P around every feasible E1_GRID_v2 cell, 4001 points each, b <= max(8, 4/rho) [author] and loose variant
+  main_x0.200_D05            w=  13.62 P0=  268.314 rho0=0.5076: unlocked 2769/4001 pts, max ratio unlocked 0.484, locked 11.82
+  main_x0.500_D05            w=  34.05 P0=  670.785 rho0=0.2030: unlocked 2674/4001 pts, max ratio unlocked 0.281, locked 6.33
+  main_x1.000_D05            w=  68.10 P0= 1341.570 rho0=0.1015: unlocked 2769/4001 pts, max ratio unlocked 0.400, locked 3.45
+  main_x1.500_D05            w= 102.15 P0= 2012.355 rho0=0.0677: unlocked 2283/4001 pts, max ratio unlocked 0.192, locked 1.50
+  main_x0.200_D10            w=  13.62 P0=  134.157 rho0=1.0152: unlocked 2769/4001 pts, max ratio unlocked 0.854, locked 21.00
+  main_x0.500_D10            w=  34.05 P0=  340.500 rho0=0.4000: unlocked 4001/4001 pts, max ratio unlocked 0.401, locked nan
+  main_x1.000_D10            w=  68.10 P0=  670.785 rho0=0.2030: unlocked 2674/4001 pts, max ratio unlocked 0.227, locked 5.09
+  main_x1.500_D10            w= 102.15 P0= 1021.500 rho0=0.1333: unlocked 4001/4001 pts, max ratio unlocked 0.252, locked nan
+  main_x2.000_D10            w= 136.20 P0= 1362.000 rho0=0.1000: unlocked 4001/4001 pts, max ratio unlocked 0.086, locked nan
+  main_x3.000_D10            w= 204.30 P0= 2012.355 rho0=0.0677: unlocked 2283/4001 pts, max ratio unlocked 0.195, locked 1.44
+  main_x0.200_D25            w=  13.62 P0=   54.649 rho0=2.4923: unlocked 3597/4001 pts, max ratio unlocked 0.402, locked 9.38
+  main_x0.500_D25            w=  34.05 P0=  138.298 rho0=0.9848: unlocked 2807/4001 pts, max ratio unlocked 0.887, locked 21.00
+  main_x1.000_D25            w=  68.10 P0=  276.595 rho0=0.4924: unlocked 2807/4001 pts, max ratio unlocked 0.406, locked 9.39
+  main_x1.500_D25            w= 102.15 P0=  414.892 rho0=0.3283: unlocked 2807/4001 pts, max ratio unlocked 0.182, locked 3.93
+  main_x2.000_D25            w= 136.20 P0=  544.800 rho0=0.2500: unlocked 4001/4001 pts, max ratio unlocked 0.058, locked nan
+  main_x3.000_D25            w= 204.30 P0=  829.785 rho0=0.1641: unlocked 2807/4001 pts, max ratio unlocked 0.282, locked 2.53
+  main_x4.405_D25            w= 300.00 P0= 1200.000 rho0=0.1135: unlocked 2762/4001 pts, max ratio unlocked 0.183, locked 0.99
+  locked_x0.50_D25           w=  34.05 P0=  136.200 rho0=1.0000: unlocked 2788/4001 pts, max ratio unlocked 0.887, locked 21.00
+  locked_x1.00_D25           w=  68.10 P0=  272.400 rho0=0.5000: unlocked 2788/4001 pts, max ratio unlocked 0.406, locked 9.39
+  locked_x0.20_D10           w=  13.62 P0=  136.200 rho0=1.0000: unlocked 2788/4001 pts, max ratio unlocked 0.854, locked 21.00
+  locked_x1.50_D25           w= 102.15 P0=  408.600 rho0=0.3333: unlocked 2788/4001 pts, max ratio unlocked 0.182, locked 3.93
+  null_x0.35_D05             w=  23.84 P0=  476.700 rho0=0.2857: unlocked 3406/4001 pts, max ratio unlocked 0.249, locked 1.73
+  null_x0.70_D10             w=  47.67 P0=  476.700 rho0=0.2857: unlocked 4001/4001 pts, max ratio unlocked 0.243, locked nan
+  kband_x0.50_D25_K0.25      w=  34.05 P0=  136.277 rho0=0.9994: unlocked 2789/4001 pts, max ratio unlocked 0.887, locked 21.00
+  kband_x0.50_D25_K0.50      w=  34.05 P0=  136.355 rho0=0.9989: unlocked 2790/4001 pts, max ratio unlocked 0.887, locked 21.00
+  kband_x0.50_D25_K0.75      w=  34.05 P0=  136.432 rho0=0.9983: unlocked 2790/4001 pts, max ratio unlocked 0.887, locked 21.00
+  kband_x0.50_D25_K1.00      w=  34.05 P0=  136.510 rho0=0.9977: unlocked 2791/4001 pts, max ratio unlocked 0.887, locked 21.00
+  kband_x0.50_D25_K1.25      w=  34.05 P0=  136.587 rho0=0.9972: unlocked 2792/4001 pts, max ratio unlocked 0.887, locked 21.00
+  kband_x0.50_D25_K1.50      w=  34.05 P0=  136.665 rho0=0.9966: unlocked 2792/4001 pts, max ratio unlocked 0.887, locked 21.00
+  multi_x0.50_D25_K7         w=  34.05 P0=  138.397 rho0=0.9841: unlocked 2808/4001 pts, max ratio unlocked 0.887, locked 21.00
+  multi_x0.50_D25_K10        w=  34.05 P0=  139.360 rho0=0.9773: unlocked 2816/4001 pts, max ratio unlocked 0.887, locked 21.00
+  kband_x1.00_D25_K0.25      w=  68.10 P0=  272.555 rho0=0.4997: unlocked 2789/4001 pts, max ratio unlocked 0.406, locked 9.39
+  kband_x1.00_D25_K0.50      w=  68.10 P0=  272.709 rho0=0.4994: unlocked 2790/4001 pts, max ratio unlocked 0.406, locked 9.39
+  kband_x1.00_D25_K1.00      w=  68.10 P0=  273.019 rho0=0.4989: unlocked 2791/4001 pts, max ratio unlocked 0.406, locked 9.39
+  kband_x1.00_D25_K1.50      w=  68.10 P0=  273.330 rho0=0.4983: unlocked 2792/4001 pts, max ratio unlocked 0.406, locked 9.39
+  multi_x1.00_D25_K7         w=  68.10 P0=  276.793 rho0=0.4921: unlocked 2808/4001 pts, max ratio unlocked 0.406, locked 9.39
+  multi_x1.00_D25_K10        w=  68.10 P0=  278.720 rho0=0.4887: unlocked 2816/4001 pts, max ratio unlocked 0.406, locked 9.39
+
+  TOTAL points 148037: unlocked 109525, locked 38512
+  (a) max ratio in unlocked domain (author definition) = 0.8870   [P1b reports 0.884]
+      max ratio in locked domain = 21.000   [P1b reports 20.99]
+  (a) counterexamples (unlocked by definition AND ratio > 1): 0
+  (b) loose definition (W_b >= 0.02 s1^2/N, b <= max(40, 10/rho)): unlocked 99321; max ratio unlocked 0.8870
+      points unlocked by author def but locked by loose def: 10204; their max ratio 0.4008
+
+  (c) K_min bins -> max ratio (author definition):
+     [0.00; 0.5): n=  2811 max ratio 21.000  mean ratio 10.329
+     [0.50; 1): n=  2801 max ratio 13.281  mean ratio 3.629
+     [1.00; 2): n=  5781 max ratio 4.531  mean ratio 1.596
+     [2.00; 4): n= 11557 max ratio 2.679  mean ratio 0.814
+     [4.00; 6.684507609859605): n= 15562 max ratio 1.480  mean ratio 0.465
+     [6.68; 10): n= 19715 max ratio 0.887  mean ratio 0.278
+     [10.00; 20): n= 51568 max ratio 0.634  mean ratio 0.183
+     [20.00; inf): n= 38242 max ratio 0.401  mean ratio 0.084
+
+  top-8 unlocked points by ratio:
+     kband_x0.50_D25_K0.25      P= 133.9265 rho=1.01698 x=0.500 D=0.2542 ratio=0.8870 K_min=7.49 (b=1) K_min_loose=7.49
+     multi_x0.50_D25_K7         P= 133.9266 rho=1.01698 x=0.500 D=0.2542 ratio=0.8870 K_min=7.49 (b=1) K_min_loose=7.49
+     kband_x0.50_D25_K1.00      P= 133.9261 rho=1.01698 x=0.500 D=0.2542 ratio=0.8870 K_min=7.49 (b=1) K_min_loose=7.49
+     kband_x0.50_D25_K1.25      P= 133.9272 rho=1.01697 x=0.500 D=0.2542 ratio=0.8870 K_min=7.48 (b=1) K_min_loose=7.48
+     main_x0.500_D25            P= 133.9273 rho=1.01697 x=0.500 D=0.2542 ratio=0.8869 K_min=7.48 (b=1) K_min_loose=7.48
+     locked_x0.50_D25           P= 133.9255 rho=1.01698 x=0.500 D=0.2542 ratio=0.8869 K_min=7.49 (b=1) K_min_loose=7.49
+     kband_x0.50_D25_K0.50      P= 133.9275 rho=1.01697 x=0.500 D=0.2542 ratio=0.8869 K_min=7.48 (b=1) K_min_loose=7.48
+     kband_x0.50_D25_K0.75      P= 133.9251 rho=1.01699 x=0.500 D=0.2542 ratio=0.8869 K_min=7.49 (b=1) K_min_loose=7.49
+
+[A.2b] global sweep per pulse width: D from 0.02 to 0.5 (20001 log-spaced P); author definition vs a fixed definition
+       fixed definition = same weight threshold 1/4 s1^2/N, but b up to max(64, 16/rho) (no small b cap)
+  x=0.200: author def: unlocked 17586/20001, max ratio unlocked 1.5725 at D=0.0556 rho=0.55557 K_min=49.01 (b=2); counterexamples 18; max ratio locked 21.00
+           fixed def : unlocked 16622, max ratio unlocked 0.8875; counterexamples 0
+  x=0.500: author def: unlocked 16258/20000, max ratio unlocked 0.9385 at D=0.4722 rho=1.88893 K_min=48.98 (b=1); counterexamples 0; max ratio locked 20.99
+           fixed def : unlocked 16187, max ratio unlocked 0.8863; counterexamples 0
+  x=1.000: author def: unlocked 14781/20001, max ratio unlocked 0.8835 at D=0.4915 rho=0.98308 K_min=7.46 (b=1); counterexamples 0; max ratio locked 21.00
+           fixed def : unlocked 14781, max ratio unlocked 0.8835; counterexamples 0
+  x=1.500: author def: unlocked 13148/20001, max ratio unlocked 0.4801 at D=0.2812 rho=0.37500 K_min=55.12 (b=3); counterexamples 0; max ratio locked 5.50
+           fixed def : unlocked 13148, max ratio unlocked 0.4801; counterexamples 0
+  x=2.000: author def: unlocked 20001/20001, max ratio unlocked 0.1788 at D=0.0215 rho=0.02151 K_min=9.49 (b=1); counterexamples 0; max ratio locked nan
+           fixed def : unlocked 20001, max ratio unlocked 0.1788; counterexamples 0
+  x=3.000: author def: unlocked  9252/20001, max ratio unlocked 0.4522 at D=0.4500 rho=0.29998 K_min=44.12 (b=3); counterexamples 0; max ratio locked 4.58
+           fixed def : unlocked  9252, max ratio unlocked 0.4522; counterexamples 0
+  x=4.405: author def: unlocked 12343/20001, max ratio unlocked 0.5177 at D=0.0734 rho=0.03333 K_min=14.70 (b=1); counterexamples 0; max ratio locked 1.57
+           fixed def : unlocked 12343, max ratio unlocked 0.5177; counterexamples 0
+  GLOBAL author def: max ratio unlocked 1.5725; counterexamples 18
+  GLOBAL fixed  def: max ratio unlocked 0.8875; counterexamples 0
+  counterexamples to the author definition (x, D, rho, ratio, K_min_author (b), K_min_fixed (b)):
+     x=0.2 D=0.2091 rho=2.09092 ratio=1.1369 K_min_author=40.10 (b=1)  K_min_fixed=0.07 (b=11)
+     x=0.2 D=0.1923 rho=1.92305 ratio=1.1974 K_min_author=33.93 (b=1)  K_min_fixed=0.13 (b=13)
+     x=0.2 D=0.1889 rho=1.88900 ratio=1.0167 K_min_author=48.95 (b=1)  K_min_fixed=0.46 (b=9)
+     x=0.2 D=0.0556 rho=0.55566 ratio=1.1882 K_min_author=49.09 (b=2)  K_min_fixed=0.40 (b=9)
+     x=0.2 D=0.0555 rho=0.55548 ratio=1.3300 K_min_author=48.93 (b=2)  K_min_fixed=0.31 (b=9)
+     x=0.2 D=0.0455 rho=0.45462 ratio=1.1196 K_min_author=40.03 (b=2)  K_min_fixed=0.34 (b=11)
+     x=0.2 D=0.0454 rho=0.45447 ratio=1.0822 K_min_author=40.16 (b=2)  K_min_fixed=0.37 (b=11)
+     x=0.2 D=0.0417 rho=0.41671 ratio=1.2019 K_min_author=36.63 (b=7)  K_min_fixed=0.21 (b=12)
+     x=0.2 D=0.0385 rho=0.38467 ratio=1.0206 K_min_author=33.80 (b=5)  K_min_fixed=0.33 (b=13)
+     x=0.2 D=0.0357 rho=0.35716 ratio=1.1432 K_min_author=31.53 (b=3)  K_min_fixed=0.14 (b=14)
+     x=0.2 D=0.0313 rho=0.31250 ratio=1.0916 K_min_author=27.56 (b=3)  K_min_fixed=0.02 (b=16)
+     x=0.2 D=0.0294 rho=0.29411 ratio=1.0337 K_min_author=25.99 (b=10)  K_min_fixed=0.09 (b=17)
+     x=0.2 D=0.0278 rho=0.27777 ratio=1.0129 K_min_author=24.48 (b=11)  K_min_fixed=0.04 (b=18)
+  (distinct resonances among counterexamples: 13; raw points 18)
+
+[A.3] MC confirmation (uniform phase, 100000 draws x 3 seeds)
+  worst unlocked   w=34.050 P=133.9265 rho=1.01698 K_min=7.49(b=1): SD formula 0.008583, MC 0.008593 (seeds [0.008599 0.008594 0.008585]), z=+0.87; ratio formula 0.8870, ratio MC 0.8880
+  worst locked     w=34.050 P=136.2000 rho=1.00000 K_min=0.00(b=1): SD formula 0.204124, MC 0.203920 (seeds [0.203725 0.203892 0.204144]), z=-0.77; ratio formula 21.0000, ratio MC 20.9790
+  x3_D10 nominal   w=204.300 P=2012.3558 rho=0.06768 K_min=6.72(b=15): SD formula 0.001302, MC 0.001304 (seeds [0.001304 0.001307 0.001301]), z=+1.08; ratio formula 0.0967, ratio MC 0.0968
+
+[A.4] Model 2 (E1 estimator) at nominal grid cells and over the +-5 pct sweep: SD(r_n) / (sigma1/(D sqrt N))
+     cell                        n   sd_pred(csv)  SD_M1_nom   SD_M2_nom   ratio_M2_nom  K_min  max ratio_M2 over unlocked sweep pts
+  main_x0.200_D05             223   0.032302   0.032302   0.034932   0.4483        6.72   0.4867
+  main_x0.500_D05              89   0.030108   0.030108   0.033271   0.2602        6.72   0.2808
+  main_x1.000_D05              44   0.023027   0.023027   0.027323   0.1647        6.72   0.3905
+  main_x1.500_D05              29   0.015474   0.015474   0.014424   0.0800        6.72   0.1715
+  main_x0.200_D10             447   0.032263   0.032263   0.033682   0.7724        6.72   0.8689
+  main_x0.500_D10             176   0.004035   0.004035   0.000000   0.0000       88.20   0.3975
+  main_x1.000_D10              89   0.021400   0.021400   0.023526   0.2094        6.72   0.2258
+  main_x1.500_D10              58   0.007873   0.007873   0.000000   0.0000       29.40   0.2464
+  main_x2.000_D10              44   0.006141   0.006141   0.000000   0.0000       44.10   0.0000
+  main_x3.000_D10              29   0.012821   0.012821   0.010199   0.0769        6.72   0.1646
+  main_x0.200_D25            1097   0.002978   0.002971   0.003185   0.2603        6.81   0.3917
+  main_x0.500_D25             433   0.032620   0.032615   0.033426   0.8436        6.69   0.9058
+  main_x1.000_D25             216   0.023373   0.023369   0.024361   0.3915        6.69   0.4025
+  main_x1.500_D25             144   0.011751   0.011752   0.011508   0.1645        6.69   0.1686
+  main_x2.000_D25             110   0.003464   0.003464   0.000000   0.0000      110.25   0.0000
+  main_x3.000_D25              72   0.009623   0.009623   0.008227   0.1069        6.69   0.2689
+  main_x4.405_D25              50   0.003604   0.003604   0.002763   0.0353        9.48   0.1768
+  locked_x0.50_D25            440   0.816497   0.816497   0.816497   21.0000        0.00   0.9044
+  locked_x1.00_D25            220   0.577356   0.577356   0.577350   9.3915        0.00   0.4019
+  locked_x0.20_D10            440   0.930949   0.930949   0.930949   21.0000        0.00   0.8678
+  locked_x1.50_D25            146   0.272166   0.272166   0.272166   3.9337        0.00   0.1688
+  null_x0.35_D05              125   0.000000   0.000000   0.007005   0.0646       63.00   0.2444
+  null_x0.70_D10              125   0.000000   0.000000   0.005842   0.0587       63.00   0.2397
+  kband_x0.50_D25_K0.25       440   0.730802   0.730708   0.730475   18.7743        0.25   0.9054
+  kband_x0.50_D25_K0.50       440   0.517112   0.517103   0.516975   13.2776        0.50   0.9037
+  kband_x0.50_D25_K0.75       439   0.243938   0.244034   0.245841   6.3095        0.75   0.9057
+  kband_x0.50_D25_K1.00       439   0.000000   0.000120   0.001980   0.0508        1.00   0.9026
+  kband_x0.50_D25_K1.25       439   0.146566   0.146619   0.145386   3.7261        1.25   0.9058
+  kband_x0.50_D25_K1.50       439   0.172849   0.172866   0.172346   4.4139        1.50   0.9014
+  multi_x0.50_D25_K7          433   0.000000   0.000010   0.001876   0.0473        7.00   0.9029
+  multi_x0.50_D25_K10         430   0.000004   0.000005   0.001897   0.0474       10.00   0.9057
+  kband_x1.00_D25_K0.25       220   0.516989   0.516996   0.516598   8.3994        0.25   0.4023
+  kband_x1.00_D25_K0.50       220   0.365982   0.365975   0.365559   5.9410        0.50   0.4015
+  kband_x1.00_D25_K1.00       219   0.000000   0.000008   0.002628   0.0427        1.00   0.4011
+  kband_x1.00_D25_K1.50       219   0.122561   0.122560   0.122126   1.9812        1.50   0.4006
+  multi_x1.00_D25_K7          216   0.000601   0.000601   0.002746   0.0441        7.00   0.4012
+  multi_x1.00_D25_K10         215   0.002652   0.002652   0.001348   0.0215       10.00   0.4025
+  Model 2: max ratio over unlocked sweep points 0.9058; points > 1: 0
+
+[A.5] Rule 2: SD with T_r drifting linearly inside the run (rho sweeps rho_hat +- U) vs max over fixed rho on that interval (exact C_f double sum)
+  x=0.5 D=0.25 U(rho)=0.200%: max_fixed 0.8165, min_fixed 0.1064, drifting 0.7443, ratio drift/max 0.912
+  x=0.5 D=0.25 U(rho)=1.000%: max_fixed 0.8165, min_fixed 0.0003, drifting 0.2683, ratio drift/max 0.329
+  x=1.0 D=0.25 U(rho)=0.500%: max_fixed 0.5774, min_fixed 0.0019, drifting 0.3237, ratio drift/max 0.561
+  x=3.0 D=0.1 U(rho)=0.300%: max_fixed 0.1931, min_fixed 0.0153, drifting 0.1577, ratio drift/max 0.816
+  x=0.2 D=0.1 U(rho)=0.200%: max_fixed 0.9309, min_fixed 0.1193, drifting 0.8207, ratio drift/max 0.882
+
+runtime 554 s

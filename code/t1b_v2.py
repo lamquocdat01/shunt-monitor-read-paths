@@ -86,8 +86,11 @@ def var_se(x):
 
 
 # ------------------------------------------------------------------ M1: unlock rule ---
-def k_min(w, P, bmax=8, wmin=0.25):
-    """Smallest beat count over resonances a/b whose resonant weight W_b is >= wmin * sigma1^2 / N, i.e. a resonance that,
+def k_min_v2(w, P, bmax=8, wmin=0.25):
+    """[P1b definition, renamed from k_min in P1c; body unchanged. Superseded by resonance_v3.k_min_v3 (R-M1 of
+    P1/PROOF_CHECK_22_R.md: b <= max(8, 4/rho) misses resonances b = 9..18 at x = 0.2). Kept so that the v2 outputs
+    stay reproducible; `k_min` below is an alias to this function.]
+    Smallest beat count over resonances a/b whose resonant weight W_b is >= wmin * sigma1^2 / N, i.e. a resonance that,
     if locked, would add at least a quarter of the unlocked variance level. (A threshold relative to sigma1^2 itself,
     1 %, missed rho = 1/15 at x = 3, D = 0.10, where W_15 = 0.47 % of sigma1^2 still dominates; found in P1b.)
     b runs to max(bmax, 4/rho): when P >> Tr the strong resonances are rho = 1/b with b ~ P/Tr (pulse-locked),
@@ -107,6 +110,9 @@ def k_min(w, P, bmax=8, wmin=0.25):
         if K < best:
             best, arg = K, (a, b)
     return best, arg
+
+
+k_min = k_min_v2   # P1c: alias keeps make_e1_grid_v2.py / v2 numbers reproducible; new definition = resonance_v3.k_min_v3
 
 
 # ------------------------------------------------------------------ M7: exact MWIN ----

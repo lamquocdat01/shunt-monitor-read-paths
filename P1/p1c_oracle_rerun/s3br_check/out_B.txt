@@ -1,0 +1,23 @@
+[B.1] Corollary 1.3 two-sided: r(L,H) = sqrt3*sqrt(H - L/3 - H^2)/(1-H) on L <= H <= 1/2
+  formula vs Lemma-1 moments (common.lemma1_stats), 147 random (L,H): max |diff| = 4.44e-16
+  formula vs direct quadrature of the overlap law, 12 points: max |diff| = 9.39e-11
+  max r on grid = 1.7319 (claim sqrt3 = 1.7321; supremum as L->0, H->1/2)
+  r decreasing in L at fixed H on grid: True
+  H=L=0.01: r = 0.1418 (formula) = 0.1418 = Lemma 0.1418; rectangular over-estimates by 7.05x
+  H=L=0.1: r = 0.4581 (formula) = 0.4581 = Lemma 0.4581; rectangular over-estimates by 2.18x
+  H=L=0.0141: r = 0.1685 (formula) = 0.1685 = Lemma 0.1685; rectangular over-estimates by 5.93x
+  min r on this grid (L=H=1e-4) = 0.0141 -> no lower bound as L->0 (r ~ sqrt(2L)): confirmed
+  note: at L=0.25,H=0.5 the symmetric-rectangle u = maxdev/sqrt3 = 0.0722; a rectangle on the true support [0,l] would give l/sqrt12 = 0.0722; exact sd = 0.1021
+
+[B.2] coverage table of §6.2 reproduced by independent MC (100000 draws x 3 seeds), relative error eps/D
+  cell      K    u(MC)   u(formula)  P(|e|<=2u)  half95/u  shortest 95% interval       [THEORY_v2 §6.2: u, half/u, interval]
+  x0.5_D25  0.0  0.8157  0.8165      1.000       1.23     [-1.000; +1.000]  seeds half/u [1.23 1.23 1.22]   | 0.8176, 1.22, [-1.000; +1.000]
+  x0.5_D25  0.5  0.5177  0.5171      1.000       1.44     [-0.744; +0.748]  seeds half/u [1.44 1.44 1.44]   | 0.5189, 1.44, [-0.741; +0.751]
+  x1_D25    0.0  0.5768  0.5774      1.000       1.65     [-0.969; +0.929]  seeds half/u [1.65 1.65 1.64]   | 0.5783, 1.64, [-1.000; +0.899]
+  x1_D25    0.5  0.3662  0.3660      1.000       1.36     [-0.501; +0.496]  seeds half/u [1.36 1.36 1.36]   | 0.3669, 1.36, [-0.501; +0.496]
+  x0.2_D10  0.0  0.9308  0.9309      1.000       1.07     [-1.000; +1.000]  seeds half/u [1.07 1.07 1.07]   | 0.9301, 1.08, [-1.000; +1.000]
+  x1.5_D25  0.5  0.1730  0.1730      1.000       1.44     [-0.247; +0.251]  seeds half/u [1.44 1.44 1.44]   | 0.1726, 1.44, [-0.247; +0.251]
+  x1_D25    7.0  0.0006  0.0006      1.000       1.64     [-0.001; +0.001]  seeds half/u [1.64 1.64 1.64]   | 0.0006, 1.64, [-0.001; +0.001]
+  (shortest 95 % interval found by scanning all 95 %-mass windows of the sorted sample; mean over seeds)
+
+runtime 70 s

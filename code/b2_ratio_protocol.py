@@ -469,7 +469,13 @@ def run_point(rig, inst, w_ms, d_pct, reps, cfg, sim_rng=None, gap_us=None):
             t_us, _, _, i_mA = cfg["meter"].mdump(span_ms + 4000)
             per = e1_host.cnvr_period(t_us)
             P_us = e1_host.train_period_us(tr["span_s"] * 1e6, tr["n"], tr["sum_on_s"] * 1e6)
-            bk = e1_host.beats(per["Tr_us"], P_us, cfg["N_win"](span_ms))
+            # P1c (R-M1): corrected resonance set, Tc = Tr/2 constrained; was e1_host.beats(Tr, P, N) with b <= 8
+            w_meas_us = tr["sum_on_s"] * 1e6 / max(tr["n"], 1)
+            bk = e1_host.beats_v3(per["Tr_us"], P_us, w_meas_us, per["Tr_us"] / 2, cfg["N_win"](span_ms))
+            # P1c (R-M2): Model-2 prediction for this run from the fitted window times (THEORY_22_v3 §4.3 rule 1)
+            st = e1_host.fitted_window_starts_us(t_us, cfg["t_sh_us"], cfg["t_bus_us"])
+            var_m2 = e1_host.predicted_var_m2_from_starts(st / 1000.0, m_train["t0_us"] / 1000.0, P_us / 1000.0, w_meas_us / 1000.0,
+                                                          tr["n"], per["Tr_us"] / 2000.0, per["Tr_us"] / 1000.0)
             m3 = e1_host.alpha_I_m3(t_us, i_mA, m_off["I_A"] * 1e3, m_plat["I_A"] * 1e3, m_train["t0_us"], m_train["t1_us"],
                                     tr["sum_on_s"] * 1e6, per["Tr_us"], cfg["t_sh_us"], cfg["t_bus_us"])
 
@@ -490,6 +496,7 @@ def run_point(rig, inst, w_ms, d_pct, reps, cfg, sim_rng=None, gap_us=None):
                             alpha_I_m3=round(m3["alpha_I"], 6), n_windows_m3=m3["n_windows"],
                             Tr_us=round(per["Tr_us"], 3), se_Tr_us=round(per["se_Tr_us"], 4), cnvr_jitter_us=round(per["jitter_rms_us"], 1),
                             P_us=round(P_us, 2), rho=round(bk["rho"], 8), K=round(bk["K"], 4), res_a=bk["a"], res_b=bk["b"],
+                            K_b_stop=bk["b_stop"], sd_pred_m2_run=round(math.sqrt(max(var_m2, 0.0)), 7),
                             T_plat_C=";".join("%.3f" % x for x in temp_plat), T_train_C=";".join("%.3f" % x for x in temp_train))
             rows[-1].update(n_off=m_off["n"], n_in_plat=m_plat["n_in"],
                             n_span_plat=m_plat["n_span"],

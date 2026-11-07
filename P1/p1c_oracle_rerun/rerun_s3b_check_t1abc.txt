@@ -1,0 +1,81 @@
+== T1a(i): uniform phase => E[eps_N]=0, E[r_n]=0 (MC, seed 22) ==
+  max |z| of mean over 10 cells = 1.99
+
+== T1a(iii)/(iv): commensurate rho=a/b, N=b: eps_N(u) vs e_b(u); zero iff bD in Z or b*Tc/P in Z ==
+  245 (a,b,D) cases: max |eps_N - e_b| = 1.33e-15; iff-condition mismatches printed above (none => PASS)
+  check 'a even' <=> b*Tc/P in Z for Tr=2Tc: True
+
+== T1a(ii): Koksma-type bound with golden ratio rho ==
+  N=    10: N*|eps_N| = 0.018
+  N=   100: N*|eps_N| = 0.091
+  N=  1000: N*|eps_N| = 0.024
+  N= 10000: N*|eps_N| = 0.074
+  N=100000: N*|eps_N| = 0.054
+
+== T1b(b): Fourier series vs MC (seed 22, 100k phases) ==
+  w= 34.05 D=0.25  N=440: Var_F=4.166667e-02 Var_MC=4.165013e-02 z=-0.21
+  w=  68.1 D=0.25  N=16: Var_F=2.083333e-02 Var_MC=2.091398e-02 z=+1.37
+  w= 13.62 D=0.1   N=440: Var_F=8.666667e-03 Var_MC=8.662369e-03 z=-0.45
+  w= 204.3 D=0.25  N=440: Var_F=2.316632e-03 Var_MC=2.310678e-03 z=-0.91
+  w= 300.0 D=0.1   N=440: Var_F=2.144734e-05 Var_MC=2.146199e-05 z=+0.27
+  w=   0.5 D=0.05  N=440: Var_F=1.617267e-10 Var_MC=1.623312e-10 z=+0.99
+  w=  68.1 D=0.25  N=441: Var_F=2.083376e-02 Var_MC=2.079251e-02 z=-0.70
+  w= 100.0 D=0.3   N=441: Var_F=6.115210e-07 Var_MC=6.113714e-07 z=-0.08
+
+== T1b(c): RV_n Fourier vs MC; RV1 closed form (Tr=2Tc) ==
+  w=  68.1 D=0.05  n=10: RV_F=3.333333e-01 RV_MC=3.327583e-01 z=-0.61
+  w= 204.3 D=0.25  n=10: RV_F=3.703704e-02 RV_MC=3.700430e-02 z=-0.31
+  w= 34.05 D=0.25  n= 1: RV_F=6.666667e-01 RV_MC=6.658354e-01 z=-0.67 RV1_closed=6.666667e-01
+  w= 13.62 D=0.1   n= 1: RV_F=8.666667e-01 RV_MC=8.671070e-01 z=+0.47 RV1_closed=8.666667e-01
+  w= 100.0 D=0.3   n= 7: RV_F=3.248061e-04 RV_MC=3.245658e-04 z=-0.23
+  w= 300.0 D=0.1   n= 3: RV_F=6.032752e-03 RV_MC=6.027192e-03 z=-0.56
+  RV1: max |Fourier(Q=2e4) - closed| over 300 x = 8.55e-12
+
+== Table §4 (N=441) recomputation ==
+  x     D     rho    sigma1/D   sqrt(Var eps_441)/D   sqrtRV1   R=y/x
+  0.5   0.25  1.000  0.8165     0.8165               0.8165    1.0000
+  1     0.25  0.500  1.2910     0.5774               0.5774    1.0000
+  1     0.1   0.200  2.3805     0.5774               0.5774    1.0000
+  1     0.05  0.100  3.5119     0.5774               0.5774    1.0000
+  0.2   0.1   1.000  0.9309     0.9309               0.9309    1.0000
+  1.5   0.25  0.333  1.4530     0.2722               0.2722    0.3333
+  2     0.25  0.250  1.5275     0.0035               0.0000    0.0000
+  3     0.25  0.167  1.5986     0.1925               0.1925    0.3333
+  0.05  0.25  10.000 0.0000     0.0000               0.9832    1.0000
+
+== T1b(e): detuning average  E_rho[Var eps_N] = sigma1^2/N ? ==
+  w=34.05 D=0.25 N=441: mean Var over rho in [0.3,1.3] = 9.4482e-05; sigma1^2/N = 9.4482e-05  (note: Tr ranges 41..177 ms vs Tc=68.1 -> windows overlap for Tr<Tc)
+  w=68.1 D=0.25 N=16: mean Var over rho in [0.3,1.3] = 6.5104e-03; sigma1^2/N = 6.5104e-03  (note: Tr ranges 82..354 ms vs Tc=68.1 -> windows overlap for Tr<Tc)
+  w=300.0 D=0.1 N=441: mean Var over rho in [0.3,1.3] = 1.8587e-04; sigma1^2/N = 1.8692e-04  (note: Tr ranges 900..3900 ms vs Tc=68.1 -> windows overlap for Tr<Tc)
+
+== Detuning sensitivity near lock (x=0.5, D=0.25, rho=1, N=441): Var/D^2 vs beats K = N*(rho-1) ==
+  locked SD/D = 0.8165; detuning-average SD/D = sigma1/(D sqrtN) = 0.0389
+  K=    0 beats (P change +0.000%): SD/D = 0.81650   ratio locked/this = 1.0
+  K= 0.25 beats (P change -0.057%): SD/D = 0.73030   ratio locked/this = 1.1
+  K=  0.5 beats (P change -0.113%): SD/D = 0.51640   ratio locked/this = 1.6
+  K= 0.75 beats (P change -0.170%): SD/D = 0.24343   ratio locked/this = 3.4
+  K=  1.0 beats (P change -0.226%): SD/D = 0.00000   ratio locked/this = 194437.1
+  K=  1.5 beats (P change -0.339%): SD/D = 0.17214   ratio locked/this = 4.7
+  K=  2.0 beats (P change -0.451%): SD/D = 0.00000   ratio locked/this = 194529.7
+  K=  3.0 beats (P change -0.676%): SD/D = 0.00004   ratio locked/this = 21609.0
+  K=  5.0 beats (P change -1.121%): SD/D = 0.00000   ratio locked/this = 194479.6
+  K=  7.0 beats (P change -1.562%): SD/D = 0.00021   ratio locked/this = 3969.0
+  K= 10.0 beats (P change -2.217%): SD/D = 0.00000   ratio locked/this = 194469.7
+  K= 20.0 beats (P change -4.338%): SD/D = 0.00000   ratio locked/this = 194435.4
+  Author §6.3 claims ratio 680 at '~0.2 % detuning'. Ratio at K=1 vs K=0.5 differ by ~2 orders of magnitude.
+  (M2 note) zeta variance at K=1: Var O(N Tr, w; P)/(N Tr)^2 /D^2 = 0.00000 (SD/D) -- same order as the M1 'detuned' value, so the 680x applies to M1 not to E-hat - E
+
+== T1c(c): |r_n| <= y/x (Tr=2Tc) over phases, periodic AND irregular trains ==
+  max over 300 random trains of max_phase|r_n| / (y/x) = 1.000000 (<=1 => bound holds; =1 => tight)
+  n=1, x=3: max|r| = 0.33333 vs y/x = 0.33333
+
+== Prop E (MWIN edge bias) vs MC ==
+  w=68.1 D=0.05 n=44 S=58.63s: alpha_edge=-0.02159 MC=-0.02022 z=+0.34
+  w=204.3 D=0.25 n=73 S=59.04s: alpha_edge=-0.00342 MC=-0.00443 z=-0.75
+  w=100.0 D=0.5 n=10 S=1.90s: alpha_edge=-0.03346 MC=-0.03546 z=-5.50
+  w=30.0 D=0.25 n=500 S=59.91s: alpha_edge=-0.00198 MC=-0.00198 z=-0.01
+
+== delta_VI formula vs MC (dV/Von = 2%) ==
+  w=0.5 D=0.25: formula=+0.01500 MC=+0.01500
+  w=204.3 D=0.25: formula=+0.00667 MC=+0.00258
+  w=68.1 D=0.1: formula=+0.01667 MC=+0.01474

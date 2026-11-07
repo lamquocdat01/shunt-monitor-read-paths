@@ -1,0 +1,47 @@
+main_x0.200_D05          unlocked 2769/4001  max ratio M1 0.4841  M2 0.4867
+main_x0.500_D05          unlocked 2674/4001  max ratio M1 0.2811  M2 0.2827
+main_x1.000_D05          unlocked 2769/4001  max ratio M1 0.4005  M2 0.3979
+main_x1.500_D05          unlocked 2283/4001  max ratio M1 0.1921  M2 0.1775
+main_x0.200_D10          unlocked 2769/4001  max ratio M1 0.8536  M2 0.8689
+main_x0.500_D10          unlocked 4001/4001  max ratio M1 0.4008  M2 0.3996
+main_x1.000_D10          unlocked 2674/4001  max ratio M1 0.2268  M2 0.2276
+main_x1.500_D10          unlocked 4001/4001  max ratio M1 0.2519  M2 0.2471
+main_x2.000_D10          unlocked 4001/4001  max ratio M1 0.0864  M2 0.0000
+main_x3.000_D10          unlocked 2283/4001  max ratio M1 0.1945  M2 0.1707
+main_x0.200_D25          unlocked 3597/4001  max ratio M1 0.4021  M2 0.4022
+main_x0.500_D25          unlocked 2807/4001  max ratio M1 0.8869  M2 0.9058
+main_x1.000_D25          unlocked 2807/4001  max ratio M1 0.4056  M2 0.4025
+main_x1.500_D25          unlocked 2807/4001  max ratio M1 0.1822  M2 0.1688
+main_x2.000_D25          unlocked 4001/4001  max ratio M1 0.0579  M2 0.0000
+main_x3.000_D25          unlocked 2807/4001  max ratio M1 0.2817  M2 0.2728
+main_x4.405_D25          unlocked 2762/4001  max ratio M1 0.1830  M2 0.1767
+locked_x0.50_D25         unlocked 2788/4001  max ratio M1 0.8869  M2 0.9056
+locked_x1.00_D25         unlocked 2788/4001  max ratio M1 0.4056  M2 0.4024
+locked_x0.20_D10         unlocked 2788/4001  max ratio M1 0.8536  M2 0.8689
+locked_x1.50_D25         unlocked 2788/4001  max ratio M1 0.1822  M2 0.1688
+null_x0.35_D05           unlocked 3406/4001  max ratio M1 0.2493  M2 0.2447
+null_x0.70_D10           unlocked 4001/4001  max ratio M1 0.2433  M2 0.2386
+kband_x0.50_D25_K0.25    unlocked 2789/4001  max ratio M1 0.8870  M2 0.9057
+kband_x0.50_D25_K0.50    unlocked 2790/4001  max ratio M1 0.8869  M2 0.9058
+kband_x0.50_D25_K0.75    unlocked 2790/4001  max ratio M1 0.8869  M2 0.9057
+kband_x0.50_D25_K1.00    unlocked 2791/4001  max ratio M1 0.8870  M2 0.9057
+kband_x0.50_D25_K1.25    unlocked 2792/4001  max ratio M1 0.8870  M2 0.9058
+kband_x0.50_D25_K1.50    unlocked 2792/4001  max ratio M1 0.8868  M2 0.9057
+multi_x0.50_D25_K7       unlocked 2808/4001  max ratio M1 0.8870  M2 0.9057
+multi_x0.50_D25_K10      unlocked 2816/4001  max ratio M1 0.8869  M2 0.9057
+kband_x1.00_D25_K0.25    unlocked 2789/4001  max ratio M1 0.4056  M2 0.4025
+kband_x1.00_D25_K0.50    unlocked 2790/4001  max ratio M1 0.4056  M2 0.4025
+kband_x1.00_D25_K1.00    unlocked 2791/4001  max ratio M1 0.4056  M2 0.4025
+kband_x1.00_D25_K1.50    unlocked 2792/4001  max ratio M1 0.4056  M2 0.4025
+multi_x1.00_D25_K7       unlocked 2808/4001  max ratio M1 0.4056  M2 0.4025
+multi_x1.00_D25_K10      unlocked 2816/4001  max ratio M1 0.4057  M2 0.4025
+GRID  M1: n 148037 unlocked 109525 max 0.8870 counterexamples 0 | M2 max 0.9058 counterexamples 0
+x=0.200 unlocked 16622/20001 max 0.8875 counterexamples 0
+x=0.500 unlocked 16187/20000 max 0.8863 counterexamples 0
+x=1.000 unlocked 14781/20001 max 0.8835 counterexamples 0
+x=1.500 unlocked 13148/20001 max 0.4801 counterexamples 0
+x=2.000 unlocked 20001/20001 max 0.1788 counterexamples 0
+x=3.000 unlocked  9252/20001 max 0.4522 counterexamples 0
+x=4.405 unlocked 12343/20001 max 0.5177 counterexamples 0
+GLOBAL: n 140006 unlocked 102334 max 0.8875 counterexamples 0
+accept {'grid_ok': True, 'global_ok': True} runtime 241.6

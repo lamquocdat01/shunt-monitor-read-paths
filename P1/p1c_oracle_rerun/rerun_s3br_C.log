@@ -1,0 +1,15 @@
+[C.1] dimensions of MODEL_v2 §2, equation (E1)
+  E_m evaluates to 0.0385051 {'V': 1, 'A': 1, 's': 1, 'ohm': 0}; units == J (V*A*s)? True
+  every delta (dV_g, dI_g, g_T, d_clk, d_AV) is dimensionless and enters multiplicatively; dsh_q in V; dE_sw in J: consistent
+  v1 form "V + dV_g" rejected by the unit tracker: dimension mismatch in +: {'V': 1, 'A': 0, 's': 0, 'ohm': 0} vs {'V': 0, 'A': 0, 's': 0, 'ohm': 0}
+
+[C.2] gain cancels in alpha_I, not in E_m (numerical perturbation)
+  R_sh +5 % : alpha +0.000000 -> +0.000000 (change +0.0e+00); E_m 0.135654 -> 0.129195 (change -4.762%)
+  dI_g +1 % : alpha +0.000000 -> +0.000000 (change -2.2e-16); E_m 0.135654 -> 0.137008 (change +0.998%)
+  g_T +2 %  : alpha +0.000000 -> +0.000000 (change -2.2e-16); E_m 0.135654 -> 0.132997 (change -1.959%)
+  conclusion: scale terms cancel exactly in alpha_I (same monitor, same temperature) and NOT in E_m -- v2 statement confirmed; v1 claim was wrong
+
+[C.3] delta_alias and delta_VI from the same phase: variance of the product vs sum of variances
+  toy (x=0.5, D=0.25, K=0.5, V sag 5%): sd(d_alias)=0.5182, sd(d_VI)=0.0163, corr=+0.390
+  sd of the joint term d_AV = (1+d_alias)(1+d_VI)-1 : 0.5427   vs   sqrt(sd_a^2 + sd_VI^2) = 0.5185
+  conclusion: one jointly simulated term keeps the covariance; adding the two variances would not. MODEL_v2 keeps one term d_AV, so nothing is lost PROVIDED d_AV is simulated jointly (the text says so, but gives no formula/procedure)

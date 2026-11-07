@@ -1,0 +1,250 @@
+{
+ "seed": 22,
+ "s3b": [
+  {
+   "a": "P1\\p1c_oracle_rerun\\rerun_s3b_check_lemma1_cor.txt",
+   "b": "P1\\s3b_check\\out_lemma1.txt",
+   "n_tokens": 72,
+   "identical": false,
+   "n_diff": 17,
+   "identical_to_roundoff": true,
+   "n_diff_beyond_roundoff": 0
+  },
+  {
+   "a": "P1\\p1c_oracle_rerun\\rerun_s3b_check_t1abc.txt",
+   "b": "P1\\s3b_check\\out_t1abc.txt",
+   "n_tokens": 348,
+   "identical": true,
+   "n_diff": 0,
+   "identical_to_roundoff": true,
+   "n_diff_beyond_roundoff": 0
+  },
+  {
+   "a": "P1\\p1c_oracle_rerun\\rerun_s3b_check_rest.txt",
+   "b": "P1\\s3b_check\\out_rest.txt",
+   "n_tokens": 183,
+   "identical": true,
+   "n_diff": 0,
+   "identical_to_roundoff": true,
+   "n_diff_beyond_roundoff": 0
+  },
+  {
+   "a": "P1\\p1c_oracle_rerun\\rerun_s3b_check_m2.txt",
+   "b": "P1\\s3b_check\\out_m2.txt",
+   "n_tokens": 49,
+   "identical": false,
+   "n_diff": 2,
+   "identical_to_roundoff": true,
+   "n_diff_beyond_roundoff": 0
+  }
+ ],
+ "s3b_vs_p1b_rerun": [
+  {
+   "a": "P1\\p1c_oracle_rerun\\rerun_s3b_check_lemma1_cor.txt",
+   "b": "P1\\s3b_rerun\\rerun_check_lemma1_cor.txt",
+   "n_tokens": 72,
+   "identical": true,
+   "n_diff": 0,
+   "identical_to_roundoff": true,
+   "n_diff_beyond_roundoff": 0
+  },
+  {
+   "a": "P1\\p1c_oracle_rerun\\rerun_s3b_check_t1abc.txt",
+   "b": "P1\\s3b_rerun\\rerun_check_t1abc.txt",
+   "n_tokens": 348,
+   "identical": true,
+   "n_diff": 0,
+   "identical_to_roundoff": true,
+   "n_diff_beyond_roundoff": 0
+  },
+  {
+   "a": "P1\\p1c_oracle_rerun\\rerun_s3b_check_rest.txt",
+   "b": "P1\\s3b_rerun\\rerun_check_rest.txt",
+   "n_tokens": 183,
+   "identical": true,
+   "n_diff": 0,
+   "identical_to_roundoff": true,
+   "n_diff_beyond_roundoff": 0
+  },
+  {
+   "a": "P1\\p1c_oracle_rerun\\rerun_s3b_check_m2.txt",
+   "b": "P1\\s3b_rerun\\rerun_check_m2.txt",
+   "n_tokens": 49,
+   "identical": true,
+   "n_diff": 0,
+   "identical_to_roundoff": true,
+   "n_diff_beyond_roundoff": 0
+  }
+ ],
+ "s3br": [
+  {
+   "a": "P1\\p1c_oracle_rerun\\s3br_check\\out_A_unlock.txt",
+   "b": "P1\\s3br_check\\out_A_unlock.txt",
+   "n_tokens": 1369,
+   "identical": true,
+   "n_diff": 0,
+   "identical_to_roundoff": true,
+   "n_diff_beyond_roundoff": 0
+  },
+  {
+   "a": "P1\\p1c_oracle_rerun\\s3br_check\\out_A6_model2.txt",
+   "b": "P1\\s3br_check\\out_A6_model2.txt",
+   "n_tokens": 112,
+   "identical": true,
+   "n_diff": 0,
+   "identical_to_roundoff": true,
+   "n_diff_beyond_roundoff": 0
+  },
+  {
+   "a": "P1\\p1c_oracle_rerun\\s3br_check\\out_B.txt",
+   "b": "P1\\s3br_check\\out_B.txt",
+   "n_tokens": 170,
+   "identical": true,
+   "n_diff": 0,
+   "identical_to_roundoff": true,
+   "n_diff_beyond_roundoff": 0
+  },
+  {
+   "a": "P1\\p1c_oracle_rerun\\s3br_check\\out_C.txt",
+   "b": "P1\\s3br_check\\out_C.txt",
+   "n_tokens": 58,
+   "identical": true,
+   "n_diff": 0,
+   "identical_to_roundoff": true,
+   "n_diff_beyond_roundoff": 0
+  },
+  {
+   "a": "P1\\p1c_oracle_rerun\\s3br_check\\out_A_summary.json",
+   "b": "P1\\s3br_check\\out_A_summary.json",
+   "n_tokens": 161,
+   "identical": true,
+   "n_diff": 0,
+   "identical_to_roundoff": true,
+   "n_diff_beyond_roundoff": 0
+  }
+ ],
+ "note": "s3b originals were produced on the S3b machine; differences there are floating-point round-off (<= 1e-12 abs). s3b_vs_p1b_rerun compares with the P1b re-run on this machine.",
+ "a6": {
+  "rows": [
+   {
+    "cell": "main_x1.000_D05",
+    "n_oracle": 44,
+    "n_host": 45,
+    "P_oracle": 1341.57,
+    "P_host": 1341.57,
+    "mc_oracle": 0.027344999999999998,
+    "v3_at_oracle_nP": 0.027323185645665125,
+    "rel_same": -0.0007977456330178212,
+    "v3_grid": 0.0199093,
+    "rel_v3_grid": -0.2719217407204241,
+    "ok_same": true,
+    "ok_v3_grid": false
+   },
+   {
+    "cell": "main_x0.200_D05",
+    "n_oracle": 223,
+    "n_host": 224,
+    "P_oracle": 268.314,
+    "P_host": 268.314,
+    "mc_oracle": 0.03486566666666666,
+    "v3_at_oracle_nP": 0.03493216936659158,
+    "rel_same": 0.0019073979155688203,
+    "v3_grid": 0.0324487,
+    "rel_v3_grid": -0.06932225589644059,
+    "ok_same": true,
+    "ok_v3_grid": false
+   },
+   {
+    "cell": "main_x1.500_D05",
+    "n_oracle": 29,
+    "n_host": 30,
+    "P_oracle": 2012.355,
+    "P_host": 2012.355,
+    "mc_oracle": 0.014384666666666665,
+    "v3_at_oracle_nP": 0.014423646317143374,
+    "rel_same": 0.0027098056131558135,
+    "v3_grid": 0.00991735,
+    "rel_v3_grid": -0.3105610140427306,
+    "ok_same": true,
+    "ok_v3_grid": false
+   },
+   {
+    "cell": "null_x0.35_D05",
+    "n_oracle": 125,
+    "n_host": 126,
+    "P_oracle": 476.7,
+    "P_host": 476.7,
+    "mc_oracle": 0.006996666666666666,
+    "v3_at_oracle_nP": 0.007004760286184649,
+    "rel_same": 0.0011567822083826673,
+    "v3_grid": 1.1484e-15,
+    "rel_v3_grid": -0.9999999999998359,
+    "ok_same": true,
+    "ok_v3_grid": false
+   },
+   {
+    "cell": "null_x0.70_D10",
+    "n_oracle": 125,
+    "n_host": 126,
+    "P_oracle": 476.7,
+    "P_host": 476.7,
+    "mc_oracle": 0.005827666666666666,
+    "v3_at_oracle_nP": 0.005842373946716926,
+    "rel_same": 0.002523699602515528,
+    "v3_grid": 8.02153e-16,
+    "rel_v3_grid": -0.9999999999998623,
+    "ok_same": true,
+    "ok_v3_grid": false
+   },
+   {
+    "cell": "kband_x0.50_D25_K1.00",
+    "n_oracle": 439,
+    "n_host": 440,
+    "P_oracle": 136.5095,
+    "P_host": 136.51,
+    "mc_oracle": 0.001976,
+    "v3_at_oracle_nP": 0.0019800859077558244,
+    "rel_same": 0.0020677670829072348,
+    "v3_grid": 0.00119722,
+    "rel_v3_grid": -0.3941194331983806,
+    "ok_same": true,
+    "ok_v3_grid": false
+   },
+   {
+    "cell": "multi_x0.50_D25_K7",
+    "n_oracle": 433,
+    "n_host": 434,
+    "P_oracle": 138.3968,
+    "P_host": 138.397,
+    "mc_oracle": 0.0018726666666666666,
+    "v3_at_oracle_nP": 0.0018760695752886233,
+    "rel_same": 0.0018171459355411645,
+    "v3_grid": 8.40025e-05,
+    "rel_v3_grid": -0.9551428444286223,
+    "ok_same": true,
+    "ok_v3_grid": false
+   },
+   {
+    "cell": "main_x0.500_D25",
+    "n_oracle": 433,
+    "n_host": 434,
+    "P_oracle": 138.2975,
+    "P_host": 138.298,
+    "mc_oracle": 0.033506,
+    "v3_at_oracle_nP": 0.03342588509268472,
+    "rel_same": -0.002391061520780724,
+    "v3_grid": 0.0322555,
+    "rel_v3_grid": -0.03732167373007822,
+    "ok_same": true,
+    "ok_v3_grid": false
+   }
+  ],
+  "all_ok_same": true,
+  "all_ok_v3_grid": false,
+  "n_ok_v3_grid": 0,
+  "n": 8,
+  "max_rel_same": 0.0027098056131558135
+ },
+ "all_reruns_identical": false,
+ "all_reruns_roundoff": true
+}

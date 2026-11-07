@@ -1,0 +1,50 @@
+x0.5_D25  K=0.00 model1 u=0.8165 delta=5.0e-03 GUF [-1.6003;+1.6003] MCM [-1.0000;+1.0000] d_low=0.6003 d_high=0.6003 validated=False half_short/u=1.22 half_sym/u=1.22 spread=0.0e+00
+x0.5_D25  K=0.00 model2 u=0.8165 delta=5.0e-03 GUF [-1.6003;+1.6003] MCM [-1.0000;+1.0000] d_low=0.6003 d_high=0.6003 validated=False half_short/u=1.22 half_sym/u=1.22 spread=0.0e+00
+x0.5_D25  K=0.50 model1 u=0.5171 delta=5.0e-03 GUF [-1.0135;+1.0135] MCM [-0.7486;+0.7486] d_low=0.2650 d_high=0.2649 validated=False half_short/u=1.44 half_sym/u=1.45 spread=1.5e-04
+x0.5_D25  K=0.50 model2 u=0.5170 delta=5.0e-03 GUF [-1.0133;+1.0133] MCM [-0.7485;+0.7483] d_low=0.2648 d_high=0.2650 validated=False half_short/u=1.44 half_sym/u=1.45 spread=2.8e-04
+x1_D25    K=0.00 model1 u=0.5774 delta=5.0e-03 GUF [-1.1316;+1.1316] MCM [-0.9501;+0.9504] d_low=0.1815 d_high=0.1812 validated=False half_short/u=1.64 half_sym/u=1.65 spread=2.9e-03
+x1_D25    K=0.00 model2 u=0.5774 delta=5.0e-03 GUF [-1.1316;+1.1316] MCM [-0.9500;+0.9504] d_low=0.1816 d_high=0.1812 validated=False half_short/u=1.65 half_sym/u=1.65 spread=2.0e-03
+x1_D25    K=0.50 model1 u=0.3660 delta=5.0e-03 GUF [-0.7173;+0.7173] MCM [-0.4999;+0.4989] d_low=0.2174 d_high=0.2185 validated=False half_short/u=1.36 half_sym/u=1.36 spread=3.3e-05
+x1_D25    K=0.50 model2 u=0.3656 delta=5.0e-03 GUF [-0.7165;+0.7165] MCM [-0.4993;+0.4993] d_low=0.2172 d_high=0.2172 validated=False half_short/u=1.36 half_sym/u=1.37 spread=2.7e-05
+x1_D25    K=7.00 model1 u=0.0006 delta=5.0e-06 GUF [-0.0012;+0.0012] MCM [-0.0010;+0.0010] d_low=0.0002 d_high=0.0002 validated=False half_short/u=1.64 half_sym/u=1.65 spread=2.3e-06
+x1_D25    K=7.00 model2 u=0.0006 delta=5.0e-06 GUF [-0.0012;+0.0012] MCM [-0.0010;+0.0010] d_low=0.0002 d_high=0.0002 validated=False half_short/u=1.64 half_sym/u=1.65 spread=1.8e-06
+x0.2_D10  K=0.00 model1 u=0.9309 delta=5.0e-03 GUF [-1.8247;+1.8247] MCM [-1.0000;+1.0000] d_low=0.8247 d_high=0.8247 validated=False half_short/u=1.07 half_sym/u=1.07 spread=0.0e+00
+x0.2_D10  K=0.00 model2 u=0.9309 delta=5.0e-03 GUF [-1.8247;+1.8247] MCM [-1.0000;+1.0000] d_low=0.8247 d_high=0.8247 validated=False half_short/u=1.07 half_sym/u=1.07 spread=0.0e+00
+x0.2_D10  K=0.50 model1 u=0.5673 delta=5.0e-03 GUF [-1.1119;+1.1119] MCM [-0.8948;+0.8949] d_low=0.2171 d_high=0.2170 validated=False half_short/u=1.57 half_sym/u=1.58 spread=2.2e-04
+x0.2_D10  K=0.50 model2 u=0.5673 delta=5.0e-03 GUF [-1.1119;+1.1119] MCM [-0.8946;+0.8946] d_low=0.2172 d_high=0.2172 validated=False half_short/u=1.57 half_sym/u=1.58 spread=5.6e-04
+x1.5_D25  K=0.00 model1 u=0.2722 delta=5.0e-03 GUF [-0.5334;+0.5334] MCM [-0.3333;+0.3333] d_low=0.2001 d_high=0.2001 validated=False half_short/u=1.22 half_sym/u=1.22 spread=0.0e+00
+x1.5_D25  K=0.00 model2 u=0.2722 delta=5.0e-03 GUF [-0.5334;+0.5334] MCM [-0.3333;+0.3333] d_low=0.2001 d_high=0.2001 validated=False half_short/u=1.22 half_sym/u=1.22 spread=0.0e+00
+x1.5_D25  K=0.50 model1 u=0.1730 delta=5.0e-03 GUF [-0.3391;+0.3391] MCM [-0.2489;+0.2503] d_low=0.0902 d_high=0.0888 validated=False half_short/u=1.44 half_sym/u=1.44 spread=6.1e-05
+x1.5_D25  K=0.50 model2 u=0.1719 delta=5.0e-03 GUF [-0.3370;+0.3370] MCM [-0.2489;+0.2489] d_low=0.0881 d_high=0.0881 validated=False half_short/u=1.44 half_sym/u=1.45 spread=1.2e-04
+x1.5_D25  K=7.00 model1 u=0.0033 delta=5.0e-05 GUF [-0.0064;+0.0064] MCM [-0.0062;+0.0031] d_low=0.0002 d_high=0.0033 validated=False half_short/u=1.41 half_sym/u=1.42 spread=7.0e-07
+x1.5_D25  K=7.00 model2 u=0.0006 delta=5.0e-06 GUF [-0.0012;+0.0012] MCM [-0.0008;+0.0008] d_low=0.0004 d_high=0.0004 validated=False half_short/u=1.29 half_sym/u=1.29 spread=0.0e+00
+{
+ "n_rows": 10,
+ "n_validated_m1": 0,
+ "n_validated_m2": 0,
+ "half_short_range_m2": [
+  1.0741723110591181,
+  1.6450413539171858
+ ],
+ "half_short_range_m1": [
+  1.074172311059139,
+  1.6449306622064448
+ ],
+ "source": {
+  "doc": "JCGM 101:2008",
+  "url": "https://www.bipm.org/documents/20126/2071204/JCGM_101_2008_E.pdf",
+  "sha256": "6d8548af875df112dfc5cf14eb974f5544341f4a31cbbdfc19fc5ed155d8fa20",
+  "clauses_verified": [
+   "3.15",
+   "3.16",
+   "3.20",
+   "5.10.1 b) c) NOTE 2 NOTE 3",
+   "5.7.2 c)",
+   "5.7.2 NOTE 4",
+   "7.9.2",
+   "8.1.2",
+   "8.1.3 (19) (20)",
+   "8.2"
+  ]
+ }
+}
