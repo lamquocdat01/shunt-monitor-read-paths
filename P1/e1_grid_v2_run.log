@@ -1,0 +1,81 @@
+main_x0.200_D05 main 0.032302 0.8642 1.1128 feas True
+main_x0.500_D05 main 0.030108 0.8394 1.1408 feas True
+main_x1.000_D05 main 0.023027 0.7826 1.211 feas True
+main_x1.500_D05 main 0.015474 0.6631 1.3163 feas True
+main_x2.000_D05 main (infeasible) None None None feas False
+main_x3.000_D05 main (infeasible) None None None feas False
+main_x4.405_D05 main (infeasible) None None None feas False
+main_x0.200_D10 main 0.032263 0.8611 1.1121 feas True
+main_x0.500_D10 main 0.004035 0.637 1.2372 feas True
+main_x1.000_D10 main 0.0214 0.8276 1.1575 feas True
+main_x1.500_D10 main 0.007873 0.7748 1.1736 feas True
+main_x2.000_D10 main 0.006141 0.2645 1.4131 feas True
+main_x3.000_D10 main 0.012821 0.6574 1.3064 feas True
+main_x4.405_D10 main (infeasible) None None None feas False
+main_x0.200_D25 main 0.002978 0.8376 1.1427 feas True
+main_x0.500_D25 main 0.03262 0.8565 1.1251 feas True
+main_x1.000_D25 main 0.023373 0.8508 1.1292 feas True
+main_x1.500_D25 main 0.011751 0.8348 1.1467 feas True
+main_x2.000_D25 main 0.003464 0.7113 1.1861 feas True
+main_x3.000_D25 main 0.009623 0.7915 1.1891 feas True
+main_x4.405_D25 main 0.003604 0.7233 1.2406 feas True
+locked_x0.50_D25 locked 0.816497 0.8668 1.1057 feas True
+locked_x1.00_D25 locked 0.577356 0.8226 1.1567 feas True
+locked_x0.20_D10 locked 0.930949 0.909 1.0645 feas True
+locked_x1.50_D25 locked 0.272166 0.8739 1.1056 feas True
+null_x0.35_D05 null (a even) 0.0 0.0 0.0 feas True
+null_x0.70_D10 null (a even) 0.0 0.0 0.0 feas True
+kband_x0.50_D25_K0.25 kband 0.730802 0.8604 1.1157 feas True
+kband_x0.50_D25_K0.50 kband 0.517112 0.848 1.1329 feas True
+kband_x0.50_D25_K0.75 kband 0.243938 0.8646 1.1172 feas True
+kband_x0.50_D25_K1.00 kband 0.0 0.0 0.0 feas True
+kband_x0.50_D25_K1.25 kband 0.146566 0.8659 1.1162 feas True
+kband_x0.50_D25_K1.50 kband 0.172849 0.8495 1.1331 feas True
+multi_x0.50_D25_K7 multibeat 0.0 0.0 0.0 feas True
+multi_x0.50_D25_K10 multibeat 4e-06 0.8734 1.1056 feas True
+kband_x1.00_D25_K0.25 kband 0.516989 0.8459 1.1372 feas True
+kband_x1.00_D25_K0.50 kband 0.365982 0.8602 1.1178 feas True
+kband_x1.00_D25_K1.00 kband 0.0 0.0 0.0 feas True
+kband_x1.00_D25_K1.50 kband 0.122561 0.8616 1.1166 feas True
+multi_x1.00_D25_K7 multibeat 0.000601 0.8223 1.1572 feas True
+multi_x1.00_D25_K10 multibeat 0.002652 0.8202 1.1633 feas True
+{
+ "draft": true,
+ "seeds": [
+  22,
+  23,
+  24,
+  25,
+  26
+ ],
+ "N": 441,
+ "K_unlock": 6.684507609859605,
+ "runs": 30,
+ "run_s": 138.0,
+ "overhead": 1.15,
+ "n_cells": 41,
+ "n_feasible": 37,
+ "roles": {
+  "main": 17,
+  "locked": 4,
+  "null (a even)": 2,
+  "kband": 10,
+  "multibeat": 4
+ },
+ "infeasible": [
+  "main_x2.000_D05",
+  "main_x3.000_D05",
+  "main_x4.405_D05",
+  "main_x4.405_D10"
+ ],
+ "machine_hours": 42.55,
+ "nights_8h": 6,
+ "allan_plan": {
+  "per_night_min": 30,
+  "once_h": 2,
+  "conversions_per_hour": 26431
+ },
+ "accept_lo_min": 0.2645,
+ "accept_hi_max": 1.4131,
+ "max_abs_dsd_dlnTc": 482.7979
+}

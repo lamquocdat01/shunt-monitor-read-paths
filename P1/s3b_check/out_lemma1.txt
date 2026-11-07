@@ -1,0 +1,25 @@
+== Lemma 1: E[O], Var O, max|O-EO| vs dense-phase quadrature ==
+400 random (A,B), C=1, 2e6 midpoint phases: max |err| E=5.98e-14 Var=1.96e-14 maxdev=5.98e-14
+  A=0.5    B=0.5    E err=0.0e+00 Var err=2.1e-14 maxdev err=2.5e-07
+  A=0.5    B=0.1    E err=1.4e-17 Var err=4.2e-15 maxdev err=1.4e-17
+  A=0.1    B=0.1    E err=1.7e-18 Var err=4.2e-15 maxdev err=2.5e-07
+  A=1.0    B=0.3    E err=5.6e-17 Var err=3.1e-33 maxdev err=5.6e-17
+  A=2.0    B=0.3    E err=1.1e-16 Var err=1.2e-32 maxdev err=1.1e-16
+  A=0.999  B=0.3    E err=0.0e+00 Var err=4.2e-17 maxdev err=1.4e-16
+  A=0.001  B=0.3    E err=1.6e-19 Var err=4.2e-17 maxdev err=1.1e-19
+  A=0.3    B=0.999  E err=5.6e-17 Var err=4.2e-17 maxdev err=1.4e-16
+
+== Cor 1.1: sigma1(x,D) vs direct Var f(U) ==
+300 random (x,D): max |sigma1 direct - closed form| = 9.47e-11
+
+== Cor 1.2 bounds on a 9000-point grid ==
+max (sigma1 - bound) = -8.39e-08  (negative => no violation)
+
+== Cor 1.3: ratio sigma_exact / (B1/sqrt3) over grid ==
+sigma/u_rect: max = 1.726 (authors: 1.73 under-estimate), MIN = 0.1002 (rect OVER-estimates by 10x)
+
+== Lemma 2: R_s Bernoulli form vs direct; F2''=R_s; C_f vs MC; double-integral identity ==
+R_s: max |Bernoulli - direct| = 4.48e-06
+F2'': max |finite diff - R_s| = 3.65e-09 (h=1e-4, kinks of R_s limit this)
+C_f(Delta): max |quadrature - formula| = 7.30e-13
+double-integral identity: max |midpoint quadrature - formula| = 6.29e-08 (quadrature error ~1e-5)

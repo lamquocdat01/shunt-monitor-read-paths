@@ -1,0 +1,8 @@
+kcurve x0.5_D25 97
+kcurve x1_D25 148
+kcurve x0.2_D10 197
+kcurve x1.5_D25 247
+unlock 281
+mwin 351
+m8 360
+done 380.0 R3 True R2 fail 0 / 1 unlock c_N 0.884 mwin domain K>= 99

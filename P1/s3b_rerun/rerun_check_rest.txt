@@ -1,0 +1,39 @@
+D:\PhD Program\02. Working\22_Millijoule_Uncertainty\P1\s3b_check\check_rest.py:57: RuntimeWarning: divide by zero encountered in scalar divide
+  worst = max(worst, (np.abs(eps - eb).max()) / (2 * s / N * B1))
+== T1b(e) second part: P uniform over interval of length Tr => E RV_n = RV1/n ==
+  w=34.05 n=10: mean RV_n over P = 6.66667e-02; RV1/n = 6.66667e-02
+  w=68.1 n=5: mean RV_n over P = 6.66667e-02; RV1/n = 6.66667e-02
+  w=150.0 n=20: mean RV_n over P = 3.66028e-04; RV1/n = 3.66028e-04
+
+== T1c(b): max_u |e_b| closed form vs direct ==
+  max |direct - formula| = 3.19e-16
+
+== T1c(c) for M1 (N multiple of b): |eps_N|/D <= y/x and <= Tr^2/(4 a^2 Tc w) ==
+  max ratio to y/x = 1.0000; max ratio to Tr^2/(4a^2 Tc w) = 1.0000  (<=1 => PASS)
+
+== T1a(iii) remainder: |eps_N - e_b| <= 2 (s/N) B1 ==
+  max |eps_N - e_b| / (2 s B1 / N) = inf (<=1 => PASS)
+
+== Boundary limits (§5 table) ==
+  D=0.05 w=5.0: sigma1/D = 0.6576, sqrt(x/(4D^2)) bound (D fixed, w<<Tc) = 7.3421
+  D=0.05 w=1.0: sigma1/D = 0.1391, sqrt(x/(4D^2)) bound (D fixed, w<<Tc) = 1.4684
+  D=0.05 w=0.2: sigma1/D = 0.0058, sqrt(x/(4D^2)) bound (D fixed, w<<Tc) = 0.2937
+  D=0.05 w=0.05: sigma1/D = 0.0040, sqrt(x/(4D^2)) bound (D fixed, w<<Tc) = 0.0734
+  P=200.0 w=5.0: sigma1/D = 1.3656; sqrt(P/Tc - 1) = 1.3917; sqrtRV1 = 0.9752; sqrt(Tr/Tc-1)=1
+  P=200.0 w=1.0: sigma1/D = 1.3865; sqrt(P/Tc - 1) = 1.3917; sqrtRV1 = 0.9951; sqrt(Tr/Tc-1)=1
+  P=200.0 w=0.1: sigma1/D = 1.3912; sqrt(P/Tc - 1) = 1.3917; sqrtRV1 = 0.9995; sqrt(Tr/Tc-1)=1
+  P=500.0 w=5.0: sigma1/D = 2.4824; sqrt(P/Tc - 1) = 2.5184; sqrtRV1 = 0.9752; sqrt(Tr/Tc-1)=1
+  P=500.0 w=1.0: sigma1/D = 2.5112; sqrt(P/Tc - 1) = 2.5184; sqrtRV1 = 0.9951; sqrt(Tr/Tc-1)=1
+  P=500.0 w=0.1: sigma1/D = 2.5176; sqrt(P/Tc - 1) = 2.5184; sqrtRV1 = 0.9995; sqrt(Tr/Tc-1)=1
+
+== Prop E: discrepancy MC - alpha_edge vs K (claimed O(1/K^2)) ==
+  n=  5 K~   6.1: alpha=-0.06549 MC=-0.06700 diff=-1.51e-03  diff*K^2=-0.056  diff*K=-0.009
+  n= 10 K~  13.5: alpha=-0.03346 MC=-0.03588 diff=-2.42e-03  diff*K^2=-0.438  diff*K=-0.033
+  n= 20 K~  28.1: alpha=-0.01688 MC=-0.01704 diff=-1.55e-04  diff*K^2=-0.123  diff*K=-0.004
+  n= 40 K~  57.5: alpha=-0.00848 MC=-0.00848 diff=-6.71e-06  diff*K^2=-0.022  diff*K=-0.000
+  n= 80 K~ 116.2: alpha=-0.00425 MC=-0.00422 diff=+2.48e-05  diff*K^2=+0.335  diff*K=+0.003
+
+== T1d cascade: boxcar Ts -> comb Tg -> sliding mean Nw -> Nr reads spaced Tread, vs Fourier product (MC) ==
+  P=0.8185 D=0.25: Var_formula=7.3090e-02 Var_MC=7.3186e-02 z=+0.36
+  P=0.1364 D=0.25: Var_formula=8.3951e-10 Var_MC=8.3614e-10 z=-2.90
+  P=2.3700 D=0.3: Var_formula=7.0403e-06 Var_MC=7.0743e-06 z=+1.46

@@ -1,0 +1,64 @@
+{
+ "draft": true,
+ "seeds": [
+  22,
+  23,
+  24,
+  25,
+  26
+ ],
+ "N": 441,
+ "K_unlock": 6.684507609859605,
+ "runs": 30,
+ "run_s": 138.0,
+ "overhead": 1.15,
+ "n_cells": 41,
+ "n_feasible": 37,
+ "roles": {
+  "main": 17,
+  "locked": 4,
+  "null (a even)": 2,
+  "kband": 10,
+  "multibeat": 4
+ },
+ "infeasible": [
+  "main_x2.000_D05",
+  "main_x3.000_D05",
+  "main_x4.405_D05",
+  "main_x4.405_D10"
+ ],
+ "machine_hours": 42.55,
+ "nights_8h": 6,
+ "allan_plan": {
+  "per_night_min": 30,
+  "once_h": 2,
+  "conversions_per_hour": 26431
+ },
+ "accept_lo_min": 0.2645,
+ "accept_hi_max": 1.4131,
+ "max_abs_dsd_dlnTc": 482.7979,
+ "thermal_mid": {
+  "config": "1 x 10 ohm (0.44 A work point, TANG1 stage1b)",
+  "I_A": 0.455,
+  "P_each_on_W": 2.07,
+  "P_each_avg_at_D_W": 0.517,
+  "D": 0.25,
+  "Rth_C_per_W": 40.0,
+  "tau_s": 120.0,
+  "T_rise_max_C": 36.79,
+  "T_plat_minus_T_train_C": -2.81,
+  "alpha_bias_from_TCR_pct": -0.014
+ },
+ "thermal_worst": {
+  "config": "1 x 10 ohm (0.44 A work point, TANG1 stage1b)",
+  "I_A": 0.455,
+  "P_each_on_W": 2.07,
+  "P_each_avg_at_D_W": 0.517,
+  "D": 0.25,
+  "Rth_C_per_W": 60.0,
+  "tau_s": 30.0,
+  "T_rise_max_C": 83.73,
+  "T_plat_minus_T_train_C": 0.95,
+  "alpha_bias_from_TCR_pct": 0.0048
+ }
+}

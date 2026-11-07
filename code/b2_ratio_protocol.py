@@ -52,6 +52,9 @@ import argparse, io, json, math, os, pathlib, random, statistics, sys, time
 
 import numpy as np
 
+sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
+import e1_host  # noqa: E402  (P1b: CNVR timing, M3, K, dcdc)
+
 ROOT = pathlib.Path(__file__).resolve().parents[1]
 OUT_DIR = ROOT / "results_22"
 
@@ -65,9 +68,21 @@ INA3221 = dict(
     lsb_w=0.040,                # lượng tử công suất @5 V
     noise_w=0.0087,             # Allan(1 s) nền đã LỌC, đo 21-09 (t05_idle48h)
 )
+# ── INA219 giàn B1 (pulse_fw-1.2, MODE 111, đọc theo CNVR) ── P1b, thay cho mô hình C2b khi --instrument ina219
+# Shunt đổi 68,10 ms rồi bus 68,10 ms: cửa sổ shunt 68,10 ms lặp mỗi Tr = 136,2 ms (khoảng mù 50 %), host nhận
+# MỌI lần chuyển đổi. Bản cũ dưới đây (C2b, host hỏi vòng 155 ms, không có khoảng mù) giữ tên ina219_c2b.
+INA219_B1 = dict(
+    name="INA219/ESP32-S3 B1 (MODE 111, CNVR)",
+    conv_window_s=68.10e-3,
+    conv_stride_s=136.2e-3,
+    avg_n=1,
+    read_period_s=136.2e-3,
+    lsb_w=0.1e-3 * 5.0,
+    noise_w=0.0005,             # CHƯA ĐO trên giàn mới, như bản C2b
+)
 # ── INA219 giàn C2b (rig_spec.md §INA219, Deep3) ───────────────────────────
 INA219 = dict(
-    name="INA219/ESP32-S3",
+    name="INA219/ESP32-S3 C2b (Deep3, host poll)",
     conv_window_s=68.10e-3,     # boxcar thật, 128 mẫu
     conv_stride_s=68.10e-3,     # boxcar liền mạch, không có khe mù bên trong
     avg_n=1,                    # tầng cứng đã trung bình rồi
@@ -100,7 +115,7 @@ def load_grid_csv(path):
         for r in csv.DictReader(f):
             if r.get("feasible", "1") not in ("1", "True", "true"):
                 continue
-            w_ms, d_pct, gap_us = float(r["w_ms"]), float(r["D_pct"]), int(r["gap_us"])
+            w_ms, d_pct, gap_us = float(r["w_ms"]), float(r.get("D_pct") or r["D_actual_pct"]), int(r["gap_us"])  # v2 grid: D_actual_pct
             w_us = int(round(w_ms * 1e3))
             if not (MIN_GAP_US <= gap_us <= MAX_GAP_US) or w_us > MAX_PULSE_US:
                 raise ValueError("ô %s vượt chốt firmware: w=%d µs gap=%d µs" % (r["point_id"], w_us, gap_us))
@@ -236,6 +251,22 @@ class PulseRig:
         raise TimeoutError("không thấy %s sau %r (dòng cuối: %r)"
                            % (expect_prefix, line, last))
 
+    def collect(self, line, done_prefix, timeout=60.0):
+        """Lệnh trả NHIỀU dòng (MDUMP): gom mọi dòng tới dòng bắt đầu bằng done_prefix."""
+        self.s.write((line + "\n").encode())
+        t0 = time.monotonic()
+        out = []
+        while time.monotonic() - t0 < timeout:
+            raw = self.s.readline().decode(errors="replace").strip()
+            if not raw:
+                continue
+            if raw.startswith("ERR,"):
+                raise RuntimeError("rig báo lỗi cho %r: %s" % (line, raw))
+            out.append(raw)
+            if raw.startswith(done_prefix):
+                return out
+        raise TimeoutError("không thấy %s sau %r" % (done_prefix, line))
+
     def query(self, line, expect_prefix, timeout=10.0):
         """Lệnh hỏi đáp ngắn (METER, MREAD, MWIN, TEMP, ...)."""
         return self.cmd(line, expect_prefix, timeout=timeout)
@@ -361,6 +392,17 @@ class RigIna219Meter:
         d = self.parse_mwin(self.rig.query("MWIN %d" % k, "MWIN,"))
         return self._finish(d, "n_in")
 
+    def mdump(self, ms):
+        """P1b: mọi phép chuyển đổi trong `ms` cuối, có nhãn thời gian CNVR. I quy đổi theo R_shunt của host."""
+        lines = self.rig.collect("MDUMP %d" % int(ms), "MDUMP_DONE", timeout=ms / 1000 + 60)
+        t, b, s, i = e1_host.parse_mdump(lines)
+        return t, b, s, s * 0.01 / self.r            # mA = Vsh[mV] / R; raw_sh LSB 10 uV
+
+    def temps(self):
+        """P1b: DS18B20 (GPIO5). Trả list nhiệt độ °C; [] nếu chưa lắp."""
+        f = self.rig.query("TEMP", "TEMP,", timeout=10).split(",")
+        return [float(x.split(":")[1]) for x in f[2:] if ":" in x]
+
 
 class SimPulseRig:
     def __init__(self, rng):
@@ -417,9 +459,19 @@ def run_point(rig, inst, w_ms, d_pct, reps, cfg, sim_rng=None, gap_us=None):
             p_train = simulate_reading(inst, cfg["p_on"], cfg["p_base"], w_s,
                                        gap_s, cfg["train_s"], sim_rng)
         else:
+            temp_plat = cfg["meter"].temps()
             tr = rig.train(int(round(w_s * 1e6)), n_pulse, int(round(gap_s * 1e6)))
             m_train = cfg["meter"].window_mean(0)
             p_train = m_train["P_W"]
+            temp_train = cfg["meter"].temps()
+            # P1b: mọi cửa sổ có nhãn CNVR -> Tr, K, ước lượng M3 (đếm mọi cửa sổ) từ DÒNG
+            span_ms = (m_train["t1_us"] - m_train["t0_us"]) / 1000.0
+            t_us, _, _, i_mA = cfg["meter"].mdump(span_ms + 4000)
+            per = e1_host.cnvr_period(t_us)
+            P_us = e1_host.train_period_us(tr["span_s"] * 1e6, tr["n"], tr["sum_on_s"] * 1e6)
+            bk = e1_host.beats(per["Tr_us"], P_us, cfg["N_win"](span_ms))
+            m3 = e1_host.alpha_I_m3(t_us, i_mA, m_off["I_A"] * 1e3, m_plat["I_A"] * 1e3, m_train["t0_us"], m_train["t1_us"],
+                                    tr["sum_on_s"] * 1e6, per["Tr_us"], cfg["t_sh_us"], cfg["t_bus_us"])
 
         d_meas = tr["duty"]
         denom = d_meas * (p_plat - p_off)
@@ -431,6 +483,14 @@ def run_point(rig, inst, w_ms, d_pct, reps, cfg, sim_rng=None, gap_us=None):
                          P_off_W=round(p_off, 6), P_plat_W=round(p_plat, 6),
                          P_train_W=round(p_train, 6), alpha=round(alpha, 6)))
         if sim_rng is None:
+            i_off, i_plat, i_tr = m_off["I_A"], m_plat["I_A"], m_train["I_A"]
+            den_i = d_meas * (i_plat - i_off)
+            rows[-1].update(alpha_P_mwin=round(alpha, 6),
+                            alpha_I_mwin=round((i_tr - i_off) / den_i - 1.0, 6) if den_i else float("nan"),
+                            alpha_I_m3=round(m3["alpha_I"], 6), n_windows_m3=m3["n_windows"],
+                            Tr_us=round(per["Tr_us"], 3), se_Tr_us=round(per["se_Tr_us"], 4), cnvr_jitter_us=round(per["jitter_rms_us"], 1),
+                            P_us=round(P_us, 2), rho=round(bk["rho"], 8), K=round(bk["K"], 4), res_a=bk["a"], res_b=bk["b"],
+                            T_plat_C=";".join("%.3f" % x for x in temp_plat), T_train_C=";".join("%.3f" % x for x in temp_train))
             rows[-1].update(n_off=m_off["n"], n_in_plat=m_plat["n_in"],
                             n_span_plat=m_plat["n_span"],
                             n_in_train=m_train["n_in"],
@@ -461,6 +521,55 @@ def check_rig(rig):
     return cfg
 
 
+def dcdc_check(args):
+    """P1b: --dcdc-check. Đo điện trở nguồn từ plateau so với tắt tải, rồi in cận |δ_dc| ≤ R_src·I_on·(1−D)/V_on
+    cho từng D của lưới. Phần thứ hai trong mô tả gốc (plateau thứ hai ở dòng trung bình bằng train) cần một tải
+    thứ hai do người lắp: KHÔNG tự động hoá ở đây. Ghi JSON vào --out."""
+    rig = PulseRig(args.pulse_port)
+    check_rig(rig)
+    meter = RigIna219Meter(rig, args.r_shunt)
+    rows = []
+    for r in range(args.dcdc_reps):
+        rig.off()
+        m_off = meter.off_mean(10.0)
+        rig.plateau(10000)
+        m_on = meter.window_mean(0)
+        rig.off()
+        for d in sorted({0.05, 0.10, 0.25}):
+            rows.append(dict(rep=r + 1, D=d, V_off=m_off["Vbus_V"], V_on=m_on["Vbus_V"], I_on_A=m_on["I_A"] - m_off["I_A"],
+                             **e1_host.dcdc_bound(m_off["Vbus_V"], m_on["Vbus_V"], m_on["I_A"] - m_off["I_A"], d)))
+    out = pathlib.Path(args.out); out.mkdir(parents=True, exist_ok=True)
+    (out / "dcdc_check.json").write_text(json.dumps(rows, indent=1), encoding="utf-8")
+    for x in rows:
+        print("rep %d D=%.2f  R_src=%.4f Ω  |δ_dc| ≤ %.4f %%" % (x["rep"], x["D"], x["R_src_ohm"], 100 * x["delta_dc_bound"]))
+    return 0
+
+
+def measure_tr(args):
+    """P1b: --measure-tr S. Gom nhãn thời gian CNVR S giây (MDUMP từng khúc 240 s < vòng ring 2048 × 136 ms),
+    tính Tr và độ lệch Allan của đồng hồ chuyển đổi. Không đóng cắt tải. Ghi JSON vào --out."""
+    rig = PulseRig(args.pulse_port)
+    check_rig(rig)
+    meter = RigIna219Meter(rig, args.r_shunt)
+    rig.off()
+    ts, last = [], -1.0
+    t_end = time.monotonic() + args.measure_tr
+    while time.monotonic() < t_end:
+        chunk = min(240.0, max(1.0, t_end - time.monotonic()))
+        rig.keepalive_wait(chunk)
+        t, _, _, _ = meter.mdump(chunk * 1000 + 2000)
+        new = t[t > last]
+        ts.extend(new.tolist())
+        if len(new):
+            last = float(new[-1])
+    t = np.array(sorted(set(ts)))
+    res = dict(period=e1_host.cnvr_period(t), allan=e1_host.allan_tr(t), n=len(t), seconds=args.measure_tr)
+    out = pathlib.Path(args.out); out.mkdir(parents=True, exist_ok=True)
+    (out / "tr_allan.json").write_text(json.dumps(res, indent=1), encoding="utf-8")
+    print(json.dumps(res["period"], indent=1))
+    return 0
+
+
 def selftest(args):
     """Kiểm đường ống thật mà KHÔNG đóng cắt tải. Trả mã thoát."""
     rig = PulseRig(args.pulse_port)
@@ -478,6 +587,10 @@ def selftest(args):
           % (m["n"], m["Vbus_V"], m["Vsh_mV"], m["I_A"] * 1e3, m["P_W"] * 1e3,
              m["n_sat"], m["n_ovf"], args.r_shunt))
     rig.off()
+    t, _, _, _ = meter.mdump(3000)
+    print("MDUMP 3 s:", len(t), "phép; Tr =", e1_host.cnvr_period(t) if len(t) >= 3 else "chưa đủ phép")
+    print("TEMP  :", meter.temps())
+    rig.off()
     print("SELFTEST OK")
     return 0
 
@@ -486,7 +599,8 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--dry-run", action="store_true",
                     help="không cần phần cứng; dùng mô hình cảm biến ĐÃ ĐO")
-    ap.add_argument("--instrument", choices=["ina3221", "ina219"], default="ina219")
+    ap.add_argument("--instrument", choices=["ina3221", "ina219", "ina219_c2b"], default="ina219",
+                    help="ina219 = giàn B1 (MODE 111, CNVR; P1b); ina219_c2b = mô hình cũ của giàn Deep3")
     ap.add_argument("--pulse-port")
     ap.add_argument("--meter-port")
     ap.add_argument("--r-ohm", type=float, default=10.0)
@@ -508,6 +622,11 @@ def main():
                          "R_ref); 0,100 chỉ là danh định R100 trên module")
     ap.add_argument("--selftest", action="store_true",
                     help="mở cổng, CONFIG + MSTART/MREAD 3 s, KHÔNG đóng cắt tải")
+    ap.add_argument("--dcdc-check", action="store_true",
+                    help="đo R nguồn (plateau so với tắt) và in cận δ_dc theo D; không chạy lưới")
+    ap.add_argument("--dcdc-reps", type=int, default=3)
+    ap.add_argument("--measure-tr", type=float, default=None, metavar="S",
+                    help="chỉ ghi nhãn CNVR S giây, tính Tr và Allan; không đóng cắt tải")
     ap.add_argument("--out", default=None,
                     help="mặc định: dry-run → results_22/b2_ratio (dự đoán đặt "
                          "trước); chạy thật → results_22/b2_ratio/real_<giờ>")
@@ -530,8 +649,12 @@ def main():
                      "dùng cùng một cổng.")
     if args.selftest:
         sys.exit(selftest(args))
+    if args.dcdc_check:
+        sys.exit(dcdc_check(args))
+    if args.measure_tr:
+        sys.exit(measure_tr(args))
 
-    inst = INA3221 if args.instrument == "ina3221" else INA219
+    inst = {"ina3221": INA3221, "ina219": INA219_B1, "ina219_c2b": INA219}[args.instrument]
     if args.quick:
         args.off_s, args.plat_s, args.train_s = 5.0, 5.0, 10.0
 
@@ -543,8 +666,10 @@ def main():
     cfg = dict(p_on=p_on, p_base=args.p_base, off_s=args.off_s,
                plat_s=args.plat_s, train_s=args.train_s)
     if not args.dry_run:
-        check_rig(rig)
+        rc = check_rig(rig)
         cfg["meter"] = RigIna219Meter(rig, args.r_shunt)
+        cfg["t_sh_us"], cfg["t_bus_us"] = rc["t_sh_us"], rc["t_bus_us"]
+        cfg["N_win"] = lambda span_ms: max(1, int(round(span_ms * 1000 / (rc["t_sh_us"] + rc["t_bus_us"]))))
 
     if args.grid_csv:
         points = load_grid_csv(args.grid_csv)
