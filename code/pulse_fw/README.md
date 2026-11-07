@@ -1,7 +1,9 @@
 # `pulse_fw` — firmware phát xung ground-truth (B1)
 
-**Trạng thái 21-09-2026: `pulse_fw-1.0` — BUILD SẠCH ĐÃ KIỂM CHỨNG, CHƯA NẠP.**
-281 965 byte (21 %), 0 lỗi, 0 cảnh báo; arduino-cli 1.5.2-rc.1 + core esp32 3.3.11.
+**Trạng thái 07-11-2026: `pulse_fw-1.2` — BUILD ĐÃ KIỂM CHỨNG, CHƯA NẠP** (CP0 #22 §4: GPIO6, `MAX_PULSE_US` 300 ms).
+1.1 lưu nguyên văn ở `../pulse_fw_archive/1.1/`. Số build: `BUILD.md`.
+
+*Dòng lịch sử:* 21-09-2026: `pulse_fw-1.0`, 281 965 byte (21 %), 0 lỗi, 0 cảnh báo; arduino-cli 1.5.2-rc.1 + core esp32 3.3.11.
 Chi tiết và lệnh: **`BUILD.md`**. Linh kiện đang chờ mua (phương án A duyệt 21-09).
 
 > ⚠ Dòng "build được" của bản nháp 0.1 (05-09) là **SAI** — bản đó không biên dịch
@@ -62,7 +64,7 @@ arduino-cli upload -p COM<N> --fqbn esp32:esp32:esp32s3 code/pulse_fw
 | Chốt | Giá trị | Ý nghĩa |
 |---|---|---|
 | `MIN_PULSE_US` | 100 µs | dưới ngưỡng này thời gian chuyển mạch chi phối |
-| `MAX_PULSE_US` | 60 ms | ma trận cao nhất 50 ms |
+| `MAX_PULSE_US` | 300 ms (1.1: 60 ms) | lưới E1 phải vượt cửa sổ INA219 68,10 ms |
 | `MIN_GAP_US` | 1 ms | cho tụ bulk hồi phục |
 | `MAX_GAP_US` | 2 s | duty 0,05 % ở w = 1 ms |
 | `MAX_PLATEAU_MS` | 60 s | 10 Ω ở 5 V = **2,5 W liên tục** vào linh kiện 5 W |

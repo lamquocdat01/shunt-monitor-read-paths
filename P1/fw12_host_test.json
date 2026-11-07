@@ -1,0 +1,13 @@
+{
+ "fw12_gpio6": "accept",
+ "fw11_gpio4": "reject: firmware pulse_fw-1.1 ≠ pulse_fw-1.2 (1.0 đo meas_us SAI; 1.1 lái GPIO4 đã bỏ và chặn xung ở 60 ms); chân xung GPIO4 ≠ GPIO6 (mạch gate nối GPIO6 từ 1.2)",
+ "fw11_gpio6": "reject: firmware pulse_fw-1.1 ≠ pulse_fw-1.2 (1.0 đo meas_us SAI; 1.1 lái GPIO4 đã bỏ và chặn xung ở 60 ms)",
+ "fw12_gpio4": "reject: chân xung GPIO4 ≠ GPIO6 (mạch gate nối GPIO6 từ 1.2)",
+ "fw12_task": "reject: dispatch task ≠ gptimer_isr",
+ "grid_points_loaded": 34,
+ "grid_max_w_ms": 300.0,
+ "grid_max_duty_pct": 25.0,
+ "gap_us_for_6p81ms_25pct": 20430,
+ "duty_at_that_gap_pct": 25.0,
+ "pass": true
+}

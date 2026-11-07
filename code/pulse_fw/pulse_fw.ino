@@ -1,6 +1,25 @@
 // pulse_fw.ino — Topic 22 / B1 ground-truth pulse generator + on-rig meter.
 // Target: ESP32-S3 (Arduino core 3.3.11 / ESP-IDF 5.x underneath).
 //
+// Version 1.2, 07-11-2026. Supersedes 1.1 (14-10), archived verbatim in
+// ../pulse_fw_archive/1.1/. Compiled only; flashed in P2. Decision: CP0 #22 s.4, 07-11-2026.
+// Exactly three lines of code change against 1.1:
+//
+//   1. FW_VERSION -> "pulse_fw-1.2".
+//   2. PULSE_GPIO 4 -> 6. Bench 17/18-10-2026: a fault in the breadboard gate
+//      network held GPIO4 near GND while it was driven high for ~9 plateaus of
+//      2-3 s. Afterwards GPIO4, disconnected and loaded only by a DMM, reached
+//      3.07 V against a 3.27 V rail -- the output stage is suspect. GPIO5 stays
+//      reserved for the DS18B20 1-Wire bus; GPIO6 is the next pin on the same
+//      header, not a strapping pin, not used by flash/PSRAM, USB, UART0 or I2C.
+//   3. MAX_PULSE_US 60000 -> 300000, so that widths at and above the 68.10 ms
+//      INA219 conversion window can be driven. MAX_DUTY_PCT (25 %), MAX_GAP_US,
+//      MAX_PLATEAU_MS, PLATEAU_COOL_RATIO and WATCHDOG_MS are unchanged.
+//
+//   Timing code, protocol, INA219 handling: byte-for-byte as in 1.1. A PASS of
+//   1.1 is NOT inherited: stage 0 is repeated in full after flashing 1.2.
+//   The branch "coverage < 90 %" of the switching-term step is now named 1.3.
+//
 // Version 1.1, 14-10-2026. Supersedes 1.0 (21-09), which is archived verbatim
 // in archive/pulse_fw-1.0.ino.txt.
 //
@@ -107,8 +126,8 @@
 #include "freertos/semphr.h"
 
 // ---------------------------------------------------------------- config ---
-static const char *FW_VERSION  = "pulse_fw-1.1";
-static const int   PULSE_GPIO  = 4;           // -> 100R -> MOSFET gate
+static const char *FW_VERSION  = "pulse_fw-1.2";
+static const int   PULSE_GPIO  = 6;           // -> 100R -> MOSFET gate (1.1: GPIO4, retired)
 static const int   I2C_SDA     = 8;
 static const int   I2C_SCL     = 9;
 static const uint8_t INA_ADDR  = 0x40;
@@ -116,7 +135,7 @@ static const uint32_t I2C_HZ   = 100000;      // cfs-mcu lesson: weak pull-ups
 static const int   ONEWIRE_GPIO = 5;
 
 static const uint32_t MIN_PULSE_US   = 100;
-static const uint32_t MAX_PULSE_US   = 60000;
+static const uint32_t MAX_PULSE_US   = 300000;  // 1.1: 60000
 static const uint32_t MIN_GAP_US     = 1000;
 static const uint32_t MAX_GAP_US     = 2000000;
 static const uint32_t WATCHDOG_MS    = 2000;

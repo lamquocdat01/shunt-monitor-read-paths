@@ -33,11 +33,12 @@ E_true). Lý do thay, đo ngày 21-09-2026:
 
 LƯỚI QUÉT — bám hai thời gian đặc trưng ĐO ĐƯỢC, không phải dải 0,5–50 ms cũ
   vùng "lược"     w quanh 818,5 µs  → phách với comb mạnh nhất
-  vùng "cửa sổ"   w quanh 419 ms    → nhưng trần firmware là 60 ms ⇒ tới bằng
-                                      chuỗi, không bằng một xung
+  vùng "cửa sổ"   w quanh 68,10 ms  → INA219; pulse_fw-1.2 cho tới 300 ms (1.1: 60 ms)
+                  INA3221 419 ms    → không đo xung trên rig này (CP0 §5: chỉ mô hình)
   đối chứng       w ≥ 5 s           → α phải → 0; nếu không thì lỗi ở chỗ khác
 
-≥ 10 run/điểm (luật 6, ORIN_QUEUE 16-09). Thứ tự các run xáo trộn bằng seed 22.
+≥ 30 run/điểm (CP0 §2, gộp ≥ 30 replicate của #74). Thứ tự các run xáo trộn bằng seed 22.
+Lưới E1 đọc từ --grid-csv (P1/E1_GRID_DRAFT.csv là NHÁP, đóng băng ở PREREG P2).
 
 Dùng:
     python code/b2_ratio_protocol.py --dry-run --instrument ina3221
@@ -75,9 +76,40 @@ INA219 = dict(
     noise_w=0.0005,             # CHƯA ĐO trên giàn mới — tạm đặt ~1 LSB, phải đo lại
 )
 
+# Lưới cũ (18-10): dừng ở 52,4 ms < T_conv 68,10 ms. Giữ làm mặc định khi không có --grid-csv
+# chỉ để so với các file dry-run cũ; E1 luôn chạy bằng --grid-csv.
 GRID_W_MS = [0.41, 0.82, 1.64, 3.27, 6.55, 13.1, 26.2, 52.4]   # ~ bội của 818,5 µs
 GRID_D_PCT = [1.0, 2.0, 5.0, 10.0, 20.0]
-REPS_DEFAULT = 10
+REPS_DEFAULT = 30
+MIN_GAP_US, MAX_GAP_US = 1000, 2000000      # pulse_fw: MIN_GAP_US, MAX_GAP_US
+MAX_PULSE_US = 300000                       # pulse_fw-1.2
+
+
+def gap_us_for(w_ms, d_pct):
+    """Gap nguyên µs cho (w, D). Làm tròn LÊN để duty không vượt danh định: ở D = 25 % làm tròn xuống
+    sẽ cho 25,00x % và firmware trả ERR,duty_..._exceeds_25.0."""
+    d = d_pct / 100.0
+    return int(math.ceil(w_ms * 1e3 * (1.0 - d) / d - 1e-6))
+
+
+def load_grid_csv(path):
+    """Đọc lưới E1: cột bắt buộc point_id, w_ms, D_pct, gap_us, feasible. Từ chối ô vượt chốt firmware."""
+    import csv                                     # noqa: PLC0415
+    pts = []
+    with io.open(path, encoding="utf-8", newline="") as f:
+        for r in csv.DictReader(f):
+            if r.get("feasible", "1") not in ("1", "True", "true"):
+                continue
+            w_ms, d_pct, gap_us = float(r["w_ms"]), float(r["D_pct"]), int(r["gap_us"])
+            w_us = int(round(w_ms * 1e3))
+            if not (MIN_GAP_US <= gap_us <= MAX_GAP_US) or w_us > MAX_PULSE_US:
+                raise ValueError("ô %s vượt chốt firmware: w=%d µs gap=%d µs" % (r["point_id"], w_us, gap_us))
+            if 100.0 * w_us / (w_us + gap_us) > 25.0:
+                raise ValueError("ô %s duty > 25 %%: w=%d µs gap=%d µs" % (r["point_id"], w_us, gap_us))
+            pts.append((w_ms, d_pct, gap_us, r["point_id"]))
+    if not pts:
+        raise ValueError("lưới rỗng: %s" % path)
+    return pts
 
 
 # ══════════════════════════ mô phỏng cảm biến ══════════════════════════
@@ -168,7 +200,7 @@ def simulate_reading(inst, p_on_w, p_off_w, w_s, gap_s, dur_s, rng, dt=10e-6,
 
 # ══════════════════════════ phần cứng thật ══════════════════════════
 class PulseRig:
-    """ESP32-S3 chạy pulse_fw-1.1 qua serial (1.1: pulse kết thúc bằng ISR
+    """ESP32-S3 chạy pulse_fw-1.2 qua serial (từ 1.1: pulse kết thúc bằng ISR
     GPTimer cùng lõi — 1.0 đo meas_us SAI do CCOUNT khác lõi, xem pulse_fw.ino)."""
 
     def __init__(self, port, baud=115200):
@@ -254,7 +286,7 @@ class PulseRig:
 
 
 class RigIna219Meter:
-    """INA219 đọc NGAY TRÊN board phát xung (pulse_fw-1.1), cùng một cổng serial.
+    """INA219 đọc NGAY TRÊN board phát xung (pulse_fw-1.2), cùng một cổng serial.
 
     Firmware lấy mẫu INA219 theo cờ CNVR, gắn nhãn thời gian mỗi phép chuyển đổi
     bằng systimer chung, rồi:
@@ -335,7 +367,7 @@ class SimPulseRig:
         self.rng = rng
 
     def config(self):
-        return "CONFIG,4,240,2000,task,0,1000,60000  (MÔ PHỎNG)"
+        return "CONFIG,6,240,2000,task,0,1000,60000  (MÔ PHỎNG)"
 
     def off(self):
         return "OK,off"
@@ -351,11 +383,10 @@ class SimPulseRig:
 
 
 # ══════════════════════════ một điểm lưới ══════════════════════════
-def run_point(rig, inst, w_ms, d_pct, reps, cfg, sim_rng=None):
+def run_point(rig, inst, w_ms, d_pct, reps, cfg, sim_rng=None, gap_us=None):
     """Trả danh sách `reps` giá trị α cho một điểm (w, D)."""
     w_s = w_ms * 1e-3
-    d = d_pct / 100.0
-    gap_s = w_s * (1.0 - d) / d
+    gap_s = (gap_us_for(w_ms, d_pct) if gap_us is None else gap_us) * 1e-6
     n_pulse = max(1, int(round(cfg["train_s"] / (w_s + gap_s))))
 
     alphas, rows = [], []
@@ -382,11 +413,11 @@ def run_point(rig, inst, w_ms, d_pct, reps, cfg, sim_rng=None):
 
         # --- P_train ---
         if sim_rng is not None:
-            tr = rig.train(int(w_s * 1e6), n_pulse, int(gap_s * 1e6))
+            tr = rig.train(int(round(w_s * 1e6)), n_pulse, int(round(gap_s * 1e6)))
             p_train = simulate_reading(inst, cfg["p_on"], cfg["p_base"], w_s,
                                        gap_s, cfg["train_s"], sim_rng)
         else:
-            tr = rig.train(int(w_s * 1e6), n_pulse, int(gap_s * 1e6))
+            tr = rig.train(int(round(w_s * 1e6)), n_pulse, int(round(gap_s * 1e6)))
             m_train = cfg["meter"].window_mean(0)
             p_train = m_train["P_W"]
 
@@ -413,12 +444,14 @@ def check_rig(rig):
     """Từ chối chạy trên firmware cũ hoặc INA219 chưa sẵn sàng. Trả dict CONFIG."""
     fw = rig.version()
     f = rig.config().split(",")
-    cfg = dict(fw=fw, dispatch=f[4], loop_core=int(f[8]), isr_core=int(f[9]),
+    cfg = dict(fw=fw, pulse_gpio=int(f[1]), dispatch=f[4], loop_core=int(f[8]), isr_core=int(f[9]),
                ina_ok=int(f[10]), ina_cfg=f[11], r_shunt_fw=float(f[12]),
                t_sh_us=int(f[13]), t_bus_us=int(f[14]), n_ds18b20=int(f[15]))
     bad = []
-    if not fw.startswith("pulse_fw-1.1"):
-        bad.append("firmware %s ≠ pulse_fw-1.1 (1.0 đo meas_us SAI)" % fw)
+    if not fw.startswith("pulse_fw-1.2"):
+        bad.append("firmware %s ≠ pulse_fw-1.2 (1.0 đo meas_us SAI; 1.1 lái GPIO4 đã bỏ và chặn xung ở 60 ms)" % fw)
+    if cfg["pulse_gpio"] != 6:
+        bad.append("chân xung GPIO%d ≠ GPIO6 (mạch gate nối GPIO6 từ 1.2)" % cfg["pulse_gpio"])
     if cfg["dispatch"] != "gptimer_isr":
         bad.append("dispatch %s ≠ gptimer_isr" % cfg["dispatch"])
     if cfg["ina_ok"] != 1:
@@ -461,6 +494,8 @@ def main():
     ap.add_argument("--p-base", type=float, default=0.0,
                     help="công suất nền của nhánh tải khi TẮT (W)")
     ap.add_argument("--reps", type=int, default=REPS_DEFAULT)
+    ap.add_argument("--grid-csv", default=None,
+                    help="lưới E1 (P1/E1_GRID_DRAFT.csv; bản chốt ở PREREG P2). Không có thì dùng lưới cũ")
     ap.add_argument("--seed", type=int, default=22)
     ap.add_argument("--off-s", type=float, default=30.0)
     ap.add_argument("--plat-s", type=float, default=30.0)
@@ -486,7 +521,7 @@ def main():
     if not args.dry_run:
         if args.instrument != "ina219":
             sys.exit("chạy thật mới hỗ trợ --instrument ina219 (INA219 trên board "
-                     "pulse_fw-1.1); INA3221/Orin chưa có đường đọc")
+                     "pulse_fw-1.2); INA3221/Orin chưa có đường đọc")
         if args.meter_port is None:
             args.meter_port = args.pulse_port
         if args.meter_port != args.pulse_port:
@@ -511,21 +546,23 @@ def main():
         check_rig(rig)
         cfg["meter"] = RigIna219Meter(rig, args.r_shunt)
 
-    points = [(w, d) for w in GRID_W_MS for d in GRID_D_PCT]
+    if args.grid_csv:
+        points = load_grid_csv(args.grid_csv)
+    else:
+        points = [(w, d, gap_us_for(w, d), "w%g_D%g" % (w, d)) for w in GRID_W_MS for d in GRID_D_PCT]
     rng.shuffle(points)
 
     results, rows = [], []
     t0 = time.time()
-    for i, (w, d) in enumerate(points, 1):
-        gap_s = (w * 1e-3) * (1 - d / 100.0) / (d / 100.0)
-        if (w * 1e-3) + gap_s > 2.1:          # trần MAX_GAP_US của firmware
+    for i, (w, d, gap_us, point_id) in enumerate(points, 1):
+        if not MIN_GAP_US <= gap_us <= MAX_GAP_US:   # chốt gap của firmware
             continue
         al, rr = run_point(rig, inst, w, d, args.reps, cfg,
-                           sim_rng=nprng if args.dry_run else None)
+                           sim_rng=nprng if args.dry_run else None, gap_us=gap_us)
         rows.extend(rr)
         good = [a for a in al if not math.isnan(a)]
         results.append(dict(
-            w_ms=w, D_pct=d, n=len(good),
+            point_id=point_id, w_ms=w, D_pct=d, gap_us=gap_us, n=len(good),
             w_over_conv_stride=round(w * 1e-3 / inst["conv_stride_s"], 4),
             w_over_avg_window=round(w * 1e-3 /
                                     (inst["conv_stride_s"] * inst["avg_n"]), 6),

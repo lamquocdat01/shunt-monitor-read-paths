@@ -2,6 +2,12 @@
 
 ## Kết quả build đã KIỂM CHỨNG
 
+**07-11-2026, `pulse_fw-1.2`, chỉ biên dịch, chưa nạp:** arduino-cli 1.5.2-rc.1, core `esp32:esp32` 3.3.11,
+`--warnings all`, `--clean`: 349 978 byte (26 %), RAM tĩnh 56 584 byte (17 %), bằng đúng cỡ bản 1.1 biên dịch cùng ngày.
+4 cảnh báo, đều trong thư viện OneWire và macro `GPIO_IS_VALID_GPIO`, 0 cảnh báo từ sketch. Log: `P1/fw12_build.log`.
+
+*Các dòng dưới là lịch sử của 1.0.*
+
 **21-09-2026, build sạch:**
 
 ```
