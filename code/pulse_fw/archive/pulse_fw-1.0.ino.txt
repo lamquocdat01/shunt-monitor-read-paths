@@ -1,0 +1,375 @@
+// pulse_fw.ino — Topic 22 / B1 ground-truth pulse generator.
+// Target: ESP32-S3 (Arduino core 3.x / ESP-IDF 5.x underneath).
+//
+// Version 1.0, 21-09-2026. Supersedes the 05-09 draft (0.1).
+// Still NOT FLASHED: the rig is on order (BOM_pulse_rig.md option A, approved
+// 21-09). Compiles clean -- see pulse_fw/BUILD.md for the verified command.
+//
+// PURPOSE
+//   Drive a logic-level MOSFET into a known resistive load so that a power
+//   monitor under test can be compared against an independently known energy:
+//
+//       E_true = (V_load^2 / R) * t_on
+//
+// WHAT CHANGED IN 1.0, AND WHY
+//   The B2 protocol was rewritten on 21-09 after measuring the INA3221 on the
+//   Jetson: its data register is a ROLLING 512-conversion mean over 419.06 ms,
+//   and the single-event detection floor of such a monitor is ~13-193 mJ. A
+//   single 0.5 ms pulse is therefore undetectable at any sane R. The protocol
+//   moved from "fire one pulse, measure it" to "PULSE TRAIN vs LONG PLATEAU,
+//   take the ratio". That needs three things this firmware did not have:
+//
+//   1. PLATEAU  -- hold the load on for tens of seconds, which is the reference
+//                  the train is divided by.
+//   2. Long inter-pulse gaps. 0.1 % .. 20 % duty at w = 5 ms means gaps up to
+//                  hundreds of ms. The 0.1 draft used delayMicroseconds(gap),
+//                  which is not meant for half-second waits.
+//   3. MEASURED duty, not commanded duty. TRAIN_DONE now reports the total
+//                  measured on-time AND the measured wall-clock span, so the
+//                  host computes D from what happened, not from what was asked.
+//                  Same principle that already applied to t_on.
+//
+//   Plus one correctness fix that matters more than all three, and that only a
+//   real build could have found: the 0.1 draft set dispatch_method to
+//   ESP_TIMER_ISR. The stock Arduino-ESP32 core (3.3.11) is built with
+//   CONFIG_ESP_TIMER_SUPPORTS_ISR_DISPATCH_METHOD off, and that enumerator is
+//   then not declared at all -- so 0.1 does not compile, full stop. It had been
+//   recorded on 05-09 as "compiles"; it had never been compiled. 1.0 selects
+//   the dispatch method at COMPILE time, keeps a runtime fallback, and REPORTS
+//   WHICH ONE IS ACTIVE in READY/CONFIG -- the two have different jitter
+//   regimes and the host must record which regime produced its numbers.
+//
+// THE ONE DESIGN RULE THAT MATTERS
+//   The commanded pulse width is NOT the measured pulse width, and neither is
+//   the width of the actual current pulse through the load. Three gaps:
+//
+//     commanded  --(scheduler + timer latency)-->  GPIO interval (measured here)
+//     GPIO       --(gate drive + MOSFET)-------->  load current
+//
+//   This firmware closes the first gap by measurement: the GPIO interval is
+//   latched with the CPU cycle counter on both edges and reported per pulse.
+//   It CANNOT close the second -- there is no current sense on this board. So
+//   it does the next best thing: it declares the switching term as an explicit
+//   constant with an explicit uncertainty (SWITCH_CORR_NS / SWITCH_U_NS, both
+//   reported by CONFIG), and provides TWOWIDTH, which fires matched trains at
+//   two widths so the host can cancel the term by differencing instead of
+//   trusting the constant. See BOM_pulse_rig.md section 4.
+//
+// SERIAL PROTOCOL (115200 8N1, line oriented, '\n' terminated)
+//   PING                     -> PONG,<fw_version>,<cpu_mhz>
+//   CONFIG                   -> CONFIG,<gpio>,<cpu_mhz>,<watchdog_ms>,<dispatch>,
+//                               <switch_corr_ns>,<switch_u_ns>,<max_plateau_ms>
+//   PULSE <us>               -> PULSE,<seq>,<req_us>,<meas_us>,<jitter_us>
+//   TRAIN <us> <n> <gap_us>  -> n PULSE lines, then
+//                               TRAIN_DONE,<n>,<sum_meas_us>,<span_us>,<duty_ppm>
+//   PLATEAU <ms>             -> PLATEAU_DONE,<req_ms>,<meas_us>
+//   TWOWIDTH <us> <n> <gap_us>
+//                            -> runs TRAIN at <us> then at 2*<us>, same n/gap;
+//                               two TRAIN_DONE lines then TWOWIDTH_DONE
+//   OFF                      -> OK,off
+//   STATUS                   -> STATUS,<seq>,<last_meas_us>,<latched>,<on_us_total>
+//   Any malformed line       -> ERR,<reason>
+//
+// SAFETY
+//   * 10k gate pull-down in HARDWARE keeps the MOSFET off while this MCU is in
+//     reset. Never rely on software for that -- BOM_pulse_rig.md section 5.
+//   * MAX_PULSE_US caps one pulse; MAX_DUTY_PCT caps a train; MAX_PLATEAU_MS
+//     caps a plateau and PLATEAU_COOL_RATIO forces an off-time after it, since
+//     10 ohm at 5 V is 2.5 W continuous into a 5 W part.
+//   * Host-silence watchdog forces the load off after WATCHDOG_MS and latches.
+
+#include <Arduino.h>
+#include "driver/gpio.h"
+#include "esp_timer.h"
+#include "esp_cpu.h"
+#include "esp_err.h"
+
+// ---------------------------------------------------------------- config ---
+static const char *FW_VERSION  = "pulse_fw-1.0";
+static const int   PULSE_GPIO  = 4;           // -> 100R -> MOSFET gate
+
+static const uint32_t MIN_PULSE_US   = 100;      // below this, switching dominates
+static const uint32_t MAX_PULSE_US   = 60000;    // 60 ms
+static const uint32_t MIN_GAP_US     = 1000;     // let the bulk cap recover
+static const uint32_t MAX_GAP_US     = 2000000;  // 2 s: 0.05 % duty at w = 1 ms
+static const uint32_t WATCHDOG_MS    = 2000;
+static const uint32_t MAX_TRAIN_N    = 20000;
+static const float    MAX_DUTY_PCT   = 25.0f;    // thermal guard for the load
+
+static const uint32_t MAX_PLATEAU_MS = 60000;    // 60 s of 2.5 W into a 5 W part
+static const uint32_t PLATEAU_COOL_RATIO = 1;    // off-time >= 1x the plateau
+
+// Switching term, BOM_pulse_rig.md section 4. IRLZ44N with a 100 ohm gate
+// resistor: Ciss ~3.4 nF, so tau ~ 340 ns and full switching is order 1 us.
+// Turn-on and turn-off delays partly cancel; what survives is the DIFFERENCE.
+// 0 +/- 1000 ns is a bound, NOT a calibration -- it is deliberately set to zero
+// so that nobody mistakes a guess for a correction. Replace both numbers only
+// after TWOWIDTH or a scope says what they are, and record where they came from.
+static const int32_t  SWITCH_CORR_NS = 0;
+static const uint32_t SWITCH_U_NS    = 1000;
+
+// ---------------------------------------------------------------- state ----
+static volatile uint32_t g_cyc_rise = 0;
+static volatile uint32_t g_cyc_fall = 0;
+static volatile bool     g_done     = false;
+static esp_timer_handle_t g_timer   = nullptr;
+static const char *g_dispatch = "none";
+static bool     g_timer_ok    = false;
+static uint32_t g_seq         = 0;
+static uint32_t g_last_meas   = 0;
+static uint32_t g_last_host_ms = 0;
+static bool     g_latched     = false;
+static uint32_t g_cpu_mhz     = 240;
+static uint64_t g_on_us_total = 0;        // cumulative on-time, for the log
+static int64_t  g_plateau_until_us = 0;   // cooldown lockout after a plateau
+
+// IRAM_ATTR: must not fault on a flash-cache miss while the load is ON.
+static void IRAM_ATTR pulse_end_isr(void *) {
+  gpio_set_level((gpio_num_t)PULSE_GPIO, 0);
+  g_cyc_fall = esp_cpu_get_cycle_count();
+  g_done = true;
+}
+
+static void load_off() {
+  gpio_set_level((gpio_num_t)PULSE_GPIO, 0);
+}
+
+// Busy-wait that is safe for long waits. delayMicroseconds() is the wrong tool
+// past a few ms; vTaskDelay() has 1 ms granularity and would quantise the gap.
+// The load is OFF here, so blocking is harmless.
+static void wait_us(uint32_t us) {
+  const int64_t t0 = esp_timer_get_time();
+  if (us > 3000) {
+    // give the idle task room to run, then finish precisely
+    while ((uint32_t)(esp_timer_get_time() - t0) < us - 2000) {
+      delay(1);
+    }
+  }
+  while ((uint32_t)(esp_timer_get_time() - t0) < us) { /* spin */ }
+}
+
+// Fire one pulse. Returns the measured GPIO on-time in microseconds, 0 on fail.
+static uint32_t fire(uint32_t us) {
+  g_done = false;
+  // Arm first, then raise the line: arming has the slow, variable latency, and
+  // doing it after the edge would put that variance INSIDE the pulse. It makes
+  // the pulse systematically shorter than commanded -- which is fine, because
+  // the host uses meas_us, never req_us.
+  if (esp_timer_start_once(g_timer, us) != ESP_OK) return 0;
+  noInterrupts();
+  g_cyc_rise = esp_cpu_get_cycle_count();
+  gpio_set_level((gpio_num_t)PULSE_GPIO, 1);
+  interrupts();
+
+  const uint32_t deadline = millis() + (us / 1000) + 50;
+  while (!g_done && millis() < deadline) { /* spin: shorter than a yield */ }
+  if (!g_done) {                        // timer never fired -- fail safe
+    load_off();
+    esp_timer_stop(g_timer);
+    return 0;
+  }
+  const uint32_t cycles = g_cyc_fall - g_cyc_rise;   // wraps correctly (u32)
+  const uint32_t meas = (uint32_t)(cycles / g_cpu_mhz);
+  g_on_us_total += meas;
+  return meas;
+}
+
+static void emit_pulse(uint32_t req_us, uint32_t meas_us) {
+  const int32_t jitter = (int32_t)meas_us - (int32_t)req_us;
+  Serial.printf("PULSE,%lu,%lu,%lu,%ld\n",
+                (unsigned long)g_seq, (unsigned long)req_us,
+                (unsigned long)meas_us, (long)jitter);
+}
+
+// Returns false on failure (already reported).
+static bool run_train(uint32_t us, uint32_t n, uint32_t gap) {
+  const int64_t span0 = esp_timer_get_time();
+  uint64_t sum = 0;
+  for (uint32_t i = 0; i < n; i++) {
+    g_seq++;
+    const uint32_t m = fire(us);
+    if (!m) { load_off(); Serial.println("ERR,timer_did_not_fire"); return false; }
+    g_last_meas = m;
+    sum += m;
+    emit_pulse(us, m);
+    // The train itself counts as host activity; do not let the watchdog trip
+    // in the middle of a long one.
+    g_last_host_ms = millis();
+    if (i + 1 < n) wait_us(gap);
+  }
+  const uint64_t span = (uint64_t)(esp_timer_get_time() - span0);
+  // Duty from what HAPPENED, in ppm to keep it integer.
+  const uint32_t duty_ppm = span ? (uint32_t)((sum * 1000000ULL) / span) : 0;
+  Serial.printf("TRAIN_DONE,%lu,%llu,%llu,%lu\n",
+                (unsigned long)n, (unsigned long long)sum,
+                (unsigned long long)span, (unsigned long)duty_ppm);
+  return true;
+}
+
+// ---------------------------------------------------------------- setup ----
+void setup() {
+  Serial.begin(115200);
+  pinMode(PULSE_GPIO, OUTPUT);
+  load_off();
+
+  g_cpu_mhz = getCpuFrequencyMhz();
+
+  // Prefer ISR dispatch: no task-scheduler jitter on the falling edge.
+  //
+  // VERIFIED 21-09-2026, THE HARD WAY: the stock Arduino-ESP32 core (3.3.11)
+  // is built with CONFIG_ESP_TIMER_SUPPORTS_ISR_DISPATCH_METHOD off, and the
+  // enumerator ESP_TIMER_ISR is then not even DECLARED -- it is compiled out of
+  // the header, not merely rejected at runtime. So this cannot be a runtime
+  // check; it has to be a compile-time one. (The 05-09 draft had the runtime
+  // form and was documented as "compiles". It does not. Nobody had built it.)
+  //
+  // The runtime fallback below is kept anyway, for the case where somebody
+  // rebuilds the core with ISR dispatch enabled and esp_timer_create() still
+  // refuses -- e.g. because the callback is not in IRAM.
+  esp_timer_create_args_t args = {};
+  args.callback = &pulse_end_isr;
+  args.arg = nullptr;
+  args.name = "pulse_end";
+  args.skip_unhandled_events = false;
+
+#if defined(CONFIG_ESP_TIMER_SUPPORTS_ISR_DISPATCH_METHOD)
+  args.dispatch_method = ESP_TIMER_ISR;
+  if (esp_timer_create(&args, &g_timer) == ESP_OK) {
+    g_dispatch = "isr";
+    g_timer_ok = true;
+  }
+#endif
+  if (!g_timer_ok) {
+    args.dispatch_method = ESP_TIMER_TASK;
+    if (esp_timer_create(&args, &g_timer) == ESP_OK) {
+      g_dispatch = "task";
+      g_timer_ok = true;
+    } else {
+      g_timer = nullptr;
+      g_dispatch = "none";
+    }
+  }
+
+  g_last_host_ms = millis();
+  Serial.printf("READY,%s,%lu,%s\n", FW_VERSION,
+                (unsigned long)g_cpu_mhz, g_dispatch);
+  if (g_timer == nullptr) Serial.println("ERR,timer_create_failed");
+}
+
+// ---------------------------------------------------------------- loop -----
+void loop() {
+  if (millis() - g_last_host_ms > WATCHDOG_MS) {
+    if (!g_latched) {
+      load_off();
+      g_latched = true;
+      Serial.println("WATCHDOG,load_off");
+    }
+  }
+
+  if (!Serial.available()) return;
+  String line = Serial.readStringUntil('\n');
+  line.trim();
+  if (!line.length()) return;
+  g_last_host_ms = millis();
+
+  if (line == "PING") {
+    Serial.printf("PONG,%s,%lu\n", FW_VERSION, (unsigned long)g_cpu_mhz);
+
+  } else if (line == "CONFIG") {
+    Serial.printf("CONFIG,%d,%lu,%lu,%s,%ld,%lu,%lu\n", PULSE_GPIO,
+                  (unsigned long)g_cpu_mhz, (unsigned long)WATCHDOG_MS,
+                  g_dispatch, (long)SWITCH_CORR_NS,
+                  (unsigned long)SWITCH_U_NS, (unsigned long)MAX_PLATEAU_MS);
+
+  } else if (line == "OFF") {
+    load_off();
+    g_latched = false;
+    Serial.println("OK,off");
+
+  } else if (line == "STATUS") {
+    Serial.printf("STATUS,%lu,%lu,%d,%llu\n", (unsigned long)g_seq,
+                  (unsigned long)g_last_meas, g_latched ? 1 : 0,
+                  (unsigned long long)g_on_us_total);
+
+  } else if (line.startsWith("PULSE ")) {
+    if (g_latched)      { Serial.println("ERR,latched_send_OFF"); return; }
+    if (!g_timer)       { Serial.println("ERR,no_timer"); return; }
+    const uint32_t us = (uint32_t)line.substring(6).toInt();
+    if (us < MIN_PULSE_US || us > MAX_PULSE_US) {
+      Serial.printf("ERR,width_out_of_range,%lu\n", (unsigned long)us);
+      return;
+    }
+    g_seq++;
+    g_last_meas = fire(us);
+    if (!g_last_meas) { Serial.println("ERR,timer_did_not_fire"); return; }
+    emit_pulse(us, g_last_meas);
+
+  } else if (line.startsWith("TRAIN ") || line.startsWith("TWOWIDTH ")) {
+    const bool two = line.startsWith("TWOWIDTH ");
+    const int head = two ? 9 : 6;
+    if (g_latched) { Serial.println("ERR,latched_send_OFF"); return; }
+    if (!g_timer)  { Serial.println("ERR,no_timer"); return; }
+    int s1 = line.indexOf(' ', head);
+    int s2 = (s1 < 0) ? -1 : line.indexOf(' ', s1 + 1);
+    if (s1 < 0 || s2 < 0) { Serial.println("ERR,needs_3_args"); return; }
+    const uint32_t us  = (uint32_t)line.substring(head, s1).toInt();
+    const uint32_t n   = (uint32_t)line.substring(s1 + 1, s2).toInt();
+    const uint32_t gap = (uint32_t)line.substring(s2 + 1).toInt();
+
+    // TWOWIDTH runs the second leg at 2*us, so range-check that too.
+    const uint32_t us_max_used = two ? 2 * us : us;
+    if (us < MIN_PULSE_US || us_max_used > MAX_PULSE_US) {
+      Serial.println("ERR,width_out_of_range"); return;
+    }
+    if (!n || n > MAX_TRAIN_N) { Serial.println("ERR,n_out_of_range"); return; }
+    if (gap < MIN_GAP_US || gap > MAX_GAP_US) {
+      Serial.println("ERR,gap_out_of_range"); return;
+    }
+    const float duty = 100.0f * (float)us_max_used / (float)(us_max_used + gap);
+    if (duty > MAX_DUTY_PCT) {
+      Serial.printf("ERR,duty_%.1f_exceeds_%.1f\n", duty, MAX_DUTY_PCT);
+      return;
+    }
+
+    if (!run_train(us, n, gap)) return;
+    if (two) {
+      wait_us(gap);
+      if (!run_train(2 * us, n, gap)) return;
+      Serial.printf("TWOWIDTH_DONE,%lu,%lu,%lu\n", (unsigned long)us,
+                    (unsigned long)(2 * us), (unsigned long)n);
+    }
+
+  } else if (line.startsWith("PLATEAU ")) {
+    if (g_latched) { Serial.println("ERR,latched_send_OFF"); return; }
+    const uint32_t ms = (uint32_t)line.substring(8).toInt();
+    if (!ms || ms > MAX_PLATEAU_MS) {
+      Serial.printf("ERR,plateau_out_of_range,%lu\n", (unsigned long)ms);
+      return;
+    }
+    const int64_t now = esp_timer_get_time();
+    if (now < g_plateau_until_us) {
+      Serial.printf("ERR,plateau_cooldown,%lld_us_left\n",
+                    (long long)(g_plateau_until_us - now));
+      return;
+    }
+    // A plateau is long enough that the pulse timer is the wrong mechanism:
+    // hold the line and time it directly. The host-silence watchdog is fed by
+    // the loop below, so a plateau does not look like a hung host.
+    const uint32_t cyc0 = esp_cpu_get_cycle_count();
+    gpio_set_level((gpio_num_t)PULSE_GPIO, 1);
+    const int64_t t0 = esp_timer_get_time();
+    while ((uint32_t)((esp_timer_get_time() - t0) / 1000) < ms) {
+      g_last_host_ms = millis();
+      delay(1);
+    }
+    load_off();
+    const uint32_t meas = (uint32_t)((esp_cpu_get_cycle_count() - cyc0) / g_cpu_mhz);
+    g_on_us_total += meas;
+    g_plateau_until_us = esp_timer_get_time() + (int64_t)meas * PLATEAU_COOL_RATIO;
+    Serial.printf("PLATEAU_DONE,%lu,%lu\n", (unsigned long)ms,
+                  (unsigned long)meas);
+
+  } else {
+    Serial.println("ERR,unknown_command");
+  }
+}
