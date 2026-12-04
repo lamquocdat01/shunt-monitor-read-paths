@@ -1,0 +1,25 @@
+{
+ "W_us": 1000,
+ "N": 150,
+ "gap_us": 9000,
+ "gap2_us": 8000,
+ "period_us": 10000,
+ "reps": [],
+ "cfg": "0x399D",
+ "inacfg_readback": "0x399D",
+ "t_sh_us": 532,
+ "coverage": {
+  "w": 1000,
+  "gap": 9000,
+  "n": 150,
+  "sum_meas_us": 150763,
+  "span_us": 1493643,
+  "n_in": 745,
+  "I_win_mA": 15.2034,
+  "n_sat": 0,
+  "win_us": 1493605,
+  "coverage": 0.26535122515889004
+ },
+ "status": "FAIL: \u0111\u1ed9 ph\u1ee7 0.265 < 0,90 \u2014 D\u1eeaNG (theo (f): c\u00e2n nh\u1eafc s\u1eeda fw, kh\u00f4ng t\u1ef1 s\u1eeda)",
+ "restore_readback": "0x3FFF"
+}

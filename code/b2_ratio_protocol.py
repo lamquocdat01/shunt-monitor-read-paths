@@ -107,6 +107,9 @@ def gap_us_for(w_ms, d_pct):
     return int(math.ceil(w_ms * 1e3 * (1.0 - d) / d - 1e-6))
 
 
+LOCKED_N = {}   # P2A 04-12-2026: n khoá theo ô từ cột n_pulses của lưới PREREG (CP1d quyết định 1, 3)
+
+
 def load_grid_csv(path):
     """Đọc lưới E1: cột bắt buộc point_id, w_ms, D_pct, gap_us, feasible. Từ chối ô vượt chốt firmware."""
     import csv                                     # noqa: PLC0415
@@ -121,6 +124,8 @@ def load_grid_csv(path):
                 raise ValueError("ô %s vượt chốt firmware: w=%d µs gap=%d µs" % (r["point_id"], w_us, gap_us))
             if 100.0 * w_us / (w_us + gap_us) > 25.0:
                 raise ValueError("ô %s duty > 25 %%: w=%d µs gap=%d µs" % (r["point_id"], w_us, gap_us))
+            if r.get("n_pulses"):
+                LOCKED_N[r["point_id"]] = int(r["n_pulses"])
             pts.append((w_ms, d_pct, gap_us, r["point_id"]))
     if not pts:
         raise ValueError("lưới rỗng: %s" % path)
@@ -425,11 +430,11 @@ class SimPulseRig:
 
 
 # ══════════════════════════ một điểm lưới ══════════════════════════
-def run_point(rig, inst, w_ms, d_pct, reps, cfg, sim_rng=None, gap_us=None):
+def run_point(rig, inst, w_ms, d_pct, reps, cfg, sim_rng=None, gap_us=None, n_lock=None):
     """Trả danh sách `reps` giá trị α cho một điểm (w, D)."""
     w_s = w_ms * 1e-3
     gap_s = (gap_us_for(w_ms, d_pct) if gap_us is None else gap_us) * 1e-6
-    n_pulse = max(1, int(round(cfg["train_s"] / (w_s + gap_s))))
+    n_pulse = int(n_lock) if n_lock else max(1, int(round(cfg["train_s"] / (w_s + gap_s))))
 
     alphas, rows = [], []
     for r in range(reps):
@@ -569,6 +574,9 @@ def measure_tr(args):
         ts.extend(new.tolist())
         if len(new):
             last = float(new[-1])
+        # 04-12-2026: lưu từng khúc để tiến trình bị dừng giữa chừng không mất dữ liệu
+        ck = pathlib.Path(args.out); ck.mkdir(parents=True, exist_ok=True)
+        (ck / "tr_partial.json").write_text(json.dumps(dict(t_us=ts, seconds_target=args.measure_tr)), encoding="utf-8")
     t = np.array(sorted(set(ts)))
     res = dict(period=e1_host.cnvr_period(t), allan=e1_host.allan_tr(t), n=len(t), seconds=args.measure_tr)
     out = pathlib.Path(args.out); out.mkdir(parents=True, exist_ok=True)
@@ -690,7 +698,7 @@ def main():
         if not MIN_GAP_US <= gap_us <= MAX_GAP_US:   # chốt gap của firmware
             continue
         al, rr = run_point(rig, inst, w, d, args.reps, cfg,
-                           sim_rng=nprng if args.dry_run else None, gap_us=gap_us)
+                           sim_rng=nprng if args.dry_run else None, gap_us=gap_us, n_lock=LOCKED_N.get(point_id))
         rows.extend(rr)
         good = [a for a in al if not math.isnan(a)]
         results.append(dict(

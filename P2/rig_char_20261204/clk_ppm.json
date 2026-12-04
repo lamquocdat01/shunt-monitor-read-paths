@@ -1,0 +1,9 @@
+{
+ "n": 172,
+ "dur_s": 898.1307641000021,
+ "slope": 1.000004343768033,
+ "ppm": 4.3437680330438155,
+ "resid_rms_ms": 0.08745541242110899,
+ "rtt_median_ms": 3.542349993949756,
+ "note": "ppm = (t_esp/t_host - 1)*1e6; host = perf_counter (\u0111\u1ed3ng h\u1ed3 PC, ch\u01b0a \u0111\u1ed1i chi\u1ebfu chu\u1ea9n ngo\u00e0i)"
+}

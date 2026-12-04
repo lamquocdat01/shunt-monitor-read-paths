@@ -1,0 +1,21 @@
+    0.000  >> OFF
+    0.000     OK,off
+    0.000  >> VERBOSE 0
+    0.000     OK,verbose,0
+    0.000  >> INACFG 0x399D
+    0.000     OK,inacfg,0x399D,532,0
+    0.000  >> PING
+    0.015     PONG,pulse_fw-1.2,240
+    0.421  >> PING
+    0.421     PONG,pulse_fw-1.2,240
+    0.828  >> TRAIN 1000 150 9000
+    2.328     TRAIN_DONE,150,150763,1493643,100936
+    2.328  >> MWIN 0
+    2.328     MWIN,0,745,748,5.0720,1.5203,15.2034,77.1114,0,18205260323,18206753928,0.10000
+    2.328  == độ phủ: n_in=745 span=1493643 µs t_sh=532 µs -> 0.265
+    2.328  !! FAIL: độ phủ 0.265 < 0,90 — DỪNG (theo (f): cân nhắc sửa fw, không tự sửa)
+    2.328  >> OFF
+    2.328     OK,off
+    2.328  >> INACFG 0x3FFF
+    2.343     OK,inacfg,0x3FFF,68100,68100
+    2.343  == FAIL: độ phủ 0.265 < 0,90 — DỪNG (theo (f): cân nhắc sửa fw, không tự sửa); δ = None µs (sd None, n=0); INACFG trả về 0x3FFF

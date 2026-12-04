@@ -1,0 +1,203 @@
+main_x0.200_D05          n= 229 M1 0.032296 M2 0.016778 exact 0.016778 mc 0.016773 (-0.030%) stop 0 noise 0.000485 band [0.900; 1.078] iid 0.0770 rect 0.5774 disc 1/1 K 6.72 host 4.4e-16
+main_x0.500_D05          n=  91 M1 0.030103 M2 0.019996 exact 0.019996 mc 0.019976 (-0.096%) stop 0 noise 0.000482 band [0.868; 1.109] iid 0.1268 rect 0.5774 disc 1/1 K 6.72 host 3.3e-16
+main_x1.000_D05          n=  46 M1 0.023040 M2 0.008718 exact 0.008718 mc 0.008716 (-0.015%) stop 0 noise 0.000478 band [0.813; 1.160] iid 0.1636 rect 0.5773 disc 1/1 K 6.72 host 4.4e-16
+main_x1.500_D05          n=  30 M1 0.015472 M2 0.009915 exact 0.009915 mc 0.009922 (+0.074%) stop 0 noise 0.000473 band [0.860; 1.119] iid 0.1798 rect 0.1925 disc 1/1 K 6.72 host 4.4e-16
+main_x0.200_D10          n= 457 M1 0.032257 M2 0.018527 exact 0.018527 mc 0.018525 (-0.010%) stop 0 noise 0.000233 band [0.897; 1.080] iid 0.0432 rect 0.5774 disc 1/1 K 6.72 host 4.4e-16
+main_x0.500_D10          n= 180 M1 0.004035 M2 0.000007 exact 0.000007 mc 0.000007 (+0.000%) stop 0 noise 0.000237 band [0.744; 1.252] iid 0.0839 rect 0.5774 disc 1/1 K 88.20 host 3.3e-16
+main_x1.000_D10          n=  91 M1 0.021397 M2 0.014139 exact 0.014139 mc 0.014141 (+0.016%) stop 0 noise 0.000232 band [0.836; 1.147] iid 0.1114 rect 0.5773 disc 1/1 K 6.72 host 4.4e-16
+main_x1.500_D10          n=  60 M1 0.007872 M2 0.000007 exact 0.000007 mc 0.000007 (+0.000%) stop 0 noise 0.000234 band [0.743; 1.262] iid 0.1227 rect 0.1925 disc 1/1 K 29.40 host 4.4e-16
+main_x2.000_D10          n=  45 M1 0.006141 M2 0.000002 exact 0.000002 mc 0.000002 (+0.000%) stop 0 noise 0.000233 band [0.744; 1.257] iid 0.1277 rect 0.0000 disc 1/0 K 44.10 host 2.2e-16
+main_x3.000_D10          n=  30 M1 0.012820 M2 0.007011 exact 0.007011 mc 0.007013 (+0.029%) stop 0 noise 0.000227 band [0.825; 1.162] iid 0.1323 rect 0.1925 disc 1/1 K 6.72 host 4.4e-16
+main_x0.200_D25          n=1122 M1 0.002492 M2 0.000635 exact 0.000635 mc 0.000634 (-0.075%) stop 0 noise 0.000086 band [0.644; 1.308] iid 0.0121 rect 0.5774 disc 1/1 K 6.85 host 3.3e-16
+main_x0.500_D25          n= 443 M1 0.032372 M2 0.019741 exact 0.019741 mc 0.019742 (+0.007%) stop 0 noise 0.000087 band [0.869; 1.109] iid 0.0392 rect 0.5774 disc 1/1 K 6.69 host 4.4e-16
+main_x1.000_D25          n= 222 M1 0.023365 M2 0.013079 exact 0.013079 mc 0.013074 (-0.035%) stop 0 noise 0.000086 band [0.833; 1.145] iid 0.0615 rect 0.5773 disc 1/1 K 6.69 host 4.4e-16
+main_x1.500_D25          n= 148 M1 0.011747 M2 0.006178 exact 0.006178 mc 0.006176 (-0.034%) stop 0 noise 0.000086 band [0.871; 1.111] iid 0.0692 rect 0.1925 disc 1/1 K 6.69 host 4.4e-16
+main_x2.000_D25          n= 113 M1 0.003464 M2 0.000002 exact 0.000002 mc 0.000002 (+0.000%) stop 0 noise 0.000085 band [0.742; 1.259] iid 0.0718 rect 0.0000 disc 1/0 K 110.25 host 2.2e-16
+main_x3.000_D25          n=  74 M1 0.009621 M2 0.004426 exact 0.004426 mc 0.004431 (+0.106%) stop 0 noise 0.000086 band [0.832; 1.148] iid 0.0761 rect 0.1925 disc 1/1 K 6.69 host 4.4e-16
+main_x4.405_D25          n=  51 M1 0.003605 M2 0.002368 exact 0.002368 mc 0.002371 (+0.118%) stop 0 noise 0.000084 band [0.855; 1.131] iid 0.0775 rect 0.0531 disc 1/1 K 9.48 host 4.4e-16
+locked_x0.50_D25         n= 450 M1 0.816459 M2 0.816444 exact 0.816444 mc 0.816628 (+0.023%) stop 0 noise 0.000085 band [0.872; 1.103] iid 0.0385 rect 0.5774 disc 1/0 K 0.01 host 4.4e-16
+locked_x1.00_D25         n= 225 M1 0.577346 M2 0.577329 exact 0.577329 mc 0.577880 (+0.095%) stop 0 noise 0.000085 band [0.820; 1.158] iid 0.0609 rect 0.5773 disc 1/0 K 0.00 host 6.7e-16
+locked_x0.20_D10         n= 450 M1 0.930935 M2 0.930930 exact 0.930930 mc 0.931062 (+0.014%) stop 0 noise 0.000237 band [0.906; 1.063] iid 0.0439 rect 0.5774 disc 1/1 K 0.00 host 4.4e-16
+locked_x1.50_D25         n= 150 M1 0.272166 M2 0.272169 exact 0.272169 mc 0.271962 (-0.076%) stop 0 noise 0.000085 band [0.871; 1.103] iid 0.0685 rect 0.1925 disc 1/0 K 0.00 host 6.7e-16
+null_x0.35_D05           n= 126 M1 0.000017 M2 0.000017 exact 0.000017 mc 0.000017 (+0.069%) stop 0 noise 0.000493 band [0.743; 1.258] iid 0.1084 rect 0.5774 disc 1/1 K 63.00 host 4.4e-16
+null_x0.70_D10           n= 126 M1 0.000006 M2 0.000006 exact 0.000006 mc 0.000006 (+0.000%) stop 0 noise 0.000237 band [0.743; 1.255] iid 0.0995 rect 0.5774 disc 1/1 K 63.00 host 4.4e-16
+kband_x0.50_D25_K0.25    n= 450 M1 0.728540 M2 0.724562 exact 0.724562 mc 0.724373 (-0.026%) stop 0 noise 0.000085 band [0.864; 1.116] iid 0.0385 rect 0.5774 disc 1/0 K 0.25 host 6.7e-16
+kband_x0.50_D25_K0.50    n= 450 M1 0.515819 M2 0.503866 exact 0.503866 mc 0.503582 (-0.056%) stop 0 noise 0.000085 band [0.844; 1.133] iid 0.0385 rect 0.5774 disc 1/0 K 0.50 host 6.7e-16
+kband_x0.50_D25_K0.75    n= 449 M1 0.238194 M2 0.221502 exact 0.221502 mc 0.221719 (+0.098%) stop 0 noise 0.000085 band [0.863; 1.115] iid 0.0386 rect 0.5774 disc 1/1 K 0.76 host 4.4e-16
+kband_x0.50_D25_K1.00    n= 449 M1 0.002002 M2 0.018308 exact 0.018308 mc 0.018305 (-0.019%) stop 0 noise 0.000085 band [0.872; 1.104] iid 0.0386 rect 0.5774 disc 1/1 K 1.00 host 2.2e-16
+kband_x0.50_D25_K1.25    n= 449 M1 0.147454 M2 0.155078 exact 0.155078 mc 0.155129 (+0.033%) stop 0 noise 0.000085 band [0.859; 1.120] iid 0.0386 rect 0.5774 disc 1/1 K 1.25 host 4.4e-16
+kband_x0.50_D25_K1.50    n= 449 M1 0.172556 M2 0.167183 exact 0.167183 mc 0.167193 (+0.006%) stop 0 noise 0.000085 band [0.846; 1.134] iid 0.0386 rect 0.5774 disc 1/1 K 1.50 host 4.4e-16
+multi_x0.50_D25_K7       n= 443 M1 0.000333 M2 0.016254 exact 0.016254 mc 0.016254 (+0.003%) stop 0 noise 0.000087 band [0.868; 1.110] iid 0.0393 rect 0.5774 disc 1/1 K 7.00 host 4.4e-16
+multi_x0.50_D25_K10      n= 440 M1 0.000318 M2 0.015687 exact 0.015687 mc 0.015686 (-0.003%) stop 0 noise 0.000087 band [0.864; 1.114] iid 0.0396 rect 0.5774 disc 1/1 K 10.00 host 3.3e-16
+kband_x1.00_D25_K0.25    n= 225 M1 0.516140 M2 0.513123 exact 0.513123 mc 0.512524 (-0.117%) stop 0 noise 0.000085 band [0.845; 1.134] iid 0.0609 rect 0.5773 disc 1/0 K 0.25 host 6.7e-16
+kband_x1.00_D25_K0.50    n= 225 M1 0.365066 M2 0.356288 exact 0.356288 mc 0.356078 (-0.059%) stop 0 noise 0.000085 band [0.863; 1.118] iid 0.0609 rect 0.5773 disc 1/1 K 0.50 host 4.4e-16
+kband_x1.00_D25_K1.00    n= 225 M1 0.001418 M2 0.014196 exact 0.014196 mc 0.014196 (-0.000%) stop 0 noise 0.000085 band [0.825; 1.158] iid 0.0609 rect 0.5773 disc 1/1 K 1.00 host 4.4e-16
+kband_x1.00_D25_K1.50    n= 224 M1 0.122490 M2 0.118813 exact 0.118813 mc 0.118829 (+0.013%) stop 0 noise 0.000085 band [0.866; 1.117] iid 0.0611 rect 0.5773 disc 1/1 K 1.50 host 4.4e-16
+multi_x1.00_D25_K7       n= 222 M1 0.000608 M2 0.012522 exact 0.012522 mc 0.012540 (+0.149%) stop 0 noise 0.000087 band [0.837; 1.147] iid 0.0616 rect 0.5773 disc 1/1 K 7.00 host 2.2e-16
+multi_x1.00_D25_K10      n= 220 M1 0.002655 M2 0.011052 exact 0.011052 mc 0.011048 (-0.031%) stop 0 noise 0.000087 band [0.838; 1.138] iid 0.0620 rect 0.5773 disc 1/1 K 10.00 host 2.2e-16
+null_x0.35_D05_pair_n127 n= 127 M1 0.000017 M2 0.006894 exact 0.006894 mc 0.006891 (-0.044%) stop 0 noise 0.000492 band [0.889; 1.088] iid 0.1080 rect 0.5774 disc 1/1 K 63.00 host 3.3e-16
+null_x0.70_D10_pair_n127 n= 127 M1 0.000006 M2 0.005750 exact 0.005750 mc 0.005752 (+0.027%) stop 0 noise 0.000236 band [0.846; 1.130] iid 0.0991 rect 0.5774 disc 1/1 K 63.00 host 6.7e-16
+{
+ "tr_ms": 133.28733,
+ "tc_ms": 66.643665,
+ "i_on_a": 0.141,
+ "off_s": 10.0,
+ "plat_s": 10.0,
+ "sigma_conv_uv": 2.89,
+ "jitter_us": 320.0,
+ "scale": 0.9786147577092512,
+ "seeds": [
+  22,
+  23,
+  24
+ ],
+ "draws_per_seed": 120000,
+ "sets_per_seed": 4000,
+ "global_sets": 2000,
+ "runs": 30,
+ "n_cells": 39,
+ "n_ok": 39,
+ "stopped": [],
+ "nudged": [],
+ "roles": {
+  "main": 17,
+  "locked": 4,
+  "aeven (M1 zero; M2 zero iff nP/Tr integer)": 2,
+  "kband": 10,
+  "multibeat": 4,
+  "pair_nodd (M2 nonzero; M1 zero)": 2
+ },
+ "n_disc": 31,
+ "n_disc_iid": 39,
+ "n_disc_rect": 31,
+ "k_allowed": 5,
+ "p_false_fail": 0.012,
+ "p_false_fail_k_minus_1": 0.0455,
+ "count_mean": 1.948,
+ "k_binomial": 5,
+ "p_binomial": 0.012304191467998472,
+ "machine_hours": 29.899999999999995,
+ "nights_8h": 4,
+ "run_s": 92.0,
+ "max_mc_rel_diff": 0.0014927535404563042,
+ "max_closed_vs_exact": 5.041474090416997e-07,
+ "max_host_identity": 6.661338147750939e-16,
+ "m1_zero_cells": [
+  {
+   "cell": "null_x0.35_D05",
+   "sd_M2": 1.6603315113817825e-05
+  },
+  {
+   "cell": "null_x0.70_D10",
+   "sd_M2": 6.186453188772665e-06
+  },
+  {
+   "cell": "kband_x0.50_D25_K1.00",
+   "sd_M2": 0.018308483102619903
+  },
+  {
+   "cell": "multi_x0.50_D25_K7",
+   "sd_M2": 0.016253607474703294
+  },
+  {
+   "cell": "multi_x0.50_D25_K10",
+   "sd_M2": 0.015686857657136444
+  },
+  {
+   "cell": "kband_x1.00_D25_K1.00",
+   "sd_M2": 0.014196308944820418
+  },
+  {
+   "cell": "null_x0.35_D05_pair_n127",
+   "sd_M2": 0.006894441827710867
+  },
+  {
+   "cell": "null_x0.70_D10_pair_n127",
+   "sd_M2": 0.005750341298295311
+  }
+ ],
+ "m2_zero_cells": [
+  {
+   "cell": "main_x0.500_D10",
+   "sd_M1": 0.004034625850114494,
+   "sd_noise": 0.0002366663318440522
+  },
+  {
+   "cell": "main_x1.500_D10",
+   "sd_M1": 0.00787208818981115,
+   "sd_noise": 0.00023406571532056685
+  },
+  {
+   "cell": "main_x2.000_D10",
+   "sd_M1": 0.0061409568275538565,
+   "sd_noise": 0.00023302398205082942
+  },
+  {
+   "cell": "main_x2.000_D25",
+   "sd_M1": 0.003464171866634378,
+   "sd_noise": 8.463061403934534e-05
+  },
+  {
+   "cell": "null_x0.70_D10",
+   "sd_M1": 6.141208711029335e-06,
+   "sd_noise": 0.00023657065584367315
+  }
+ ],
+ "largest_M1_to_M2": {
+  "cell": "multi_x0.50_D25_K10",
+  "M1": 0.0003176755389236393,
+  "M2": 0.015686857657136444,
+  "rel": 48.38012448263178
+ },
+ "band_lo_min": 0.6435057019130445,
+ "band_hi_max": 1.3081020070811147,
+ "u_rel_rho_max": 8.136225674505424e-07,
+ "sd_noise_range": [
+  8.402645373904295e-05,
+  0.0004929472486763453
+ ],
+ "band_shift_u10_max": 0.1282419011739182,
+ "fragile_u10": [
+  {
+   "cell": "main_x0.500_D10",
+   "lo": 0.7440168817821421,
+   "hi": 1.2522252804917078,
+   "lo_u10": 0.7609075536730893,
+   "hi_u10": 1.3053540188051678,
+   "lo_u0": 0.7403703164407223,
+   "hi_u0": 1.2704299808788466
+  },
+  {
+   "cell": "main_x0.200_D25",
+   "lo": 0.6435057019130445,
+   "hi": 1.3081020070811147,
+   "lo_u10": 0.7454647789067855,
+   "hi_u10": 1.4363439082550329,
+   "lo_u0": 0.6383679847626214,
+   "hi_u0": 1.3100122412623958
+  },
+  {
+   "cell": "null_x0.70_D10",
+   "lo": 0.7425438470821163,
+   "hi": 1.254742576771222,
+   "lo_u10": 0.7749438162433699,
+   "hi_u10": 1.3210242427183487,
+   "lo_u0": 0.7443952262958029,
+   "hi_u0": 1.2686618590573837
+  }
+ ],
+ "band_shift_u0_max": 0.01820470038713884,
+ "p_out_fresh_range": [
+  0.038,
+  0.0595
+ ],
+ "assumptions": {
+  "sigma_conv_uV": 2.89,
+  "R_sh": 0.1,
+  "I_on_A": 0.141,
+  "cnvr_jitter_us": 320.0,
+  "note": "sigma_conv and jitter are assumptions; P2 recomputes the bands with measured values"
+ },
+ "runtime_s": 695.3
+}
+proposal null

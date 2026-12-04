@@ -1,0 +1,11 @@
+A.6 final: Tr = 133.28733 ms, Tc = Tr/2, grid P2/E1_GRID_FINAL.csv, 50000 draws x 3 seeds
+main_x1.000_D05                    n=  46 grid M2 0.008718  oracle MC [0.008776 0.008766 0.008697]  Fourier 0.008718  ratio 1.0033  PASS
+main_x0.200_D05                    n= 229 grid M2 0.016778  oracle MC [0.016733 0.016722 0.016801]  Fourier 0.016778  ratio 0.9985  PASS
+main_x1.500_D05                    n=  30 grid M2 0.009915  oracle MC [0.009868 0.009877 0.009943]  Fourier 0.009915  ratio 0.9981  PASS
+null_x0.35_D05                     n= 126 grid M2 0.000017  oracle MC [1.674548e-05 1.671139e-05 1.652436e-05]  Fourier 0.000017  ratio 1.0034  PASS
+null_x0.70_D10                     n= 126 grid M2 0.000006  oracle MC [6.212550e-06 6.206578e-06 6.181294e-06]  Fourier 0.000006  ratio 1.0022  PASS
+kband_x0.50_D25_K1.00              n= 449 grid M2 0.018308  oracle MC [0.018238 0.018238 0.018336]  Fourier 0.018308  ratio 0.9979  PASS
+multi_x0.50_D25_K7                 n= 443 grid M2 0.016254  oracle MC [0.016216 0.016209 0.016246]  Fourier 0.016254  ratio 0.9982  PASS
+main_x0.500_D25                    n= 443 grid M2 0.019741  oracle MC [0.019726 0.019751 0.019773]  Fourier 0.019741  ratio 1.0005  PASS
+null_x0.35_D05_pair_n127           n= 127 grid M2 0.006894  oracle MC [0.006876 0.006877 0.006906]  Fourier 0.006894  ratio 0.9988  PASS
+null_x0.70_D10_pair_n127           n= 127 grid M2 0.005750  oracle MC [0.005728 0.005727 0.005752]  Fourier 0.005750  ratio 0.9975  PASS

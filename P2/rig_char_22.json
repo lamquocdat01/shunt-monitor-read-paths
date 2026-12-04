@@ -1,0 +1,184 @@
+{
+ "date": "2026-12-04",
+ "fw": "pulse_fw-1.2",
+ "rig": "ESP32-S3 DevKit GPIO6, INA219 0x40 R100, R_ref 2W 1ohm (tol unmarked) + 3x10ohm 5W, IRLZ44N, USB charger 5V via cut cable",
+ "Tr_us": 133287.33040769835,
+ "se_Tr_us": 0.0025528367602924186,
+ "n_cnvr": 53369,
+ "missed": 665,
+ "jitter_cc_rms_us": 452.8,
+ "jitter_label_rms_us": 320.0,
+ "jitter_cc_p99_us": 712.7,
+ "tr_wander_resid_rms_us": 9200.5,
+ "tr_wander_resid_max_us": 19424.0,
+ "allan": {
+  "Tr_us": 133287.33040769835,
+  "points": [
+   {
+    "tau_s": 1.0662986432615869,
+    "m": 8,
+    "adev": 0.0005166452618359143,
+    "n_terms": 53353
+   },
+   {
+    "tau_s": 1.9993099561154752,
+    "m": 15,
+    "adev": 0.00028254623531254446,
+    "n_terms": 53339
+   },
+   {
+    "tau_s": 5.064918555492537,
+    "m": 38,
+    "adev": 5.6425756416651716e-05,
+    "n_terms": 53293
+   },
+   {
+    "tau_s": 9.996549780577377,
+    "m": 75,
+    "adev": 5.965153669187773e-05,
+    "n_terms": 53219
+   },
+   {
+    "tau_s": 29.98964934173213,
+    "m": 225,
+    "adev": 1.6011509859703475e-05,
+    "n_terms": 52919
+   },
+   {
+    "tau_s": 59.97929868346426,
+    "m": 450,
+    "adev": 8.826947200345446e-06,
+    "n_terms": 52469
+   },
+   {
+    "tau_s": 119.95859736692852,
+    "m": 900,
+    "adev": 7.080835081266646e-06,
+    "n_terms": 51569
+   },
+   {
+    "tau_s": 300.029780747729,
+    "m": 2251,
+    "adev": 9.462304128533933e-06,
+    "n_terms": 48867
+   }
+  ]
+ },
+ "sigma_conv_measured_uV": 0.5,
+ "sigma_conv_used_uV": 2.89,
+ "offset_uV": -10.0,
+ "clk": {
+  "n": 172,
+  "dur_s": 898.1307641000021,
+  "slope": 1.000004343768033,
+  "ppm": 4.3437680330438155,
+  "resid_rms_ms": 0.08745541242110899,
+  "rtt_median_ms": 3.542349993949756,
+  "note": "ppm = (t_esp/t_host - 1)*1e6; host = perf_counter (đồng hồ PC, chưa đối chiếu chuẩn ngoài)"
+ },
+ "dcdc": [
+  {
+   "rep": 1,
+   "D": 0.05,
+   "V_off": 5.072,
+   "V_on": 4.4716,
+   "I_on_A": 0.12708,
+   "R_src_ohm": 4.724582939880394,
+   "delta_dc_bound": 0.1275561320332768
+  },
+  {
+   "rep": 1,
+   "D": 0.1,
+   "V_off": 5.072,
+   "V_on": 4.4716,
+   "I_on_A": 0.12708,
+   "R_src_ohm": 4.724582939880394,
+   "delta_dc_bound": 0.12084265139994645
+  },
+  {
+   "rep": 1,
+   "D": 0.25,
+   "V_off": 5.072,
+   "V_on": 4.4716,
+   "I_on_A": 0.12708,
+   "R_src_ohm": 4.724582939880394,
+   "delta_dc_bound": 0.10070220949995537
+  },
+  {
+   "rep": 2,
+   "D": 0.05,
+   "V_off": 5.0698,
+   "V_on": 4.4789,
+   "I_on_A": 0.12708299999999997,
+   "R_src_ohm": 4.6497171140121,
+   "delta_dc_bound": 0.12533322914108366
+  },
+  {
+   "rep": 2,
+   "D": 0.1,
+   "V_off": 5.0698,
+   "V_on": 4.4789,
+   "I_on_A": 0.12708299999999997,
+   "R_src_ohm": 4.6497171140121,
+   "delta_dc_bound": 0.1187367433968161
+  },
+  {
+   "rep": 2,
+   "D": 0.25,
+   "V_off": 5.0698,
+   "V_on": 4.4789,
+   "I_on_A": 0.12708299999999997,
+   "R_src_ohm": 4.6497171140121,
+   "delta_dc_bound": 0.09894728616401342
+  },
+  {
+   "rep": 3,
+   "D": 0.05,
+   "V_off": 5.0691,
+   "V_on": 4.4827,
+   "I_on_A": 0.12685599999999997,
+   "R_src_ohm": 4.622564167244746,
+   "delta_dc_bound": 0.12427331742030458
+  },
+  {
+   "rep": 3,
+   "D": 0.1,
+   "V_off": 5.0691,
+   "V_on": 4.4827,
+   "I_on_A": 0.12685599999999997,
+   "R_src_ohm": 4.622564167244746,
+   "delta_dc_bound": 0.11773261650344645
+  },
+  {
+   "rep": 3,
+   "D": 0.25,
+   "V_off": 5.0691,
+   "V_on": 4.4827,
+   "I_on_A": 0.12685599999999997,
+   "R_src_ohm": 4.622564167244746,
+   "delta_dc_bound": 0.09811051375287204
+  }
+ ],
+ "I_on_A": 0.141,
+ "R_src_ohm": [
+  4.7246,
+  4.6497,
+  4.6226
+ ],
+ "delta_sw": "not measured: coverage 0.265 < 0.90 (fw polls INA ~2 ms); Type B 0 +/- 1 us (decision 04-12)",
+ "R_shunt": "nominal 0.100 ohm, Type B (decision 04-12: hand-probe Kelvin spread 5-8 %)",
+ "por30": "PASS: 1800 s, n_conv monotonic, 133.3 ms/conv (cfg 0x3FFF kept)",
+ "raw_log_sha256": {
+  "clk_ppm.json": "1ac686b35d9d309359dc7ae69cfbb0ff4553cb45ede428866eecd0a1e9a3b41f",
+  "clk_ppm.log": "36a8e4f202b07388d2e051822816034f95dd4f246e1b641677e2a47ac6c0ed93",
+  "clk_ppm.out": "1a80cb37f379598417431a87413b5c3f5e5d014b6097f45c6fd6de18d53cbcd6",
+  "dcdc_check.json": "f5a8da8b2977107b0de74495558b47b6760c380a605e4c559dc05e75b833edef",
+  "dcdc_check.log": "32855581d56f855b65cc149c042fb65d13855348fe577e3537f337baa853b399",
+  "fswitch.json": "f9c2a3840efe132c666e322fed9b36f376c4203effb50a4a2ccd8067103b4a15",
+  "fswitch.log": "967da775719904b6713cabfb0061df6454864639b105d0839b35ec868b10388f",
+  "measure_tr.log": "7a55f2e2b084f5527478558ee1af0963af30fb40208b7fa2ed9d0d30b3491be1",
+  "por30_meter.log": "79e63aea692fad9d39f164c3b5281b83aa5d3096ca4de88847245b49127e660c",
+  "tr_allan.json": "aae29f5fa6738ce571d091fe7623e2f89664d544191e21132ac5c6c8e0b353ff",
+  "tr_partial.json": "1318c64400b6babadfc32aa409b55d1234d3670475b37267dd8a55c8f1078fdc"
+ }
+}
