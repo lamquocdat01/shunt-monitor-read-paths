@@ -1,0 +1,11 @@
+# P2E_DEVIATIONS — lệch và ghi chú kỹ thuật của P2E (K0, K1) · 06-12-2026
+
+| # | Lúc | Nội dung | Ảnh hưởng |
+|---|---|---|---|
+| E-0 | Việc 0 | `lit/refs.bib` mục `shalavi2023accurate` **đã đúng**: IEEE EDGE 2023, DOI 10.1109/edge60047.2023.00034; sinh từ DOI qua `make_lit_bib.py`. Dòng "ACM TOSEM vol. 33" thuộc mục `rajput2024enhancing` (10.1145/3680470), và mục đó cũng đúng. Không sửa file, không cần backup; lần chạy `verify_refs.py` gần nhất (06-12 11:14) sạch. | Không |
+| E-1 | K0, **trước khi băm** | Bản MC đầu rút δT_r i.i.d. N(0; 10,94 µs) quanh hình học danh định. Kiểm trên dòng tổng hợp cho thấy khoảng quá hẹp ở ô gần cộng hưởng (main_x1.500_D10 ở 155 ms phủ 88 %). Đã đổi sang MC trên **hình học thật của 30 run** (không dùng α); độ phủ kiểm lại 94–98 %. | Không (trước băm). Ghi để minh bạch |
+| E-2 | K0, **trước khi băm** | C3 của bộ tự kiểm ban đầu dùng lưới ψ không chia hết cho m, nên trọng số các lớp dư lệch. Đã sửa phép kiểm: ψ = 64·m; lệch còn 8e-5. Mặc định lưới ψ nâng lên 512. | Không (trước băm) |
+| E-3 | K1, PREREG | **Phạm vi T2 khác prompt:** 6 ô ở κ ≈ 0,2 / 0,5, ≤ 1 trượt; ô khoá κ ≈ 1 vào T1; hai ô κ ≈ 1 còn lại là phụ. Lý do: ở κ ≈ 1 cả ba ô có SD_pred < 0,0025 (sinc(qκ) ≈ 1 − κ với mọi q). Ghi ở PREREG_K1 §7.2. | Thiết kế, khai trước run |
+| E-4 | K1, PREREG | Đo T_r bằng vòng MDUMP 100 s trong `k1_campaign.py`, không gọi `b2_ratio_protocol --measure-tr`: khúc 240 s của nó dài hơn ring ở T_r 66,7 ms. Không sửa file host đã băm. | Không |
+| E-5 | K1, trước khi băm | `k1_lib.u_norm_run`: bản đầu lấy cả cửa sổ cắt mép plateau, nên u_norm bị thổi lên khoảng 0,0026 trên bộ giả lập. Đã thêm lọc ±2 % ΔI quanh trung vị; bộ giả lập cho khoảng 3e-5. | Không (trước băm) |
+| E-6 | K1, thử khô 20:29 (sau tag `prereg-k1-v1`, **trước mọi run lưới**) | Thử khô KHÔNG ĐẠT: jitter 41 895 / 148 208 / 345 µs, nhãn dư +15 / +24 / +15 = đúng 2 s nhãn của cấu hình trước (khúc MDUMP đầu có lề +2 s kéo vào ring cũ); T_r 0x3FFF đọc 132 896 thay vì ≈ 133 281 µs. Lỗi kỹ thuật của `measure_tr_open` (cũng làm lệch pha tr). Sửa: chờ 3 s sau INACFG, lấy nhãn mới nhất làm mốc, chỉ giữ nhãn sau mốc. Diff: `P2/k1/E6_measure_tr.diff`. Run lưới không bị ảnh hưởng (dump chỉ phủ train, sau 20 s off+plateau). Băm lại `K1_CODE.sha256`, tag `prereg-k1-v1.1`. Logic phân tích/tiêu chí không đổi. | Không (chưa có α nào) |

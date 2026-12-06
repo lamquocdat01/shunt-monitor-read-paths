@@ -139,7 +139,11 @@ def measure_tr_open(ctx, seconds, chunk=100.0):
         return ctx["sim"].measure_tr(seconds)
     rig, meter = ctx["rig"], ctx["meter"]
     rig.off()
-    ts, last = [], -1.0
+    # P2E_DEVIATIONS E-6: ring còn nhãn của cấu hình TRƯỚC INACFG; khúc đầu (+2 s lề) kéo chúng vào. Chờ ổn định 3 s,
+    # lấy nhãn mới nhất làm mốc, chỉ giữ nhãn SAU mốc.
+    rig.keepalive_wait(3.0)
+    t_b, _, _, _ = meter.mdump(1500)
+    ts, last = [], (float(t_b[-1]) if len(t_b) else -1.0)
     t_end = time.monotonic() + seconds
     while time.monotonic() < t_end:
         c = min(chunk, max(1.0, t_end - time.monotonic()))
