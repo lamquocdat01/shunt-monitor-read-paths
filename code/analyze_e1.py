@@ -72,8 +72,8 @@ def jump_metrics(npz, row):
     s, e = e1_host.shunt_windows(t, T_SH_US, T_BUS_US)
     n = int(f(row["n_pulse"])); P = f(row["P_us"]); w = (t1 - t0 - (n - 1) * P) if n > 0 else float("nan")
     ip = f(row["I_plat_A"]) * 1e3
-    pre = (e < t0 - 0.2e6)
-    i_off = float(np.median(i[pre])) if pre.sum() >= 3 else f(row["P_off_W"]) / max(f(row["Vbus_plat_V"]), 1e-9) * 1e3
+    # DEV-1 (ANALYSIS_DEVIATIONS.md): MDUMP bắt đầu trong plateau, mẫu trước t0 là I_on, không phải I_off.
+    i_off = f(row["P_off_W"]) / max(f(row["Vbus_plat_V"]), 1e-9) * 1e3
     inside, gapw = [], []
     for k in range(len(s)):
         if s[k] < t0 or e[k] > t1:
