@@ -1,0 +1,29 @@
+{
+ "session": "20261206T105809",
+ "label": "char",
+ "updated": "2026-12-06T12:09:33+0700",
+ "phase": "complete",
+ "current": null,
+ "simulate": false,
+ "order": [
+  "char_x4.4_inc",
+  "char_x1.3_inc"
+ ],
+ "cells": {
+  "char_x4.4_inc": {
+   "attempts": 20,
+   "valid": 20,
+   "excluded": 0,
+   "target": 20
+  },
+  "char_x1.3_inc": {
+   "attempts": 10,
+   "valid": 10,
+   "excluded": 0,
+   "target": 10
+  }
+ },
+ "valid_total": 30,
+ "excluded_total": 0,
+ "target_total": 30
+}

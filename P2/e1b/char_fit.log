@@ -1,0 +1,4 @@
+char_x4.4_inc: L=753 κ=0.50025 a=0.1225 τ=2750 µs rms 0.160 (rect 0.222) mA, n=20
+char_x1.3_inc: L=753 κ=0.50025 a=0.0950 τ=4000 µs rms 0.100 (rect 0.332) mA, n=10
+CHAR HỢP LỆ {"enough_runs": true, "kappa_in_range": true, "a_tau_not_at_bound": true, "fine_grid_resolved": true, "a_tau_cross_agree": true, "u_norm_finite": true, "a_tau_diff": -43.125, "a_tau_2u": 86.30158564948606}
+
