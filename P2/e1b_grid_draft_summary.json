@@ -1,0 +1,17 @@
+{
+ "note": "NHÁP — chưa đóng băng; tham số dạng xung và u_norm sẽ thay bằng phép đo đặc trưng (FLOOR_TERM_22.md)",
+ "seed": 23,
+ "a": 0.08,
+ "tau_us": 4500.0,
+ "u_norm": 0.00084,
+ "n_cells": 29,
+ "n_floor_region": 13,
+ "n_discriminating": 13,
+ "p_cell": 0.05,
+ "k_allowed": 4,
+ "p_false_fail": 0.013576672706277887,
+ "runs": 30,
+ "run_s": 83.0,
+ "machine_hours": 20.06,
+ "with_char_and_tr_hours": 21.56
+}
