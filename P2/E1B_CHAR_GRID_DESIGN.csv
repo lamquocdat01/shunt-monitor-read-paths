@@ -1,0 +1,3 @@
+point_id,role,src,w_ms,D_actual_pct,gap_us,P_ms,n_pulses,runs,x,P_over_Tr,Tr_us
+char_x4.4_inc,char_main,CHAR,293.232,24.0964,923681,1216.913,49,20,4.40000,9.13000,133287.330
+char_x1.3_inc,char_cross,CHAR,86.637,24.8757,261643,348.280,172,10,1.30000,2.61300,133287.330
