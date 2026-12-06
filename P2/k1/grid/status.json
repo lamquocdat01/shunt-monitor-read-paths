@@ -1,0 +1,57 @@
+{
+ "session": "20261206T204134",
+ "updated": "2026-12-07T03:44:44+0700",
+ "phase": "block-complete:0x387F",
+ "block": "0x387F",
+ "current": null,
+ "cells": {
+  "k1_3FEF_L": {
+   "attempts": 30,
+   "valid": 30,
+   "excluded": 0
+  },
+  "k1_3FEF_M": {
+   "attempts": 30,
+   "valid": 30,
+   "excluded": 0
+  },
+  "k1_3FEF_U": {
+   "attempts": 30,
+   "valid": 30,
+   "excluded": 0
+  },
+  "k1_3FFF_L": {
+   "attempts": 30,
+   "valid": 30,
+   "excluded": 0
+  },
+  "k1_3FFF_M": {
+   "attempts": 30,
+   "valid": 30,
+   "excluded": 0
+  },
+  "k1_3FFF_U": {
+   "attempts": 30,
+   "valid": 30,
+   "excluded": 0
+  },
+  "k1_387F_L": {
+   "attempts": 30,
+   "valid": 30,
+   "excluded": 0
+  },
+  "k1_387F_M": {
+   "attempts": 30,
+   "valid": 30,
+   "excluded": 0
+  },
+  "k1_387F_U": {
+   "attempts": 30,
+   "valid": 30,
+   "excluded": 0
+  }
+ },
+ "valid_total": 270,
+ "target_total": 270,
+ "simulate": false
+}

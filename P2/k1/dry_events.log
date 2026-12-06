@@ -9,3 +9,14 @@
 2026-12-06T20:32:16+0700  KẾT THÚC: INACFG 3FFF đọc lại 0x3FFF; CONFIG cfg=0x3FFF ina_ok=1 ⇒ ĐÃ VỀ 0x3FFF
 2026-12-06T20:32:16+0700  đóng cổng COM (board tự chốt tải OFF theo watchdog)
 2026-12-06T20:32:16+0700  == THỬ KHÔ KHÔNG ĐẠT
+2026-12-06T20:38:06+0700  == phiên 20261206T203806, THỬ KHÔ
+2026-12-06T20:38:07+0700  rig OK: {'fw': 'pulse_fw-1.2', 'pulse_gpio': 6, 'dispatch': 'gptimer_isr', 'loop_core': 1, 'isr_core': 1, 'ina_ok': 1, 'ina_cfg': '0x3FFF', 'r_shunt_fw': 0.1, 't_sh_us': 68100, 't_bus_us': 68100, 'n_ds18b20': 1}
+2026-12-06T20:38:07+0700  INACFG 0x3FEF: đọc lại 0x3FEF, t_sh 17020 µs, t_bus 68100 µs
+2026-12-06T20:39:11+0700  thử khô 0x3FEF: T_r 83311.45 µs, jitter 290 µs, thiếu 0, n 721 ⇒ OK
+2026-12-06T20:39:11+0700  INACFG 0x3FFF: đọc lại 0x3FFF, t_sh 68100 µs, t_bus 68100 µs
+2026-12-06T20:40:14+0700  thử khô 0x3FFF: T_r 133284.93 µs, jitter 289 µs, thiếu 0, n 450 ⇒ OK
+2026-12-06T20:40:14+0700  INACFG 0x387F: đọc lại 0x387F, t_sh 68100 µs, t_bus 84 µs
+2026-12-06T20:41:19+0700  thử khô 0x387F: T_r 66728.07 µs, jitter 290 µs, thiếu 0, n 900 ⇒ OK
+2026-12-06T20:41:19+0700  KẾT THÚC: INACFG 3FFF đọc lại 0x3FFF; CONFIG cfg=0x3FFF ina_ok=1 ⇒ ĐÃ VỀ 0x3FFF
+2026-12-06T20:41:19+0700  đóng cổng COM (board tự chốt tải OFF theo watchdog)
+2026-12-06T20:41:19+0700  == THỬ KHÔ ĐẠT

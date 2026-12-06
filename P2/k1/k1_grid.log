@@ -1,0 +1,12 @@
+k1_3FEF_L    κ=0.20008 K=   0.00 n=180 w= 58320 gap= 274934 SD_pred=0.54079 SD_indep=0.07628 SD_flat=0.33197 T2=True band=[0.777,1.156]
+k1_3FEF_M    κ=0.20008 K=   0.50 n=180 w= 58320 gap= 274702 SD_pred=0.30853 SD_indep=0.07627 SD_flat=0.20935 T2=True band=[0.838,1.139]
+k1_3FEF_U    κ=0.20008 K=  13.66 n= 92 w= 24994 gap= 629018 SD_pred=0.01752 SD_indep=0.16455 SD_flat=0.02952 T2=True band=[0.765,1.174]
+k1_3FFF_L    κ=0.50000 K=   0.00 n=113 w= 93302 gap= 439852 SD_pred=0.33197 SD_indep=0.08645 SD_flat=0.33197 T2=True band=[0.871,1.119]
+k1_3FFF_M    κ=0.50000 K=   0.50 n=113 w= 93302 gap= 439258 SD_pred=0.20935 SD_indep=0.08644 SD_flat=0.20935 T2=True band=[0.849,1.131]
+k1_3FFF_U    κ=0.50000 K=   8.41 n= 57 w= 39987 gap=1006328 SD_pred=0.02952 SD_indep=0.16211 SD_flat=0.02952 T2=True band=[0.851,1.130]
+k1_387F_L    κ=0.99871 K= 224.25 n=225 w= 46711 gap= 220209 SD_pred=0.00085 SD_indep=0.04804 SD_flat=0.33197 T2=False band=[0.184,2.326]
+k1_387F_M    κ=0.99871 K= 223.13 n=225 w= 46711 gap= 220061 SD_pred=0.00044 SD_indep=0.04803 SD_flat=0.20935 T2=False band=[0.234,2.299]
+k1_387F_U    κ=0.99871 K=  96.91 n=115 w= 20019 gap= 503812 SD_pred=0.00051 SD_indep=0.08237 SD_flat=0.02952 T2=False band=[0.745,1.255]
+{"law": {"p_T1": 1.0, "p_T2": 0.973, "p_pass": 0.973, "mean_fails": 0.2885, "R_median": 434.82048143894724, "R_lo95_median": 349.2099687231855}, "law_floor": {"p_T1": 1.0, "p_T2": 0.971, "p_pass": 0.971, "mean_fails": 0.293, "R_median": 193.7066437096929, "R_lo95_median": 148.41250575195946}, "H_indep": {"p_T1": 0.0015, "p_T2": 0.0, "p_pass": 0.0, "mean_fails": 6.0, "R_median": 1.8124065849780366, "R_lo95_median": 1.4489289233966682}, "H_flat": {"p_T1": 0.0, "p_T2": 0.0, "p_pass": 0.0, "mean_fails": 3.1665, "R_median": 1.013344376188708, "R_lo95_median": 0.8092555457207343}}
+POWER OK
+
