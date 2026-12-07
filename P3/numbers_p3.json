@@ -1,0 +1,577 @@
+{
+ "label": "P3 — every number printed in the manuscript (generated)",
+ "floor": 0.0025,
+ "numbers": {
+  "TrRig": {
+   "value": 133.28733040769833,
+   "tex": "133.287"
+  },
+  "jitRig": {
+   "value": 320.0,
+   "tex": "320"
+  },
+  "Rsrc": {
+   "value": 4.665621407045746,
+   "tex": "4.7"
+  },
+  "tauSrc": {
+   "value": 9.065,
+   "tex": "9.06"
+  },
+  "EoneCells": {
+   "value": 39,
+   "tex": "39"
+  },
+  "EoneFail": {
+   "value": 10,
+   "tex": "10"
+  },
+  "EoneAllow": {
+   "value": 5,
+   "tex": "5"
+  },
+  "EonePass": {
+   "value": 29,
+   "tex": "29"
+  },
+  "EoneRuns": {
+   "value": 1170,
+   "tex": "1170"
+  },
+  "EoneExcl": {
+   "value": 0,
+   "tex": "0"
+  },
+  "EoneSlope": {
+   "value": 1.0102133294326712,
+   "tex": "1.01"
+  },
+  "EoneSlopeLo": {
+   "value": 0.901527866843752,
+   "tex": "0.90"
+  },
+  "EoneSlopeHi": {
+   "value": 1.113569470791178,
+   "tex": "1.11"
+  },
+  "EoneSlopeN": {
+   "value": 540,
+   "tex": "540"
+  },
+  "EoneBelow": {
+   "value": 8,
+   "tex": "8"
+  },
+  "EoneBelowFail": {
+   "value": 7,
+   "tex": "7"
+  },
+  "EoneFailAbove": {
+   "value": 3,
+   "tex": "3"
+  },
+  "EoneSdMin": {
+   "value": 0.0001456388185078415,
+   "tex": "0.00015"
+  },
+  "EoneSdMax": {
+   "value": 0.9062334542986751,
+   "tex": "0.91"
+  },
+  "EoneDecades": {
+   "value": 3.7939629433804725,
+   "tex": "3.8"
+  },
+  "EoneDecAbove": {
+   "value": 2.5253250757124124,
+   "tex": "2.5"
+  },
+  "MoneRatA": {
+   "value": 13.526237243021697,
+   "tex": "13.5"
+  },
+  "MoneRatB": {
+   "value": 33.89897642717594,
+   "tex": "33.9"
+  },
+  "MoneBandLo": {
+   "value": 0.7438731745668536,
+   "tex": "0.74"
+  },
+  "MoneBandHi": {
+   "value": 1.2556394964206625,
+   "tex": "1.26"
+  },
+  "GUFinvalid": {
+   "value": 35,
+   "tex": "35"
+  },
+  "EoneRigLim": {
+   "value": 4,
+   "tex": "4"
+  },
+  "EoneAgainst": {
+   "value": 6,
+   "tex": "6"
+  },
+  "EbR": {
+   "value": 0.9684340376970716,
+   "tex": "0.968"
+  },
+  "EbRlo": {
+   "value": 0.599607796116714,
+   "tex": "0.600"
+  },
+  "EbRhi": {
+   "value": 3.275651547307729,
+   "tex": "3.276"
+  },
+  "EbBandLo": {
+   "value": 1.0372304794184177,
+   "tex": "1.037"
+  },
+  "EbBandHi": {
+   "value": 2.3404903005450413,
+   "tex": "2.340"
+  },
+  "EbPredShape": {
+   "value": 1.5137129479785905,
+   "tex": "1.51"
+  },
+  "EbPredConst": {
+   "value": 0.9991108918491088,
+   "tex": "1.00"
+  },
+  "EbTtwoFail": {
+   "value": 2,
+   "tex": "2"
+  },
+  "EbK": {
+   "value": 2,
+   "tex": "2"
+  },
+  "EbCells": {
+   "value": 8,
+   "tex": "8"
+  },
+  "EbPowShape": {
+   "value": 0.6565,
+   "tex": "0.66"
+  },
+  "CharA": {
+   "value": 0.1225,
+   "tex": "0.1225"
+  },
+  "CharTau": {
+   "value": 2.75,
+   "tex": "2.75"
+  },
+  "CharAtau": {
+   "value": 336.875,
+   "tex": "337"
+  },
+  "PtwocAtau": {
+   "value": 360.0,
+   "tex": "360"
+  },
+  "Floor": {
+   "value": 0.25,
+   "tex": "0.25"
+  },
+  "KzCombos": {
+   "value": 140,
+   "tex": "140"
+  },
+  "KzIn": {
+   "value": 130,
+   "tex": "130"
+  },
+  "KzNeed": {
+   "value": 126,
+   "tex": "126"
+  },
+  "KzSlope": {
+   "value": 0.9996446637322842,
+   "tex": "0.9996"
+  },
+  "KzSlopeLo": {
+   "value": 0.986379033415362,
+   "tex": "0.986"
+  },
+  "KzSlopeHi": {
+   "value": 1.0134636884017045,
+   "tex": "1.013"
+  },
+  "KzInA": {
+   "value": 42,
+   "tex": "42"
+  },
+  "KzNA": {
+   "value": 46,
+   "tex": "46"
+  },
+  "KzInB": {
+   "value": 45,
+   "tex": "45"
+  },
+  "KzNB": {
+   "value": 47,
+   "tex": "47"
+  },
+  "KzInC": {
+   "value": 43,
+   "tex": "43"
+  },
+  "KzNC": {
+   "value": 47,
+   "tex": "47"
+  },
+  "KzSdMin": {
+   "value": 0.0035464179763632577,
+   "tex": "0.0035"
+  },
+  "KzSdMax": {
+   "value": 2.0900325340787824,
+   "tex": "2.09"
+  },
+  "KzDecades": {
+   "value": 2.770363126839982,
+   "tex": "2.8"
+  },
+  "KzLockedOut": {
+   "value": 3,
+   "tex": "3"
+  },
+  "KzLockedRatio": {
+   "value": 0.8937888999719408,
+   "tex": "0.89"
+  },
+  "KzRuns": {
+   "value": 1410,
+   "tex": "1410"
+  },
+  "KoKappaA": {
+   "value": 0.2000795950812977,
+   "tex": "0.2001"
+  },
+  "KoUKappaA": {
+   "value": 0.0006927513916651309,
+   "tex": "0.00069"
+  },
+  "KoTrA": {
+   "value": 83.31361359198701,
+   "tex": "83.31"
+  },
+  "KoKappaB": {
+   "value": 0.5,
+   "tex": "0.5000"
+  },
+  "KoUKappaB": {
+   "value": 0.00043301270189221935,
+   "tex": "0.00043"
+  },
+  "KoTrB": {
+   "value": 133.2885190394851,
+   "tex": "133.29"
+  },
+  "KoKappaC": {
+   "value": 0.9987133494029636,
+   "tex": "0.9987"
+  },
+  "KoUKappaC": {
+   "value": 0.0008649111316816108,
+   "tex": "0.00086"
+  },
+  "KoTrC": {
+   "value": 66.73011786573481,
+   "tex": "66.73"
+  },
+  "KoR": {
+   "value": 400.60597627049054,
+   "tex": "400.6"
+  },
+  "KoRlo": {
+   "value": 295.12233899037983,
+   "tex": "295.1"
+  },
+  "KoRhi": {
+   "value": 568.2417217405904,
+   "tex": "568.2"
+  },
+  "KoRpred": {
+   "value": 461.94614279923303,
+   "tex": "461.9"
+  },
+  "KoRthr": {
+   "value": 10.0,
+   "tex": "10"
+  },
+  "KoTtwoFail": {
+   "value": 1,
+   "tex": "1"
+  },
+  "KoTtwoCells": {
+   "value": 6,
+   "tex": "6"
+  },
+  "KoTtwoAllow": {
+   "value": 1,
+   "tex": "1"
+  },
+  "KoUratio": {
+   "value": 1.1575235901982754,
+   "tex": "1.158"
+  },
+  "KoUhi": {
+   "value": 1.1544050330728852,
+   "tex": "1.154"
+  },
+  "KoRuns": {
+   "value": 270,
+   "tex": "270"
+  },
+  "KoExcl": {
+   "value": 0,
+   "tex": "0"
+  },
+  "KoPowLaw": {
+   "value": 0.973,
+   "tex": "0.973"
+  },
+  "KoPowIndep": {
+   "value": 0.0,
+   "tex": "0.0"
+  },
+  "KoPowFlat": {
+   "value": 0.0,
+   "tex": "0.0"
+  },
+  "KoRatL": {
+   "value": 400.60597627049054,
+   "tex": "401"
+  },
+  "KoRatM": {
+   "value": 260.13249073335743,
+   "tex": "260"
+  },
+  "KoRatU": {
+   "value": 71.45429285066103,
+   "tex": "71"
+  },
+  "KoRatMin": {
+   "value": 0.9296601092426219,
+   "tex": "0.93"
+  },
+  "KoRatMax": {
+   "value": 1.1575235901982754,
+   "tex": "1.16"
+  },
+  "KoMaxSdOne": {
+   "value": 0.000869215159269239,
+   "tex": "0.00087"
+  },
+  "HnMeanMin": {
+   "value": 1.16118,
+   "tex": "1.2"
+  },
+  "HnMeanMax": {
+   "value": 2.9677100000000003,
+   "tex": "3.0"
+  },
+  "HnProdMin": {
+   "value": 0.5423987898000001,
+   "tex": "0.54"
+  },
+  "HnProdMax": {
+   "value": 0.5941058649000002,
+   "tex": "0.59"
+  },
+  "HnRelMin": {
+   "value": 1.6100891719480523,
+   "tex": "1.6"
+  },
+  "HnRelMax": {
+   "value": 1.763579561855288,
+   "tex": "1.8"
+  },
+  "HnWratio": {
+   "value": 2.3333333333333335,
+   "tex": "2.3"
+  },
+  "HnBandPct": {
+   "value": 30,
+   "tex": "30"
+  },
+  "EoneLockMin": {
+   "value": 29.20229070594118,
+   "tex": "29"
+  },
+  "EoneLockMax": {
+   "value": 81.01692053640187,
+   "tex": "81"
+  },
+  "HnSEmax": {
+   "value": 0.015869625001906928,
+   "tex": "0.016"
+  },
+  "_meta": {
+   "value": "HN verdict: không khớp — chưa giải thích",
+   "tex": ""
+  }
+ },
+ "hn_bias_kappa1": {
+  "label": "HN — lệch trung bình ở kappa ~ 1 (P3 Việc 1); hậu nghiệm",
+  "atau_char_us": 336.875,
+  "atau_p2c_us": 360.0,
+  "band_us": [
+   235.81249999999997,
+   437.9375
+  ],
+  "B": 10000,
+  "seed": 22,
+  "cells": {
+   "k1_387F_L": {
+    "cfg": "0x387F",
+    "w_us": 46711.0,
+    "n": 30,
+    "mean_alpha": 0.011815466666666668,
+    "se_alpha": 0.00013941280580153295,
+    "prod_us": 551.9122634666668,
+    "ci95_us": [
+     539.8620321674998,
+     564.8161772166667
+    ],
+    "pred_alpha_char": 0.007211898393406054,
+    "ratio_to_char": 1.6383295390476194,
+    "in_band": false
+   },
+   "k1_387F_M": {
+    "cfg": "0x387F",
+    "w_us": 46711.0,
+    "n": 30,
+    "mean_alpha": 0.011611800000000002,
+    "se_alpha": 0.00015869625001906928,
+    "prod_us": 542.3987898000001,
+    "ci95_us": [
+     528.3013710741666,
+     556.81100174
+    ],
+    "pred_alpha_char": 0.007211898393406054,
+    "ratio_to_char": 1.6100891719480523,
+    "in_band": false
+   },
+   "k1_387F_U": {
+    "cfg": "0x387F",
+    "w_us": 20019.0,
+    "n": 30,
+    "mean_alpha": 0.029677100000000005,
+    "se_alpha": 8.295013527733836e-05,
+    "prod_us": 594.1058649000001,
+    "ci95_us": [
+     590.8580657525,
+     597.2555375825
+    ],
+    "pred_alpha_char": 0.01681616195477534,
+    "ratio_to_char": 1.763579561855288,
+    "in_band": false
+   },
+   "k1_3FEF_L": {
+    "cfg": "0x3FEF",
+    "w_us": 58320.0,
+    "n": 30,
+    "mean_alpha": 0.025722200000000008,
+    "se_alpha": 0.09820374320467685,
+    "prod_us": 1500.1187040000004,
+    "ci95_us": [
+     -9809.952622199997,
+     12136.1185278
+    ],
+    "pred_alpha_char": 0.005776320298223266,
+    "ratio_to_char": 4.453042535064936,
+    "in_band": false
+   },
+   "k1_3FEF_M": {
+    "cfg": "0x3FEF",
+    "w_us": 58320.0,
+    "n": 30,
+    "mean_alpha": -0.1497781,
+    "se_alpha": 0.06808112352270229,
+    "prod_us": -8735.058792,
+    "ci95_us": [
+     -16271.790591600002,
+     -1072.7279226000007
+    ],
+    "pred_alpha_char": 0.005776320298223266,
+    "ratio_to_char": -25.92967359406308,
+    "in_band": false
+   },
+   "k1_3FEF_U": {
+    "cfg": "0x3FEF",
+    "w_us": 24994.0,
+    "n": 30,
+    "mean_alpha": 0.016599133333333335,
+    "se_alpha": 0.004278560245468049,
+    "prod_us": 414.8787385333334,
+    "ci95_us": [
+     200.1866103466666,
+     613.0427927433332
+    ],
+    "pred_alpha_char": 0.01347671265626733,
+    "ratio_to_char": 1.2315509863698209,
+    "in_band": true
+   },
+   "k1_3FFF_L": {
+    "cfg": "0x3FFF",
+    "w_us": 93302.0,
+    "n": 30,
+    "mean_alpha": -0.05413373333333334,
+    "se_alpha": 0.05584960317273141,
+    "prod_us": -5050.7855874666675,
+    "ci95_us": [
+     -14977.314201978332,
+     5083.294803326664
+    ],
+    "pred_alpha_char": 0.0036105871256778992,
+    "ratio_to_char": -14.993055547210886,
+    "in_band": false
+   },
+   "k1_3FFF_M": {
+    "cfg": "0x3FFF",
+    "w_us": 93302.0,
+    "n": 30,
+    "mean_alpha": 0.0429314,
+    "se_alpha": 0.04128205078750411,
+    "prod_us": 4005.5854828,
+    "ci95_us": [
+     -3733.854915046666,
+     11285.636922541666
+    ],
+    "pred_alpha_char": 0.0036105871256778992,
+    "ratio_to_char": 11.890420728163265,
+    "in_band": false
+   },
+   "k1_3FFF_U": {
+    "cfg": "0x3FFF",
+    "w_us": 39987.0,
+    "n": 30,
+    "mean_alpha": 0.009699266666666668,
+    "se_alpha": 0.005927143258108884,
+    "prod_us": 387.84457620000006,
+    "ci95_us": [
+     -61.24232310750003,
+     853.2487040174999
+    ],
+    "pred_alpha_char": 0.008424608919861843,
+    "ratio_to_char": 1.1513011538404454,
+    "in_band": true
+   }
+  },
+  "kappa1_cells": [
+   "k1_387F_L",
+   "k1_387F_M",
+   "k1_387F_U"
+  ],
+  "match": false,
+  "verdict": "không khớp — chưa giải thích"
+ }
+}
