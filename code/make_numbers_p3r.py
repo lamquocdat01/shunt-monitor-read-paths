@@ -1,0 +1,183 @@
+"""P3R: numbers, generated tables and figures added in the revision after R2 (CP3). Run after make_numbers_p3.py.
+Sources: P3/p3r_posthoc.json (S1 MC sensitivity, S2 phase/KS/per-run prediction, S3 budget, S4 R_pred interval),
+P2/numbers_e1.json, P2/numbers_k1.json, P2/E1_GRID_FINAL.csv, P2/K1_GRID.csv, P2/k1/grid/runs.csv,
+P3/k1b/numbers_k1b.json (if present), P3/k1b/K1B_GRID.csv, git tags of D:/Repos/shunt-monitor-uncertainty.
+Writes submission_package/latex/numbers_p3r.tex, tab_budget_rows.tex, tab_tags_rows.tex, tab_grid_rows.tex,
+fig4_phase.pdf, fig5_k1b.pdf, and P3/numbers_p3r.json. No number is typed by hand (rule 7); design constants of the rig
+are read from the firmware source and the campaign defaults below, with their origin."""
+import csv, json, math, re, subprocess, sys
+from pathlib import Path
+import numpy as np
+ROOT = Path(sys.argv[1] if len(sys.argv) > 1 else '.').resolve()
+LAT = ROOT / 'submission_package/latex'
+REPO = Path(r'D:/Repos/shunt-monitor-uncertainty')
+J = lambda p: json.load(open(ROOT / p, encoding='utf-8'))
+ph, e1, k1 = J('P3/p3r_posthoc.json'), J('P2/numbers_e1.json'), J('P2/numbers_k1.json')
+FLOOR = 0.0025
+N = {}
+def put(name, val, fmt):
+    assert name.isalpha(), name
+    N[name] = dict(value=val, tex=fmt.format(val) if isinstance(fmt, str) else fmt(val))
+
+# ---- E1 additions (R2 c2, c15)
+c = e1['cells']
+n127 = c['null_x0.70_D10_pair_n127']
+put('EoneNcRatio', n127['ratio'], '{:.2f}'); put('EoneNcLo', n127['lo'], '{:.2f}'); put('EoneNcHi', n127['hi'], '{:.2f}')
+below = [v['sd_pred'] for v in c.values() if v['sd_pred'] < FLOOR]
+above = [v['sd_pred'] for v in c.values() if v['sd_pred'] >= FLOOR]
+put('FloorBelowMax', max(below), '{:.4f}'); put('FloorAboveMin', min(above), '{:.4f}')
+put('EonePassBelow', sum(1 for v in c.values() if v['sd_pred'] < FLOOR and v['PASS']), '{:d}')
+# ---- S1 (R2 c9): MC error of the T2 band
+s1 = ph['S1_T2_band_mc']['cells']
+u = s1['k1_3FEF_U']
+put('SensHi', u['band_1e5'][1], '{:.3f}'); put('SensMCsd', max(v['mc_sd_hi_2000'] for v in s1.values()), '{:.3f}')
+put('SensOut', ph['S1_T2_band_mc']['n_out_1e5'], '{:d}')
+# ---- S4 R_pred interval (R2 c8)
+r4 = ph['S4_R_pred']
+put('KoRpredLo', r4['R_pred_ci95'][0], '{:.0f}'); put('KoRpredHi', r4['R_pred_ci95'][1], '{:.0f}')
+# ---- S2 (R2 c12): phases, KS, per-run prediction
+s2 = ph['S2_phase']
+put('PhCells', len(s2), '{:d}'); put('PhRuns', sum(len(v['phases']) for v in s2.values()), '{:d}')
+put('PhKSpMin', min(v['ks_p'] for v in s2.values()), '{:.2f}'); put('PhKSpMax', max(v['ks_p'] for v in s2.values()), '{:.2f}')
+put('PhResMin', min(v['rms_resid'] for v in s2.values()) * 100, '{:.1f}'); put('PhResMax', max(v['rms_resid'] for v in s2.values()) * 100, '{:.1f}')
+put('PhSdMin', min(v['sd_obs'] for v in s2.values()) * 100, '{:.0f}'); put('PhSdMax', max(v['sd_obs'] for v in s2.values()) * 100, '{:.0f}')
+put('PhSlopeMin', min(v['slope'] for v in s2.values()), '{:.3f}'); put('PhSlopeMax', max(v['slope'] for v in s2.values()), '{:.3f}')
+put('PhCorrMin', min(v['corr'] for v in s2.values()), '{:.4f}')
+# ---- S3 (R2 c13): budget for k1_3FFF_U, coverage also for k1_3FFF_L
+b = ph['S3_budget']['k1_3FFF_U']; bl = ph['S3_budget']['k1_3FFF_L']
+g = b['geometry']
+put('BudW', g['w_us'] / 1000, '{:.2f}'); put('BudP', g['P_us'] / 1000, '{:.1f}'); put('BudN', g['n'], '{:d}')
+put('BudTr', g['Tr_us'] / 1000, '{:.2f}')
+put('BudU', b['u_combined_mcm'], '{:.4f}'); put('BudLo', b['ci95_symmetric'][0], '{:.4f}'); put('BudHi', b['ci95_symmetric'][1], '{:.4f}')
+put('BudGuf', b['guf_k196'][1], '{:.4f}'); put('BudDelta', b['jcgm101_delta'], '{:.4f}'); put('BudD', max(b['d_low'], b['d_high']), '{:.3f}')
+put('BudLockU', bl['u_combined_mcm'], '{:.3f}'); put('BudLockHi', bl['ci95_symmetric'][1], '{:.3f}'); put('BudLockGuf', bl['guf_k196'][1], '{:.3f}')
+put('BudMcm', b['n_mcm'], '{:d}')
+rows = []
+nice = dict(aliasing=('Aliasing, Eq.~\\eqref{eq:var} at measured window starts', 'model; $\\theta$ rectangular on $[0,T_r)$', 'Type B'),
+            kappa=('Observed fraction $\\kappa=%.4f$, $u(\\kappa)=%.5f$' % (b['components']['kappa']['value'], b['components']['kappa']['u_kappa']), 'rectangular', 'Type B'),
+            noise=('Converter noise through Eq.~\\eqref{eq:alpha}', 'normal', 'Type A'),
+            reference_step=('Reference step $\\Delta I$ (plateau of the run)', 'normal', 'Type A'),
+            Tr=('Conversion cycle $T_r$', 'normal', 'Type A'),
+            shunt=('Shunt resistance (nominal)', 'rectangular', 'Type B'))
+for k, (lab, dist, ev) in nice.items():
+    uu = b['components'][k]['u']
+    note = b['components'][k].get('note', '') or 'negligible'
+    note = note.replace('α', '$' + chr(92) + 'alpha$')
+    note = note.replace('se(T_r)', r'$\mathrm{se}(T_r)$')
+    rows.append('%s & %s & %s & %s \\\\' % (lab, dist, ev, ('%.5f' % uu) if uu > 0 else ('0 (%s)' % note.replace('µ', '$\\mu$').replace('<', '$<$'))))
+(LAT / 'tab_budget_rows.tex').write_text('% Generated by code/make_numbers_p3r.py from P3/p3r_posthoc.json\n\\newcommand{\\BudgetRows}{%\n' + '\n'.join(rows) + '}\n', encoding='utf-8')
+# ---- rig constants (R2 c17) — firmware source and campaign defaults
+fw = (ROOT / 'code/pulse_fw/pulse_fw.ino').read_text(encoding='utf-8')
+i2c = int(re.search(r'I2C_HZ\s*=\s*(\d+)', fw).group(1)); ring = int(re.search(r'RING_N\s*=\s*(\d+)', fw).group(1))
+put('RigItwoc', i2c / 1000, '{:.0f}'); put('RigRing', ring, '{:d}')
+put('RigDutyMax', float(re.search(r'MAX_DUTY_PCT\s*=\s*([\d.]+)', fw).group(1)), '{:.0f}')
+k1runs = list(csv.DictReader(open(ROOT / 'P2/k1/grid/runs.csv', encoding='utf-8')))
+r3 = [r for r in k1runs if '3FFF' in r['point_id']]
+put('RigIon', float(np.median([float(r['I_plat_A']) for r in r3])) * 1000, '{:.1f}')
+put('RigVbus', float(np.median([float(r['Vbus_plat_V']) for r in r3])), '{:.2f}')
+put('RigROhm', 33.4, '{:.1f}'); put('RigOffS', 10, '{:d}'); put('RigPlatS', 10, '{:d}'); put('RigTrainS', 60, '{:d}')   # k1_campaign / k1b_campaign defaults
+# ---- tag timeline (R2 c6)
+tags = subprocess.run(['git', '-C', str(REPO), 'for-each-ref', '--sort=creatordate', '--format=%(refname:short)|%(creatordate:iso)', 'refs/tags'],
+                      capture_output=True, text=True).stdout.strip().splitlines()
+role = {'prereg-e1-v1': 'E1 plan, grid, criteria (prospective)', 'e1-analysis-v1': 'E1 analysis code, before any run',
+        'e1-complete': 'E1 data and outcome (failed)', 'p2c-plan-v1': 'floor analysis plan (exploratory)',
+        'p2c-complete': 'floor analysis of E1 data (exploratory)', 'prereg-e1b-mini-v1': 'mini-E1b plan and code',
+        'prereg-e1b-mini-v1-params': 'mini-E1b parameters from CHAR', 'e1b-mini-complete': 'mini-E1b outcome (failed); 0.25\,\% floor declared next, before K0',
+        'prereg-k0-v1': 'K0 predictions and bands (retrospective; data existed)', 'k0-complete': 'K0 outcome',
+        'prereg-k1-v1': 'K1 plan and criteria (T2 on 6 cells)', 'prereg-k1-v1.1': 'K1 host fix after failed dry run; criteria unchanged',
+        'prereg-k1-v1-params': 'K1 measured $T_r$, grid and power, before any run', 'k1-data': 'K1 raw data', 'p2e-complete': 'K1 outcome',
+        'p3-complete': 'initial draft', 'prereg-k1b-v1': 'K1b plan and criteria (excess charge)', 'k1b-data': 'K1b raw data',
+        'k1b-complete': 'K1b outcome'}
+trows = []
+for ln in tags:
+    t, d = ln.split('|')
+    if t in role:
+        trows.append('\\texttt{%s} & %s & %s \\\\' % (t, d[:16], role[t]))
+(LAT / 'tab_tags_rows.tex').write_text('% Generated by code/make_numbers_p3r.py from git tags\n\\newcommand{\\TagRows}{%\n' + '\n'.join(trows) + '}\n', encoding='utf-8')
+# ---- grid appendix (R2 c17)
+eg = {r['point_id']: r for r in csv.DictReader(open(ROOT / 'P2/E1_GRID_FINAL.csv', encoding='utf-8'))}
+grows = []
+for pid, v in c.items():
+    gr = eg.get(pid, {})
+    grows.append('%s & %.2f & %.1f & %.1f & %s & %.4f & %.3f & [%.3f; %.3f] & %s \\\\' % (
+        pid.replace('_', '\\_'), float(v['w_ms']), float(v['D_pct']), float(gr.get('P_ms', 'nan')), gr.get('n_pulses', ''),
+        v['sd_pred'], v['ratio'], v['lo'], v['hi'], 'in' if v['PASS'] else '\\textbf{out}'))
+(LAT / 'tab_grid_rows.tex').write_text('% Generated by code/make_numbers_p3r.py from P2/numbers_e1.json, P2/E1_GRID_FINAL.csv\n\\newcommand{\\GridRows}{%\n' + '\n'.join(grows) + '}\n', encoding='utf-8')
+# ---- independent check of R2 (P3/r2_check, scripts not modified)
+r2e, r2p = J('P3/r2_check/r2_eq23_output.json'), J('P3/r2_check/r2_polled_output.json')
+put('RtwoEqN', len(r2e['eq2']), '{:d}'); put('RtwoEqErr', r2e['eq2_worst_rel_err'] * 1e6, '{:.1f}')
+put('RtwoBoundN', r2e['eq3']['trials'], '{:d}'); put('RtwoBoundViol', r2e['eq3']['violations'], '{:d}')
+k0sd = [x['sd'] for x in r2e['sd_at_fixed_K_kappa0.5'] if x['K'] == 0]
+put('RtwoKzeroMax', max(k0sd), '{:.2f}')
+rr = [x['ratio'] for x in r2p['rows']]
+put('RtwoPollMin', min(rr), '{:.2f}'); put('RtwoPollMax', max(rr), '{:.0f}')
+# ---- K1b design (P3/k1b/K1B_GRID.csv, hashed in prereg-k1b-v1)
+kg = list(csv.DictReader(open(ROOT / 'P3/k1b/K1B_GRID.csv', encoding='utf-8')))
+wcg = [r for r in kg if r['role'] == 'width']
+put('KbWmin', min(float(r['w_ms']) for r in wcg), '{:.0f}'); put('KbWmax', max(float(r['w_ms']) for r in wcg), '{:.0f}')
+put('KbDuty', float(wcg[0]['D_actual_pct']), '{:.1f}'); put('KbReps', int(kg[0]['runs']), '{:d}')
+put('KbGapW', float([r for r in kg if r['role'] == 'gap_short'][0]['w_ms']), '{:.0f}')
+# ---- K1b
+kb_p = ROOT / 'P3/k1b/numbers_k1b.json'
+if kb_p.exists():
+    kb = json.load(open(kb_p, encoding='utf-8'))
+    fit, cr = kb['fit'], kb['criteria']
+    put('KbQ', fit['q0_ms'], '{:.3f}'); put('KbQlo', fit['q0_ci95_ms'][0], '{:.3f}'); put('KbQhi', fit['q0_ci95_ms'][1], '{:.3f}')
+    put('KbC', fit['c'] * 100, '{:+.2f}'); put('KbClo', fit['c_ci95'][0] * 100, '{:+.2f}'); put('KbChi', fit['c_ci95'][1] * 100, '{:+.2f}')
+    put('KbDbic', fit['dBIC'], lambda x: '{:,.0f}'.format(x).replace(',', '{,}')); put('KbRtwo', fit['R2w'], '{:.3f}')
+    put('KbRuns', kb['n_runs_total'], '{:d}'); put('KbExcl', kb['n_excluded'], '{:d}')
+    put('KbGapZ', kb['S1_gap']['z'], '{:.1f}'); put('KbRepDiff', kb['S2_repeat']['diff'] * 100, '{:+.2f}')
+    wc = [kb['cells'][p] for p in kb['width_cells']]
+    put('KbMeanMin', min(x['mean'] for x in wc) * 100, '{:.2f}'); put('KbMeanMax', max(x['mean'] for x in wc) * 100, '{:.2f}')
+    put('KbRepZ', kb['S2_repeat']['z'], '{:.1f}')
+    put('KbRepPred', kb['cells']['k1b_R387FU']['pred_A'] * 100, '{:.2f}'); put('KbRepMean', kb['cells']['k1b_R387FU']['mean'] * 100, '{:.2f}')
+    it = kb['S4_itrace']
+    hn_it = ROOT / 'P3/k1b/hn_k1b_itrace.json'
+    if not all(np.isfinite(v.get('q_total_ms', np.nan)) for v in it.get('widths', {}).values()) and hn_it.exists():
+        it = dict(json.load(open(hn_it, encoding='utf-8')), available=True)   # S4 đã băm ra NaN: dùng bản HN (ghi rõ trong bài)
+    if it.get('available') and it.get('widths'):
+        qs = [v['q_total_ms'] for v in it['widths'].values()]
+        put('KbItQmin', min(qs), '{:.2f}'); put('KbItQmax', max(qs), '{:.2f}')
+        put('KbItRise', np.mean([v['q_pre_ms'] + v['q_rise_ms'] for v in it['widths'].values()]), '{:.2f}')
+        put('KbItFall', np.mean([v['q_fall_ms'] for v in it['widths'].values()]), '{:.2f}')
+    pass_ = bool(cr['PASS'])
+else:
+    pass_ = False
+# ---- write
+json.dump(dict(label='P3R numbers (generated)', numbers=N, k1b_pass=pass_), open(ROOT / 'P3/numbers_p3r.json', 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
+lines = ['% Generated by code/make_numbers_p3r.py. Do not edit.']
+lines += ['\\newcommand{\\n%s}{%s}' % (k, v['tex']) for k, v in N.items()]
+for k in ('KbQ', 'KbQlo', 'KbQhi', 'KbC', 'KbClo', 'KbChi', 'KbDbic', 'KbRtwo', 'KbRuns', 'KbExcl', 'KbGapZ', 'KbRepDiff', 'KbMeanMin',
+          'KbMeanMax', 'KbItQmin', 'KbItQmax', 'KbItRise', 'KbItFall'):
+    if k not in N:
+        lines.append('\\newcommand{\\n%s}{[K1b]}' % k)
+lines.append('\\Konebpass%s' % ('true' if pass_ else 'false'))
+(LAT / 'numbers_p3r.tex').write_text('\n'.join(lines) + '\n', encoding='utf-8')
+print(len(N), 'P3R numbers; K1b pass =', pass_)
+# ---- figures
+import matplotlib
+matplotlib.use('Agg')
+import matplotlib.pyplot as plt
+fig, axs = plt.subplots(1, 2, figsize=(7.0, 3.0))
+for pid, v in s2.items():
+    lab = pid.replace('locked_', 'E1 ').replace('k1_', 'K1 ').replace('_', ' ')
+    axs[0].hist(v['phases'], bins=10, range=(0, 1), histtype='step', label=lab)
+    axs[1].plot(v['alpha_pred'], v['alpha_obs'], 'o', ms=2.5, label=lab)
+lim = [min(min(v['alpha_pred']) for v in s2.values()), max(max(v['alpha_pred']) for v in s2.values())]
+axs[1].plot(lim, lim, 'k-', lw=0.6)
+axs[0].set_xlabel(r'window phase $\theta/T_r$ at train start'); axs[0].set_ylabel('runs')
+axs[1].set_xlabel(r'$\alpha$ predicted at the measured phase'); axs[1].set_ylabel(r'$\alpha$ observed')
+axs[0].legend(fontsize=5.5, loc='lower right'); axs[1].grid(alpha=0.3)
+fig.tight_layout(); fig.savefig(LAT / 'fig4_phase.pdf')
+if kb_p.exists():
+    fig, ax = plt.subplots(figsize=(4.6, 3.2))
+    xs = np.linspace(0, 1 / 7.0, 50)
+    ax.plot(xs, (fit['q0_ms'] * xs + fit['c']) * 100, '-', color='#444', lw=1, label=r'$q_0/w+c$, five width cells')
+    sty = dict(width=('o', '#1f5fa8'), gap_short=('v', '#c0392b'), gap_long=('^', '#c0392b'), repeat_K1=('s', '#2e8b57'))
+    for p, cc in kb['cells'].items():
+        mk, col = sty[cc['role']]
+        ax.errorbar(1 / cc['w_ms'], cc['mean'] * 100, yerr=196 * cc['se'], fmt=mk, color=col, ms=4, capsize=2)
+    ax.set_xlabel(r'$1/w$ (ms$^{-1}$)'); ax.set_ylabel(r'mean $\alpha$ at $\kappa\approx1$ (%)')
+    ax.legend(fontsize=7, loc='upper left'); ax.grid(alpha=0.3)
+    fig.tight_layout(); fig.savefig(LAT / 'fig5_k1b.pdf')
+print('tables and figures written')

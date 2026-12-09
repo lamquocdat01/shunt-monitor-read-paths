@@ -1,0 +1,318 @@
+{
+ "label": "P3R numbers (generated)",
+ "numbers": {
+  "EoneNcRatio": {
+   "value": 1.4044212006457613,
+   "tex": "1.40"
+  },
+  "EoneNcLo": {
+   "value": 0.84626,
+   "tex": "0.85"
+  },
+  "EoneNcHi": {
+   "value": 1.13016,
+   "tex": "1.13"
+  },
+  "FloorBelowMax": {
+   "value": 0.001975732691553142,
+   "tex": "0.0020"
+  },
+  "FloorAboveMin": {
+   "value": 0.00270342928963115,
+   "tex": "0.0027"
+  },
+  "EonePassBelow": {
+   "value": 1,
+   "tex": "1"
+  },
+  "SensHi": {
+   "value": 1.1519482537859405,
+   "tex": "1.152"
+  },
+  "SensMCsd": {
+   "value": 0.003975203053716449,
+   "tex": "0.004"
+  },
+  "SensOut": {
+   "value": 1,
+   "tex": "1"
+  },
+  "KoRpredLo": {
+   "value": 193.3617151329115,
+   "tex": "193"
+  },
+  "KoRpredHi": {
+   "value": 2420.032794852924,
+   "tex": "2420"
+  },
+  "PhCells": {
+   "value": 6,
+   "tex": "6"
+  },
+  "PhRuns": {
+   "value": 180,
+   "tex": "180"
+  },
+  "PhKSpMin": {
+   "value": 0.1540772271902774,
+   "tex": "0.15"
+  },
+  "PhKSpMax": {
+   "value": 0.9639472582948849,
+   "tex": "0.96"
+  },
+  "PhResMin": {
+   "value": 0.47524851794190803,
+   "tex": "0.5"
+  },
+  "PhResMax": {
+   "value": 2.4264663261542214,
+   "tex": "2.4"
+  },
+  "PhSdMin": {
+   "value": 29.20229070594118,
+   "tex": "29"
+  },
+  "PhSdMax": {
+   "value": 81.01692053640187,
+   "tex": "81"
+  },
+  "PhSlopeMin": {
+   "value": 0.9921788141809423,
+   "tex": "0.992"
+  },
+  "PhSlopeMax": {
+   "value": 1.02213142649334,
+   "tex": "1.022"
+  },
+  "PhCorrMin": {
+   "value": 0.9996883537689808,
+   "tex": "0.9997"
+  },
+  "BudW": {
+   "value": 39.991899259815796,
+   "tex": "39.99"
+  },
+  "BudP": {
+   "value": 1046.33352,
+   "tex": "1046.3"
+  },
+  "BudN": {
+   "value": 57,
+   "tex": "57"
+  },
+  "BudTr": {
+   "value": 133.27046765803783,
+   "tex": "133.27"
+  },
+  "BudU": {
+   "value": 0.03008158365462429,
+   "tex": "0.0301"
+  },
+  "BudLo": {
+   "value": -0.04191307988320427,
+   "tex": "-0.0419"
+  },
+  "BudHi": {
+   "value": 0.04191963703237711,
+   "tex": "0.0419"
+  },
+  "BudGuf": {
+   "value": 0.05895990396306361,
+   "tex": "0.0590"
+  },
+  "BudDelta": {
+   "value": 0.0005,
+   "tex": "0.0005"
+  },
+  "BudD": {
+   "value": 0.017046824079859337,
+   "tex": "0.017"
+  },
+  "BudLockU": {
+   "value": 0.32894350552982343,
+   "tex": "0.329"
+  },
+  "BudLockHi": {
+   "value": 0.42845968096076353,
+   "tex": "0.428"
+  },
+  "BudLockGuf": {
+   "value": 0.6447292708384539,
+   "tex": "0.645"
+  },
+  "BudMcm": {
+   "value": 1000000,
+   "tex": "1000000"
+  },
+  "RigItwoc": {
+   "value": 100.0,
+   "tex": "100"
+  },
+  "RigRing": {
+   "value": 2048,
+   "tex": "2048"
+  },
+  "RigDutyMax": {
+   "value": 25.0,
+   "tex": "25"
+  },
+  "RigIon": {
+   "value": 122.44449999999999,
+   "tex": "122.4"
+  },
+  "RigVbus": {
+   "value": 4.43305,
+   "tex": "4.43"
+  },
+  "RigROhm": {
+   "value": 33.4,
+   "tex": "33.4"
+  },
+  "RigOffS": {
+   "value": 10,
+   "tex": "10"
+  },
+  "RigPlatS": {
+   "value": 10,
+   "tex": "10"
+  },
+  "RigTrainS": {
+   "value": 60,
+   "tex": "60"
+  },
+  "RtwoEqN": {
+   "value": 28,
+   "tex": "28"
+  },
+  "RtwoEqErr": {
+   "value": 4.883020083721816,
+   "tex": "4.9"
+  },
+  "RtwoBoundN": {
+   "value": 599,
+   "tex": "599"
+  },
+  "RtwoBoundViol": {
+   "value": 0,
+   "tex": "0"
+  },
+  "RtwoKzeroMax": {
+   "value": 0.7745966656553878,
+   "tex": "0.77"
+  },
+  "RtwoPollMin": {
+   "value": 0.17511154275413737,
+   "tex": "0.18"
+  },
+  "RtwoPollMax": {
+   "value": 168.2479673543806,
+   "tex": "168"
+  },
+  "KbWmin": {
+   "value": 8.0,
+   "tex": "8"
+  },
+  "KbWmax": {
+   "value": 60.0,
+   "tex": "60"
+  },
+  "KbDuty": {
+   "value": 17.5,
+   "tex": "17.5"
+  },
+  "KbReps": {
+   "value": 15,
+   "tex": "15"
+  },
+  "KbGapW": {
+   "value": 13.0,
+   "tex": "13"
+  },
+  "KbQ": {
+   "value": 0.4366978768560748,
+   "tex": "0.437"
+  },
+  "KbQlo": {
+   "value": 0.4166810943698895,
+   "tex": "0.417"
+  },
+  "KbQhi": {
+   "value": 0.4642085075290678,
+   "tex": "0.464"
+  },
+  "KbC": {
+   "value": 0.07322141366531161,
+   "tex": "+0.07"
+  },
+  "KbClo": {
+   "value": 0.022885326443770025,
+   "tex": "+0.02"
+  },
+  "KbChi": {
+   "value": 0.13338174767761013,
+   "tex": "+0.13"
+  },
+  "KbDbic": {
+   "value": 12412.23335339089,
+   "tex": "12{,}412"
+  },
+  "KbRtwo": {
+   "value": 0.9755887756341669,
+   "tex": "0.976"
+  },
+  "KbRuns": {
+   "value": 122,
+   "tex": "122"
+  },
+  "KbExcl": {
+   "value": 2,
+   "tex": "2"
+  },
+  "KbGapZ": {
+   "value": 9.124170718648807,
+   "tex": "9.1"
+  },
+  "KbRepDiff": {
+   "value": 0.13273333333333298,
+   "tex": "+0.13"
+  },
+  "KbMeanMin": {
+   "value": 0.77206,
+   "tex": "0.77"
+  },
+  "KbMeanMax": {
+   "value": 5.255666666666667,
+   "tex": "5.26"
+  },
+  "KbRepZ": {
+   "value": 3.9352760169657413,
+   "tex": "3.9"
+  },
+  "KbRepPred": {
+   "value": 2.2546384517594964,
+   "tex": "2.25"
+  },
+  "KbRepMean": {
+   "value": 3.1007333333333333,
+   "tex": "3.10"
+  },
+  "KbItQmin": {
+   "value": -0.26128996950325156,
+   "tex": "-0.26"
+  },
+  "KbItQmax": {
+   "value": -0.16719257048352598,
+   "tex": "-0.17"
+  },
+  "KbItRise": {
+   "value": -0.2129175650935624,
+   "tex": "-0.21"
+  },
+  "KbItFall": {
+   "value": -0.0013237048998263764,
+   "tex": "-0.00"
+  }
+ },
+ "k1b_pass": false
+}

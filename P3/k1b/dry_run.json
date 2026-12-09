@@ -1,0 +1,27 @@
+{
+ "tr": {
+  "Tr_us": 66743.61498797691,
+  "jitter_rms_us": 289.100765425687,
+  "missed": 0,
+  "n": 601
+ },
+ "run": {
+  "alpha_I_m3": 0.029924,
+  "I_plat_A": 0.121616,
+  "Tr_us": 66741.46,
+  "cfg": "0x387F",
+  "ina_ok": "1",
+  "T": "31.688"
+ },
+ "itrace_probe": {
+  "0x3805": {
+   "rate_per_s": 500,
+   "raw_sh_q": 1
+  },
+  "0x3807": {
+   "rate_per_s": 500,
+   "raw_sh_q": 4
+  }
+ },
+ "restored_3FFF": true
+}

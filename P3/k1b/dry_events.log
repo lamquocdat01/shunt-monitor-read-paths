@@ -1,0 +1,12 @@
+2026-12-09T20:02:59+0700  == K1b phiên 20261209T200259, THỬ KHÔ
+2026-12-09T20:03:00+0700  rig OK: {'fw': 'pulse_fw-1.2', 'pulse_gpio': 6, 'dispatch': 'gptimer_isr', 'loop_core': 1, 'isr_core': -1, 'ina_ok': 1, 'ina_cfg': '0x3FFF', 'r_shunt_fw': 0.1, 't_sh_us': 68100, 't_bus_us': 68100, 'n_ds18b20': 1}
+2026-12-09T20:03:00+0700  INACFG 0x387F: đọc lại 0x387F, t_sh 68100 µs, t_bus 84 µs
+2026-12-09T20:03:43+0700  thử khô T_r 0x387F 66743.61 µs (K1 66 730,12), thiếu 0 ⇒ OK
+2026-12-09T20:03:58+0700  thử khô 1 run W13 (6 s): α_m3 0.029924, I_plat 0.121616, cfg 0x387F ⇒ OK
+2026-12-09T20:03:58+0700  INACFG 0x3805: đọc lại 0x3805, t_sh 84 µs, t_bus 0 µs
+2026-12-09T20:04:01+0700  thử khô itrace 0x3805: 500 nhãn/s, lượng tử raw_sh 1
+2026-12-09T20:04:01+0700  INACFG 0x3807: đọc lại 0x3807, t_sh 84 µs, t_bus 84 µs
+2026-12-09T20:04:07+0700  thử khô itrace 0x3807: 500 nhãn/s, lượng tử raw_sh 4
+2026-12-09T20:04:07+0700  KẾT THÚC: INACFG 3FFF đọc lại 0x3FFF; CONFIG cfg=0x3FFF ina_ok=1 ⇒ ĐÃ VỀ 0x3FFF
+2026-12-09T20:04:07+0700  đóng cổng COM
+2026-12-09T20:04:07+0700  == THỬ KHÔ ĐẠT (itrace chỉ dò, không thuộc điều kiện)

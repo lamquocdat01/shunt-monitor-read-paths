@@ -1,0 +1,40 @@
+{
+ "label": "HN — không thuộc kết cục K1b",
+ "why": "S4 đã băm cho NaN: plateau không có mẫu ON; nhãn vòng đệm không đơn điệu",
+ "widths": {
+  "13000": {
+   "n_trains": 36,
+   "n_samples_folded": 14570,
+   "bins_empty": 0,
+   "bin_us": 100.0,
+   "P_us": 74305.81333333332,
+   "w_meas_us": 13005.553333333331,
+   "I_off_mA": -0.09071196710668687,
+   "I_plat_mA": 125.0,
+   "gap_baseline": 1.619006010026012e-05,
+   "q_total_ms": -0.26128996950325156,
+   "q_pre_ms": 0.0,
+   "q_rise_ms": -0.2583412401455745,
+   "q_fall_ms": -0.002948729357677064,
+   "x_rise50_us": 50.0,
+   "off_delay_us": -270.28845900242595
+  },
+  "60000": {
+   "n_trains": 36,
+   "n_samples_folded": 15468,
+   "bins_empty": 0,
+   "bin_us": 250.0,
+   "P_us": 342886.1,
+   "w_meas_us": 60007.15277777778,
+   "I_off_mA": -0.08255506989224044,
+   "I_plat_mA": 122.10000000000001,
+   "gap_baseline": -3.5357708531948194e-05,
+   "q_total_ms": -0.16719257048352598,
+   "q_pre_ms": 0.0,
+   "q_rise_ms": -0.1674938900415503,
+   "q_fall_ms": 0.0003013195580243112,
+   "x_rise50_us": 125.0,
+   "off_delay_us": -372.6092587507592
+  }
+ }
+}
