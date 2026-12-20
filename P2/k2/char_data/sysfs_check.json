@@ -1,0 +1,14 @@
+{
+ "dur": 300,
+ "n_log": 300,
+ "n_samples": 249778,
+ "temps": {
+  "cpu-thermal": 61.312,
+  "gpu-thermal": 61.437,
+  "soc0-thermal": 61.25,
+  "soc1-thermal": 62.281,
+  "soc2-thermal": 60.156,
+  "tj-thermal": 62.187
+ },
+ "ssh": 0
+}

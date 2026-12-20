@@ -1,0 +1,215 @@
+{
+ "done": [
+  "char_idle",
+  "char_step",
+  "sysfs_check",
+  "char_floor_01",
+  "char_floor_02",
+  "char_floor_03",
+  "char_floor_04",
+  "char_floor_05",
+  "char_floor_06",
+  "char_floor_07",
+  "char_floor_08",
+  "char_floor_09",
+  "char_floor_10",
+  "char_floor_11",
+  "char_floor_12",
+  "char_floor_13",
+  "char_floor_14",
+  "char_floor_15"
+ ],
+ "status": "complete",
+ "log": [
+  {
+   "label": "char_idle",
+   "ssh": [
+    0,
+    0,
+    0
+   ],
+   "maint": [],
+   "tj": 60.687,
+   "rc": 0
+  },
+  {
+   "label": "char_step",
+   "ssh": [
+    0,
+    0,
+    0
+   ],
+   "maint": [],
+   "tj": 61.625,
+   "rc": 0
+  },
+  {
+   "label": "char_floor_01",
+   "ssh": [
+    0,
+    0,
+    0
+   ],
+   "maint": [],
+   "tj": 62.312,
+   "rc": 0
+  },
+  {
+   "label": "char_floor_02",
+   "ssh": [
+    0,
+    0,
+    0
+   ],
+   "maint": [],
+   "tj": 62.375,
+   "rc": 0
+  },
+  {
+   "label": "char_floor_03",
+   "ssh": [
+    0,
+    0,
+    0
+   ],
+   "maint": [],
+   "tj": 62.656,
+   "rc": 0
+  },
+  {
+   "label": "char_floor_04",
+   "ssh": [
+    0,
+    0,
+    0
+   ],
+   "maint": [],
+   "tj": 62.531,
+   "rc": 0
+  },
+  {
+   "label": "char_floor_05",
+   "ssh": [
+    0,
+    0,
+    0
+   ],
+   "maint": [],
+   "tj": 62.625,
+   "rc": 0
+  },
+  {
+   "label": "char_floor_06",
+   "ssh": [
+    0,
+    0,
+    0
+   ],
+   "maint": [],
+   "tj": 62.531,
+   "rc": 0
+  },
+  {
+   "label": "char_floor_07",
+   "ssh": [
+    0,
+    0,
+    0
+   ],
+   "maint": [],
+   "tj": 62.593,
+   "rc": 0
+  },
+  {
+   "label": "char_floor_08",
+   "ssh": [
+    0,
+    0,
+    0
+   ],
+   "maint": [],
+   "tj": 62.562,
+   "rc": 0
+  },
+  {
+   "label": "char_floor_09",
+   "ssh": [
+    0,
+    0,
+    0
+   ],
+   "maint": [],
+   "tj": 62.468,
+   "rc": 0
+  },
+  {
+   "label": "char_floor_10",
+   "ssh": [
+    0,
+    0,
+    0
+   ],
+   "maint": [],
+   "tj": 62.812,
+   "rc": 0
+  },
+  {
+   "label": "char_floor_11",
+   "ssh": [
+    0,
+    0,
+    0
+   ],
+   "maint": [],
+   "tj": 63.031,
+   "rc": 0
+  },
+  {
+   "label": "char_floor_12",
+   "ssh": [
+    0,
+    0,
+    0
+   ],
+   "maint": [],
+   "tj": 63.5,
+   "rc": 0
+  },
+  {
+   "label": "char_floor_13",
+   "ssh": [
+    0,
+    0,
+    0
+   ],
+   "maint": [],
+   "tj": 63.406,
+   "rc": 0
+  },
+  {
+   "label": "char_floor_14",
+   "ssh": [
+    0,
+    0,
+    0
+   ],
+   "maint": [],
+   "tj": 63.687,
+   "rc": 0
+  },
+  {
+   "label": "char_floor_15",
+   "ssh": [
+    0,
+    0,
+    0
+   ],
+   "maint": [],
+   "tj": 63.625,
+   "rc": 0
+  }
+ ],
+ "updated": "2026-12-20 22:52:44",
+ "n_done": 18,
+ "n_total": 18
+}
