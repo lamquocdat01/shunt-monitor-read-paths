@@ -1,0 +1,167 @@
+{
+ "tlog": 1.001,
+ "phi0": 0.0,
+ "seed": 2211,
+ "gap_s": 3.0,
+ "start_delay_s": 25,
+ "runs": [
+  {
+   "label": "char_idle",
+   "P": 1.0,
+   "w": 0.0,
+   "n": 0,
+   "pre": 0.0,
+   "post": 90.0,
+   "kind": "char"
+  },
+  {
+   "label": "char_step",
+   "P": 12.0,
+   "w": 6.0,
+   "n": 4,
+   "pre": 9.0,
+   "post": 8.0,
+   "kind": "char"
+  },
+  {
+   "label": "sysfs_check",
+   "kind": "sysfs_check",
+   "dur": 300
+  },
+  {
+   "label": "char_floor_01",
+   "P": 1.37,
+   "w": 0.55,
+   "n": 44,
+   "phase_mode": "tick",
+   "kind": "floor",
+   "rep": 1
+  },
+  {
+   "label": "char_floor_02",
+   "P": 1.37,
+   "w": 0.55,
+   "n": 44,
+   "phase_mode": "tick",
+   "kind": "floor",
+   "rep": 2
+  },
+  {
+   "label": "char_floor_03",
+   "P": 1.37,
+   "w": 0.55,
+   "n": 44,
+   "phase_mode": "tick",
+   "kind": "floor",
+   "rep": 3
+  },
+  {
+   "label": "char_floor_04",
+   "P": 1.37,
+   "w": 0.55,
+   "n": 44,
+   "phase_mode": "tick",
+   "kind": "floor",
+   "rep": 4
+  },
+  {
+   "label": "char_floor_05",
+   "P": 1.37,
+   "w": 0.55,
+   "n": 44,
+   "phase_mode": "tick",
+   "kind": "floor",
+   "rep": 5
+  },
+  {
+   "label": "char_floor_06",
+   "P": 1.37,
+   "w": 0.55,
+   "n": 44,
+   "phase_mode": "tick",
+   "kind": "floor",
+   "rep": 6
+  },
+  {
+   "label": "char_floor_07",
+   "P": 1.37,
+   "w": 0.55,
+   "n": 44,
+   "phase_mode": "tick",
+   "kind": "floor",
+   "rep": 7
+  },
+  {
+   "label": "char_floor_08",
+   "P": 1.37,
+   "w": 0.55,
+   "n": 44,
+   "phase_mode": "tick",
+   "kind": "floor",
+   "rep": 8
+  },
+  {
+   "label": "char_floor_09",
+   "P": 1.37,
+   "w": 0.55,
+   "n": 44,
+   "phase_mode": "tick",
+   "kind": "floor",
+   "rep": 9
+  },
+  {
+   "label": "char_floor_10",
+   "P": 1.37,
+   "w": 0.55,
+   "n": 44,
+   "phase_mode": "tick",
+   "kind": "floor",
+   "rep": 10
+  },
+  {
+   "label": "char_floor_11",
+   "P": 1.37,
+   "w": 0.55,
+   "n": 44,
+   "phase_mode": "tick",
+   "kind": "floor",
+   "rep": 11
+  },
+  {
+   "label": "char_floor_12",
+   "P": 1.37,
+   "w": 0.55,
+   "n": 44,
+   "phase_mode": "tick",
+   "kind": "floor",
+   "rep": 12
+  },
+  {
+   "label": "char_floor_13",
+   "P": 1.37,
+   "w": 0.55,
+   "n": 44,
+   "phase_mode": "tick",
+   "kind": "floor",
+   "rep": 13
+  },
+  {
+   "label": "char_floor_14",
+   "P": 1.37,
+   "w": 0.55,
+   "n": 44,
+   "phase_mode": "tick",
+   "kind": "floor",
+   "rep": 14
+  },
+  {
+   "label": "char_floor_15",
+   "P": 1.37,
+   "w": 0.55,
+   "n": 44,
+   "phase_mode": "tick",
+   "kind": "floor",
+   "rep": 15
+  }
+ ]
+}
