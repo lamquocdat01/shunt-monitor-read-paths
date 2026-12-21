@@ -1,0 +1,41 @@
+%% numbers_t05.tex — SINH TỰ ĐỘNG bởi code/make_t05_numbers.py. KHÔNG GÕ TAY.
+% nguồn: results_22/t05_idle48h/baseline_stats.json
+% sinh lúc: 2026-09-23T17:34:02+0700
+% nhãn chạy: FINAL_48h
+
+%% --- chiến dịch ---
+\newcommand{\tFiveDurationH}{48.00}        %% giờ đo thực tế
+\newcommand{\tFiveNSamples}{172627}
+\newcommand{\tFiveCoveragePct}{99.90}        %% phủ khe 1 Hz
+\newcommand{\tFiveGapsOverOneFive}{0}        %% số khoảng đứt > 1,5 s
+\newcommand{\tFiveDtMaxS}{1.0017}
+\newcommand{\tFiveDirtyPct}{10.84}        %% tỉ lệ mẫu bị gắn cờ nhiễm
+
+%% --- nền nghỉ VDD_IN, sau khi lọc ---
+\newcommand{\tFiveBaseMedMw}{4864.4}
+\newcommand{\tFiveBaseSdMw}{12.65}
+\newcommand{\tFiveBaseNDistinct}{4}        %% số mức phân biệt quan sát được
+\newcommand{\tFiveLsbMw}{40}        %% lượng tử công suất @5 V
+\newcommand{\tFiveQuantFloorMw}{11.5}        %% q/sqrt(12)
+
+%% --- sigma theo cửa sổ trung bình hoá (Allan trùng lặp) ---
+\newcommand{\tFiveAdevOneSMw}{4.94}
+\newcommand{\tFiveAdevMinMw}{1.34}        %% đáy quan sát được
+\newcommand{\tFiveTauKneeS}{60}        %% ĐIỂM GỐI: tau nho nhat co adev <= 1,2 x day — SO NAY moi la 'trung binh bao lau thi du'
+\newcommand{\tFiveTauArgminS}{60}        %% vi tri cuc tieu; tren doan phang thi day chi la nhieu, KHONG trich dan nhu tau toi uu
+\newcommand{\tFiveAdevHourMw}{3.67}        %% tau = 3600 s
+\newcommand{\tFiveAdevRiseFactor}{2.73}        %% adev(1 h) / day — >1 la co troi phat; =1 la di ngang
+\newcommand{\tFiveEffResGainX}{30}        %% luong tu / day — phan giai hieu dung tot hon LSB bao nhieu lan
+
+%% --- trôi và nhiệt ---
+\newcommand{\tFiveDriftMw}{39.9}
+\newcommand{\tFiveDriftLsb}{1.00}
+\newcommand{\tFiveNHours}{45}
+\newcommand{\tFivePvsTjSlopeMwPerC}{15.8}
+\newcommand{\tFivePvsTjR}{0.65}
+\newcommand{\tFiveTjRangeLoC}{57.3}
+\newcommand{\tFiveTjRangeHiC}{60.4}
+\newcommand{\tFiveNAmbient}{3}        %% tong so muc nhiet phong
+\newcommand{\tFiveNAmbientMeasured}{2}        %% trong do la SO DO THAT
+\newcommand{\tFiveNAmbientEstimated}{1}        %% trong do la UOC LUONG (khong phai so do)
+\newcommand{\tFiveNAmbientUnknown}{0}        %% trong do khong ro nguon

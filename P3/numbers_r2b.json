@@ -1,0 +1,165 @@
+{
+ "label": "R2 round 2 numbers (generated; secondary/post hoc)",
+ "numbers": {
+  "RbSlopeA": {
+   "value": 1.0196642628215347,
+   "tex": "1.020"
+  },
+  "RbSlopeAlo": {
+   "value": 0.9957952733269642,
+   "tex": "0.996"
+  },
+  "RbSlopeAhi": {
+   "value": 1.0496788567892625,
+   "tex": "1.050"
+  },
+  "RbResA": {
+   "value": 2.3123471032372493,
+   "tex": "2.3"
+  },
+  "RbResFlA": {
+   "value": 9.625876926028129,
+   "tex": "10"
+  },
+  "RbKsA": {
+   "value": 0.042445942316344465,
+   "tex": "0.04"
+  },
+  "RbSlopeB": {
+   "value": 0.9951071601653488,
+   "tex": "0.995"
+  },
+  "RbSlopeBlo": {
+   "value": 0.9707763772487967,
+   "tex": "0.971"
+  },
+  "RbSlopeBhi": {
+   "value": 1.0237736615237467,
+   "tex": "1.024"
+  },
+  "RbResB": {
+   "value": 1.657547047295568,
+   "tex": "1.7"
+  },
+  "RbResFlB": {
+   "value": 13.694369405463606,
+   "tex": "14"
+  },
+  "RbKsB": {
+   "value": 0.08006935726131059,
+   "tex": "0.08"
+  },
+  "RbCorr": {
+   "value": 0.9979036342520846,
+   "tex": "0.998"
+  },
+  "RbOthMin": {
+   "value": -0.6357607132383659,
+   "tex": "-0.64"
+  },
+  "RbOthMax": {
+   "value": 0.5483498384003797,
+   "tex": "0.55"
+  },
+  "RbMeanLockB": {
+   "value": 12.72456270345754,
+   "tex": "+12.7"
+  },
+  "RbMeanLockBlaw": {
+   "value": 13.133107117913163,
+   "tex": "+13.1"
+  },
+  "RbCvMean": {
+   "value": -0.07931791042979586,
+   "tex": "-0.079"
+  },
+  "RbCvZ": {
+   "value": -3.162560627183874,
+   "tex": "-3.2"
+  },
+  "RbFlIn": {
+   "value": 5,
+   "tex": "5"
+  },
+  "RbFlN": {
+   "value": 6,
+   "tex": "6"
+  },
+  "RbLawIn": {
+   "value": 5,
+   "tex": "5"
+  },
+  "RbKa": {
+   "value": 7.995583228613364,
+   "tex": "8.00"
+  },
+  "RbKb": {
+   "value": 14.999999999999996,
+   "tex": "15.00"
+  },
+  "RbChain": {
+   "value": 818.5939926969282,
+   "tex": "818.6"
+  },
+  "RbTauNom": {
+   "value": 0.41912012426082723,
+   "tex": "0.419"
+  },
+  "RbFlLogMin": {
+   "value": 0.121,
+   "tex": "0.12"
+  },
+  "RbFlLogMax": {
+   "value": 0.241,
+   "tex": "0.24"
+  },
+  "RbFlCvMin": {
+   "value": 0.074,
+   "tex": "0.07"
+  },
+  "RbFlCvMax": {
+   "value": 0.147,
+   "tex": "0.15"
+  },
+  "RbChi": {
+   "value": 310.61970903027316,
+   "tex": "311"
+  },
+  "RbChiDof": {
+   "value": 3,
+   "tex": "3"
+  },
+  "RbKoneMin": {
+   "value": 0.77206,
+   "tex": "0.8"
+  },
+  "RbKoneMax": {
+   "value": 5.255666666666667,
+   "tex": "5.3"
+  },
+  "RbLowN": {
+   "value": 45,
+   "tex": "45"
+  },
+  "RbLowPrec": {
+   "value": 9,
+   "tex": "9"
+  },
+  "RbLowSig": {
+   "value": 8,
+   "tex": "8"
+  },
+  "RbLowMin": {
+   "value": 0.04584333333333334,
+   "tex": "+0.05"
+  },
+  "RbLowMax": {
+   "value": 2.1954466666666668,
+   "tex": "+2.20"
+  },
+  "RbLowPos": {
+   "value": 9,
+   "tex": "9"
+  }
+ }
+}

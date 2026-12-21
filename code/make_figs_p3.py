@@ -31,7 +31,7 @@ for x0, x1, y in ((16.4, 22.6, 19.5), (38.4, 44.6, 19.5)):
 ax.annotate('', (30.5, 13.6), (30.5, 9), arrowprops=dict(arrowstyle='<->', lw=0.8)); ax.text(31.3, 11, 'I²C (config, data)', fontsize=6.5)
 ax.annotate('', (53.5, 13.6), (36, 6), arrowprops=dict(arrowstyle='->', lw=0.8, connectionstyle='arc3,rad=-0.2')); ax.text(42, 9.5, 'gate (pulse train)', fontsize=6.5)
 ax.annotate('', (65.6, 4.5), (38.4, 4.5), arrowprops=dict(arrowstyle='<->', lw=0.8)); ax.text(47, 1.2, 'USB serial', fontsize=6.5)
-ax.text(85, 20, 'Measurand: marginal energy of\nthe pulse train, $E_m=\\int (p-P_{off})\\,dt$;\nreported as relative deviation $\\alpha$', fontsize=6.5, ha='center', va='center')
+ax.text(85, 20, 'Reported: charge of the pulse train\nindicated by the monitor, as relative\ndeviation $\\alpha$ from $\\Delta I\\,n\\,w$', fontsize=6.5, ha='center', va='center')
 ax.text(0.5, 28.5, '(a)', fontsize=8, weight='bold')
 ax2 = fig.add_axes([0.19, 0.12, 0.79, 0.36])
 P, w, n = 3.3, 1.1, 5
