@@ -1,0 +1,57 @@
+{
+ "label": "kb_M3_r12",
+ "P": 1.031,
+ "w": 0.6185999999999999,
+ "n": 47,
+ "pre": 9.0,
+ "post": 7.0,
+ "gemm_iters": 20000,
+ "cfg0": 31751,
+ "temps0": {
+  "cpu-thermal": 61.125,
+  "gpu-thermal": 61.125,
+  "soc0-thermal": 61.062,
+  "soc1-thermal": 62.031,
+  "soc2-thermal": 59.937,
+  "tj-thermal": 62.031
+ },
+ "ssh0": 0,
+ "maint0": [],
+ "wall0": 1797854797.069803,
+ "extra": {
+  "cell": "M3",
+  "rep": 12,
+  "kind": "grid",
+  "theta": null
+ },
+ "t0": 3928460.1464861855,
+ "t_end": 3928515.1910861856,
+ "rc": 0,
+ "gemm_err": "",
+ "cfg1": 31751,
+ "temps1": {
+  "cpu-thermal": 61.562,
+  "gpu-thermal": 61.968,
+  "soc0-thermal": 61.906,
+  "soc1-thermal": 62.812,
+  "soc2-thermal": 60.656,
+  "tj-thermal": 62.812
+ },
+ "ssh1": 0,
+ "maint1": [],
+ "wall1": 1797854861.3298512,
+ "mid": {
+  "ssh": 0,
+  "temps": {
+   "cpu-thermal": 61.718,
+   "gpu-thermal": 62.593,
+   "soc0-thermal": 61.531,
+   "soc1-thermal": 62.531,
+   "soc2-thermal": 60.656,
+   "tj-thermal": 62.531
+  }
+ },
+ "n_samples": 52801,
+ "poll_hz": 822.6780184955379,
+ "journal_maint": []
+}
