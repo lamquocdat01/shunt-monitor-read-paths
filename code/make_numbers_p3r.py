@@ -87,7 +87,9 @@ role = {'prereg-e1-v1': 'E1 plan, grid, criteria (prospective)', 'e1-analysis-v1
         'prereg-k1-v1': 'K1 plan and criteria (T2 on 6 cells)', 'prereg-k1-v1.1': 'K1 host fix after failed dry run; criteria unchanged',
         'prereg-k1-v1-params': 'K1 measured $T_r$, grid and power, before any run', 'k1-data': 'K1 raw data', 'p2e-complete': 'K1 outcome',
         'p3-complete': 'initial draft', 'prereg-k1b-v1': 'K1b plan and criteria (excess charge)', 'k1b-data': 'K1b raw data',
-        'k1b-complete': 'K1b outcome'}
+        'k1b-complete': 'K1b outcome', 'p3r-complete': 'K1b data and outcome; revised draft',
+        'prereg-k2-v1': 'K2 plan, criteria and code, before characterisation',
+        'prereg-k2-v1-params': 'K2 measured response, floor, grid, bands and power, before any grid run'}
 trows = []
 for ln in tags:
     t, d = ln.split('|')

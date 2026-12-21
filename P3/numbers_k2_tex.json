@@ -1,0 +1,222 @@
+{
+ "label": "K2 numbers (generated)",
+ "numbers": {
+  "KtTau": {
+   "value": 0.4447268723427575,
+   "tex": "0.445"
+  },
+  "KtRmsEma": {
+   "value": 4.281261403496947,
+   "tex": "4.3"
+  },
+  "KtRmsBox": {
+   "value": 26.02257223301914,
+   "tex": "26.0"
+  },
+  "KtTlog": {
+   "value": 1.0009962193820514,
+   "tex": "1.0010"
+  },
+  "KtTavg": {
+   "value": 419.12012426082725,
+   "tex": "419.1"
+  },
+  "KtdI": {
+   "value": 0.536,
+   "tex": "0.536"
+  },
+  "KtPollHz": {
+   "value": 825.982641310862,
+   "tex": "826"
+  },
+  "KtNlog": {
+   "value": 300,
+   "tex": "300"
+  },
+  "KtExact": {
+   "value": 98.66220735785953,
+   "tex": "98.7"
+  },
+  "KtFloorRuns": {
+   "value": 15,
+   "tex": "15"
+  },
+  "KtFloorLog": {
+   "value": 0.1530643815585851,
+   "tex": "0.15"
+  },
+  "KtFloorCv": {
+   "value": 0.093649656427669,
+   "tex": "0.09"
+  },
+  "KtRuns": {
+   "value": 120,
+   "tex": "120"
+  },
+  "KtExcl": {
+   "value": 0,
+   "tex": "0"
+  },
+  "KtReps": {
+   "value": 30,
+   "tex": "30"
+  },
+  "KtCells": {
+   "value": 8,
+   "tex": "8"
+  },
+  "KtIn": {
+   "value": 7,
+   "tex": "7"
+  },
+  "KtOut": {
+   "value": 1,
+   "tex": "1"
+  },
+  "KtPowLaw": {
+   "value": 0.9525,
+   "tex": "0.95"
+  },
+  "KtPowAlt": {
+   "value": 0.0,
+   "tex": "0.00"
+  },
+  "KtRA": {
+   "value": 112.54714683217557,
+   "tex": "113"
+  },
+  "KtRAlo": {
+   "value": 87.07060786633758,
+   "tex": "87"
+  },
+  "KtRAhi": {
+   "value": 150.20212859086644,
+   "tex": "150"
+  },
+  "KtRpredA": {
+   "value": 112.47720647527376,
+   "tex": "112"
+  },
+  "KtLockSdA": {
+   "value": 34.247818645557444,
+   "tex": "34"
+  },
+  "KtLockPredA": {
+   "value": 30.64435058249042,
+   "tex": "31"
+  },
+  "KtLockIndA": {
+   "value": 1.4583303793957083,
+   "tex": "1.5"
+  },
+  "KtUnlIndA": {
+   "value": 1.2958460274744423,
+   "tex": "1.3"
+  },
+  "KtCorrA": {
+   "value": 0.9979036342520846,
+   "tex": "0.998"
+  },
+  "KtRB": {
+   "value": 67.82424975087281,
+   "tex": "68"
+  },
+  "KtRBlo": {
+   "value": 46.735742874482064,
+   "tex": "47"
+  },
+  "KtRBhi": {
+   "value": 94.90336134248929,
+   "tex": "95"
+  },
+  "KtRpredB": {
+   "value": 254.25767915216036,
+   "tex": "254"
+  },
+  "KtLockSdB": {
+   "value": 27.669183502704886,
+   "tex": "28"
+  },
+  "KtLockPredB": {
+   "value": 30.799142908939075,
+   "tex": "31"
+  },
+  "KtLockIndB": {
+   "value": 2.0185070206394413,
+   "tex": "2.0"
+  },
+  "KtUnlIndB": {
+   "value": 2.9760845539076026,
+   "tex": "3.0"
+  },
+  "KtCorrB": {
+   "value": 0.9982160959005592,
+   "tex": "0.998"
+  },
+  "KtRatMin": {
+   "value": 0.815198536942931,
+   "tex": "0.82"
+  },
+  "KtRatMax": {
+   "value": 1.3235566237572263,
+   "tex": "1.32"
+  },
+  "KtFloorDom": {
+   "value": 6,
+   "tex": "6"
+  },
+  "KtAlias": {
+   "value": 2,
+   "tex": "2"
+  },
+  "KtBadObs": {
+   "value": 0.4079541403603778,
+   "tex": "0.41"
+  },
+  "KtBadPred": {
+   "value": 0.12113357996360592,
+   "tex": "0.12"
+  },
+  "KtBadRatio": {
+   "value": 3.3678038780241275,
+   "tex": "3.37"
+  },
+  "KtBadHi": {
+   "value": 1.6482514424157741,
+   "tex": "1.65"
+  },
+  "KtBadK": {
+   "value": 14.999999999999996,
+   "tex": "15"
+  },
+  "KtBadLaw": {
+   "value": 0.0007981333263375291,
+   "tex": "0.0008"
+  },
+  "KtBadRho": {
+   "value": 0.8,
+   "tex": "0.8"
+  },
+  "KtBadWT": {
+   "value": 0.4,
+   "tex": "0.4"
+  },
+  "KtBadRtwo": {
+   "value": 0.7261116695629077,
+   "tex": "0.73"
+  },
+  "KtBadRes": {
+   "value": 0.2212662759044646,
+   "tex": "0.22"
+  },
+  "KtBadOtherMax": {
+   "value": 0.16004423364497433,
+   "tex": "0.16"
+  },
+  "KtBadWave": {
+   "value": 0.3520066408631345,
+   "tex": "0.35"
+  }
+ },
+ "k2_met": true
+}
