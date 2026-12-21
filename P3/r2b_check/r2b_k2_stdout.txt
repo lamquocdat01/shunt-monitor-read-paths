@@ -1,0 +1,68 @@
+/sessions/rcw-0117ywwx4kppgznvt4u6tzua/mnt/PhD Program/02. Working/22_Millijoule_Uncertainty/P3/r2b_check/r2b_k2_check.py:175: DeprecationWarning: `trapz` is deprecated. Use `trapezoid` instead, or one of the numerical integration functions in `scipy.integrate`.
+  return np.array([abs(np.trapz(p * np.exp(-2j * np.pi * ff * t), t)) / w for ff in np.atleast_1d(f)])
+PART A  formula (Eq. 5) vs time-domain simulation
+point                                                 SD_formula     SD_grid   rel.dev       SD_MC   z_MC
+K2 log locked .25 (P=2T)                                0.305932    0.305931  9.07e-07    0.309984   1.71
+K2 log locked .50 (P=T)                                 0.305932    0.305931  9.07e-07    0.310491   1.91
+K2 log unlocked .25                                     0.001526    0.001526  3.77e-07    0.001524  -0.12
+K2 log unlocked .50                                     0.000424    0.000424  4.37e-06    0.000427   0.62
+K2 CVRF locked .25                                      0.001508    0.001508  2.44e-07    0.001487  -1.48
+K2 CVRF locked .50                                      0.000583    0.000583  3.48e-07    0.000594   2.04
+K2 CVRF unlocked .25                                    0.000528    0.000528  1.29e-06    0.000521  -1.26
+K2 CVRF unlocked .50                                    0.000435    0.000435  3.58e-07    0.000438   0.56
+locked P=3T w/P=.2                                      0.244944    0.244944  9.47e-07    0.245312   0.19
+locked P=T w/P=.1                                       0.557882    0.557880  2.62e-06    0.558570   0.13
+locked P=T/2... (2 pulses per tick) w/P=.3              0.223952    0.223951  4.27e-06    0.223049  -0.48
+near lock P=T(1+1/200)                                  0.377065    0.377065  4.10e-07    0.373460  -1.31
+half beat P=T(1+1/(2n))                                 0.229794    0.229794  8.21e-08    0.229845   0.03
+unlocked P=0.731 w/P=.37                                0.009214    0.009214  5.88e-08    0.009304   1.24
+unlocked P=1.337 tau=0.1                                0.105507    0.105507  4.23e-07    0.105295  -0.25
+locked P=T tau=0.05                                     1.485314    1.485310  2.67e-06    1.489176   0.23
+locked P=2T tau=2.0                                     0.072016    0.072016  8.90e-07    0.071806  -0.36
+P/T=0.8, w/T=0.33 (5th harm. resonant, no null)         0.017863    0.017862  2.44e-05    0.017661  -1.38
+max rel. dev (grid) = 2.445e-05 ; max |z| (MC) = 2.04  ->  PASS
+
+PART B  SD of 30 runs in the two locked log cells (same w/T = 0.5, Delta_n = 1)
+  SD_formula = 0.3059 ; 95 % band of SDobs/SDpred (30 runs, pure aliasing) = [0.830; 1.153]
+  SD of ratio = 0.0816 ; P(|SD1-SD2| >= 0.066) = 0.0636
+  share of harmonic q=1 in the locked-cell variance = 0.9839  (|H(1/T)| = 0.3371)
+
+PART C  cell with the spectral null (log, unlocked, P/T=0.8, w/P=0.5, n=75)
+  K-type check: q*P/T for q=1..8 : 0.800, 1.600, 2.401, 3.201, 4.001, 4.801, 5.601, 6.402
+  width error    +0 ms (rectangular) -> SD_V = 0.042 %
+  width error    +1 ms (rectangular) -> SD_V = 0.053 %
+  width error    +2 ms (rectangular) -> SD_V = 0.075 %
+  width error    +5 ms (rectangular) -> SD_V = 0.156 %
+  width error   +10 ms (rectangular) -> SD_V = 0.293 %
+  width error   +14 ms (rectangular) -> SD_V = 0.398 %
+  width error   +20 ms (rectangular) -> SD_V = 0.544 %
+  width error   +30 ms (rectangular) -> SD_V = 0.756 %
+  symmetric trapezoid, edge  5 ms, same area  -> SD_V = 0.042 %  (null kept)
+  symmetric trapezoid, edge 20 ms, same area  -> SD_V = 0.042 %  (null kept)
+  symmetric trapezoid, edge 50 ms, same area  -> SD_V = 0.041 %  (null kept)
+  linear tilt of the pulse top by    2 %         -> SD_V = 0.046 %
+  linear tilt of the pulse top by    5 %         -> SD_V = 0.059 %
+  linear tilt of the pulse top by   10 %         -> SD_V = 0.093 %
+  manuscript: observed 0.408 %, predicted 0.121 %, post hoc Fourier estimate 0.35 %
+
+PART D  floor-only null (V := 0) on the numbers printed in Table 7
+  cell                 SD_V    floor      obs     obs/pred    obs/floor    V share
+  log locked .25     30.643    0.240   34.248         1.12    142.70 out     1.000
+  CVRF locked .25     0.147    0.147    0.169         0.81      1.15 in      0.500
+  log locked .50     30.799    0.121   27.669         0.90    228.67 out     1.000
+  CVRF locked .50     0.058    0.074    0.102         1.08      1.38 in      0.381
+  log unl .25         0.128    0.241    0.304         1.11      1.26 in      0.220
+  CVRF unl .25        0.056    0.147    0.137         0.87      0.93 in      0.127
+  log unl .50         0.001    0.121    0.408         3.37      3.37 out     0.000
+  CVRF unl .50        0.042    0.074    0.113         1.33      1.53 in      0.244
+  floor-only model, 6 non-locked-log cells, author's band limits reused: 5 of 6 in band
+  formula+floor model, same 6 cells: 5 of 6 in band (Table 7)
+
+PART E  HYPOTHETICAL discrete chain (reviewer's sensitivity model; NOT the author's model)
+  assumed: one conversion of 1.091 ms every 6.548 ms (kappa_in = 0.167), recursive average a = 0.01461 (tau = 0.445 s)
+  log locked .25   SD discrete chain =  31.5193 %   Eq.(5) =  30.5932 %   ratio = 1.030
+  log locked .50   SD discrete chain =  31.3060 %   Eq.(5) =  30.5932 %   ratio = 1.023
+  log unl .25      SD discrete chain =   0.2186 %   Eq.(5) =   0.1526 %   ratio = 1.433
+  log unl .50      SD discrete chain =   0.0556 %   Eq.(5) =   0.0424 %   ratio = 1.310
+
+VERDICT Eq.(5): PASS

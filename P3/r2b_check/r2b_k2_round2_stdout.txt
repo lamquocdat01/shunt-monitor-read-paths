@@ -1,0 +1,29 @@
+X1  per cell (30 runs): SD in %
+cell                     SD_obs   SD_law   SD_res    corr   slope     floor res/floor
+log_locked_D0.25         34.248   33.517    2.312   0.998   1.020     0.240      9.63   slope CI [0.996; 1.050]  mean_obs -0.816 mean_law -1.096
+cvrf_locked_D0.25         0.169    0.162    0.158   0.548   0.572     0.147      1.07   slope CI [0.257; 0.890]  mean_obs +0.015 mean_law -0.033
+log_locked_D0.50         27.669   27.756    1.658   0.998   0.995     0.121     13.69   slope CI [0.971; 1.024]  mean_obs +12.725 mean_law +13.133
+cvrf_locked_D0.50         0.102    0.064    0.100   0.338   0.543     0.074      1.35   slope CI [-0.007; 1.058]  mean_obs -0.002 mean_law -0.000
+log_unlocked_D0.25        0.304    0.130    0.318   0.101   0.237     0.241      1.32   slope CI [-0.556; 1.028]  mean_obs -0.012 mean_law +0.010
+cvrf_unlocked_D0.25       0.137    0.064    0.146   0.094   0.200     0.147      0.99   slope CI [-0.465; 0.751]  mean_obs -0.079 mean_law +0.016
+log_unlocked_D0.50        0.408    0.040    0.434  -0.636  -6.560     0.121      3.58   slope CI [-9.652; -3.592]  mean_obs -0.005 mean_law +0.008
+cvrf_unlocked_D0.50       0.113    0.040    0.097   0.548   1.545     0.074      1.30   slope CI [0.592; 2.387]  mean_obs +0.041 mean_law +0.004
+
+X2  characterisation (n=15): SD resid log 0.153 %, cvrf 0.094 %; SD alpha_obs log 0.553 %, cvrf 0.118 %; SD alpha_law log 0.554 %, cvrf 0.074 %
+    corr(obs, law) in CHAR: log 0.962, cvrf 0.608 ; mean resid log -0.031 % , cvrf -0.014 %
+
+X3  phase sample of the locked log cells: mean(alpha_law) / (SD_law/sqrt(30))
+    log_locked_D0.25     mean_law -1.10 %  z = -0.20
+    log_locked_D0.50     mean_law +13.13 %  z = +2.34
+
+X4  discrete chain, registered config 0x7C07: conversion 136.4 us every 818.6 us (kappa_in = 1/6), AVG 512
+    a = 1/512 (datasheet-type running average; tau = 0.419 s)
+      log locked_D0.25    chain SD =  32.3978 %   Eq.(5) same tau =  32.2807 %   registered SD_law =  30.6434 %   observed =  34.2478 %
+      log locked_D0.50    chain SD =  32.2037 %   Eq.(5) same tau =  32.2807 %   registered SD_law =  30.7989 %   observed =  27.6692 %
+      log unlocked_D0.25  chain SD =   0.1381 %   Eq.(5) same tau =   0.1369 %   registered SD_law =   0.1279 %   observed =   0.3043 %
+      log unlocked_D0.50  chain SD =   0.0042 %   Eq.(5) same tau =   0.0000 %   registered SD_law =   0.0008 %   observed =   0.4080 %
+    a matched to fitted tau = 0.445 s
+      log locked_D0.25    chain SD =  31.0162 %   Eq.(5) same tau =  30.6097 %   registered SD_law =  30.6434 %   observed =  34.2478 %
+      log locked_D0.50    chain SD =  30.2565 %   Eq.(5) same tau =  30.6097 %   registered SD_law =  30.7989 %   observed =  27.6692 %
+      log unlocked_D0.25  chain SD =   0.1294 %   Eq.(5) same tau =   0.1289 %   registered SD_law =   0.1279 %   observed =   0.3043 %
+      log unlocked_D0.50  chain SD =   0.0038 %   Eq.(5) same tau =   0.0000 %   registered SD_law =   0.0008 %   observed =   0.4080 %
